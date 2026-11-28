@@ -7,7 +7,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 
 - 2ページ目：PM-01_mondai.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_mondai.png
 - 4ページ目：PM-01_housha.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_housha.png
-- 7ページ目：PM-01_vector.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_vector.png
+- 7ページ目：PM-01_houkoukaku.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkoukaku.png
 - 13ページ目：PM-01_kouten.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png
 - 14ページ目：PM-01_zahyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_zahyou.png
 - 19ページ目：PM-01_kotae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kotae.png
@@ -43,13 +43,13 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day001-p
 - ## 4ページ目：放射①：後視の向きを出す　← 図を添付：PM-01_housha.png
 - ## 5ページ目：放射②：点Pの向きと座標
 - ## 6ページ目：放射③：点Qと四捨五入
-- ## 7ページ目：交点①：点Rの考え方　← 図を添付：PM-01_vector.png
-- ## 8ページ目：交点②：3本の矢印を引き算で作る
-- ## 9ページ目：交点③：たすき掛けで t を出す式
-- ## 10ページ目：交点④：分子（w と v）
-- ## 11ページ目：交点⑤：分母（u と v）
-- ## 12ページ目：交点⑥：t と点R
-- ## 13ページ目：交点⑦：点Rを図で確かめる　← 図を添付：PM-01_kouten.png
+- ## 7ページ目：交点①：直線を「点と方向角」で表す　← 図を添付：PM-01_houkoukaku.png
+- ## 8ページ目：交点②：2本の方向角を出す
+- ## 9ページ目：交点③：方向角を tan ＋ i に直す
+- ## 10ページ目：交点④：X を出す式の意味
+- ## 11ページ目：交点⑤：X を計算する
+- ## 12ページ目：交点⑥：Y を計算する
+- ## 13ページ目：交点⑦：点Rを確かめる・90°に近い線　← 図を添付：PM-01_kouten.png
 - ## 14ページ目：座標法①：順番と式　← 図を添付：PM-01_zahyou.png
 - ## 15ページ目：座標法②：Yの差を4つ出す
 - ## 16ページ目：座標法③：掛けて足す
@@ -57,3 +57,14 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day001-p
 - ## 18ページ目：座標法⑤：電卓なら対角線で1回
 - ## 19ページ目：答えの図　← 図を添付：PM-01_kotae.png
 - ## 20ページ目：まとめ：この問題のポイント
+
+別解の版（同じファイルの後ろ。本解答の同じ番号のページと差し替えて使う。最初の1行は本解答と同じ「Draw page ○ of …」）：
+
+- ## 別解 7ページ目：交点①：点Rの考え方　← 図を添付：PM-01_vector.png
+- ## 別解 8ページ目：交点②：3本の矢印を引き算で作る
+- ## 別解 9ページ目：交点③：たすき掛けで t を出す式
+- ## 別解 10ページ目：交点④：分子（w と v）
+- ## 別解 11ページ目：交点⑤：分母（u と v）
+- ## 別解 12ページ目：交点⑥：t と点R
+- ## 別解 13ページ目：交点⑦：点Rを図で確かめる　← 図を添付：PM-01_kouten.png
+- ## 別解 20ページ目：まとめ：この問題のポイント

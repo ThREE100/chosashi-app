@@ -4,7 +4,7 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import OUT, REL, problem, scripts, fig_rel, fig_url  # noqa: E402
-from manga_core import prompts_md, figs_of  # noqa: E402
+from manga_core import prompts_md, figs_of, alt_pages  # noqa: E402
 from manga_instr import instructions  # noqa: E402
 
 KATA = 'daily-drill/manga/KATA.md'
@@ -17,6 +17,11 @@ def article(M, P):
          '問題（Day%03d-PM）を先に解いてから、漫画を読んでください。' % d, '', '---', '']
     for k, p in enumerate(M['pages'], 1):
         L += [f"> 【画像挿入】{k}ページ目：{p['caption']}", '']
+    alt = M.get('betsukai')
+    if alt:
+        L += ['---', '', f"### {alt['title']}", '', alt['note'], '']
+        for k, p in alt_pages(alt):
+            L += [f"> 【画像挿入】別解 {k}ページ目：{p['caption']}", '']
     L += ['---', '', '### 答え（文字で確かめたい人へ）', '', '| 求めるもの | 答え |', '|---|---|']
     for a in P['answers']:
         v = f"X {a['value'][0]}　Y {a['value'][1]}" if a['kind'] == 'xy' else a['value']
@@ -36,9 +41,10 @@ def build(M, with_fig=True):
     pr = prompts_md(f"毎日ドリル 第{d}日（夜）記述式 {M['problem']} 学習まんがの画像プロンプト",
                     [f"記事：`{base}.md`。問題：`daily-drill/evening/problems/{M['problem']}.json`（座標・答えはここから）。全{len(M['pages'])}ページ、1ページ＝1枚（1024×1536）。",
                      "図は Claude が問題データから作った正確な図（`fig/`）。漫画の中にそのまま置かせ、画像生成AIに描き直させない。"],
-                    M['pages'], fp, M['header'], M['header_scene'], url_of=fig_url)
+                    M['pages'], fp, M['header'], M['header_scene'], url_of=fig_url, alt=M.get('betsukai'))
     figs_l = [(k, f['name'], fig_rel(f['name'])) for k, _, f in figs_of(M['pages'])]
-    cx, gp = instructions(f"毎日ドリル 第{d}日（夜）", f"{REL}{base}_prompts.md", M['pages'], fp, KATA, figs=figs_l)
+    alt_l = [(k, p['caption'], [x['fig']['name'] for x in p['panels'] if x.get('fig')]) for k, p in alt_pages(M.get('betsukai'))]
+    cx, gp = instructions(f"毎日ドリル 第{d}日（夜）", f"{REL}{base}_prompts.md", M['pages'], fp, KATA, figs=figs_l, alt=alt_l)
     out = {f"{base}.md": article(M, P), f"{base}_prompts.md": pr,
            f"{base}-codex-instructions.md": cx, f"{base}-chatgpt-github-instructions.md": gp}
     for k, v in out.items():

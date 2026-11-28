@@ -32,7 +32,7 @@ def names(P):
     return {k: complex(*v['xy']) for k, v in P['fig']['points'].items()}
 
 
-NS = dict(ang=ang, argd=argd, polar=polar, cross=cross, abs=abs, conj=lambda z: z.conjugate())
+NS = dict(tan=lambda d: math.tan(math.radians(d)), ang=ang, argd=argd, polar=polar, cross=cross, abs=abs, conj=lambda z: z.conjugate())
 NUM = r'[−-]?\d+(?:\.\d+)?'
 
 

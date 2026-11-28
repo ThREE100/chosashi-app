@@ -17,7 +17,7 @@ from common import OUT, FIG, problem, scripts  # noqa: E402
 import build_manga_pm as BLD  # noqa: E402
 import figs  # noqa: E402
 import calc as CALC  # noqa: E402
-from manga_core import figs_of  # noqa: E402
+from manga_core import figs_of, alt_pages  # noqa: E402
 from manga_check import common, all_texts, numbers_from  # noqa: E402
 
 ng = []
@@ -30,7 +30,18 @@ for M in scripts():
     md = open(os.path.join(OUT, base + '.md'), encoding='utf-8').read()
     pr = open(os.path.join(OUT, base + '_prompts.md'), encoding='utf-8').read()
     ng += common(tag, M['pages'], md, pr, fig_dir=FIG, max_pages=24)
+    alt = M.get('betsukai')
+    altp = [p for _, p in alt_pages(alt)]
+    if alt:
+        ng += [x.replace(tag + ':', tag + ' 別解:') for x in common(tag, altp, fig_dir=FIG, max_pages=24) if 'ページ数' not in x]
+        for k, p in alt_pages(alt):
+            if not 1 <= k <= len(M['pages']):
+                ng.append(f"{tag}: 別解の{k}ページ目が本解答のページの外")
+            if f"## 別解 {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {len(M['pages'])}" not in pr:
+                ng.append(f"{tag}: プロンプトに別解 {k}ページ目がない")
+    allp = M['pages'] + altp
     txt = '\n'.join(all_texts(M['pages']))
+    txt_all = '\n'.join(all_texts(allp))
     vals = []
     for a in P['answers']:
         vals += a['value'] if a['kind'] == 'xy' else [a['value']]
@@ -44,9 +55,9 @@ for M in scripts():
     c_ng, c_ok = CALC.check(P, M.get('calc', []))
     ng += [f"{tag}: {x}" for x in c_ng]
     for _, shown in M.get('calc', []):
-        if shown not in txt:
+        if shown not in txt_all:
             ng.append(f"{tag}: calc の「{shown}」が漫画にない（使わない計算は消す）")
-    ng += [f"{tag}: {x}" for x in numbers_from(M['pages'], json.dumps(P, ensure_ascii=False), allow=list(wrong) + sorted(c_ok))]
+    ng += [f"{tag}: {x}" for x in numbers_from(allp, json.dumps(P, ensure_ascii=False), allow=list(wrong) + sorted(c_ok) + M.get('consts', []))]
     for sec, i, w in M.get('refs', []):
         if w not in P['text'][sec][i - 1]:
             ng.append(f"{tag}: 【{sec}】の{i}に「{w}」がない")
@@ -56,7 +67,7 @@ for M in scripts():
             xy = P['fig']['points'].get(nm, {}).get('xy')
             if xy and [f"{c:.2f}" for c in xy] != a['value']:
                 ng.append(f"{tag}: 図の点{nm}の座標 {xy} が答え {a['value']} と違う")
-    for k, _, f in figs_of(M['pages']):
+    for k, _, f in figs_of(allp):
         sp = os.path.join(FIG, f['name'] + '.svg')
         if not os.path.exists(sp) or open(sp, encoding='utf-8').read() != figs.make_svg(f, P):
             ng.append(f"{tag}: 図 {f['name']}.svg が問題データから作り直したものと違う（build_manga_pm.py を流す）")

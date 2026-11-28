@@ -63,7 +63,14 @@ def make_svg(spec, P):
 
 def specs():
     """[(台本, fig の指定)]"""
-    return [(M, p['fig']) for M in scripts() for pg in M['pages'] for p in pg['panels'] if p.get('fig')]
+    out = []
+    for M in scripts():
+        pages = M['pages'] + [pg for _, pg in (M.get('betsukai') or {}).get('pages', [])]
+        for pg in pages:
+            for p in pg['panels']:
+                if p.get('fig') and p['fig']['name'] not in [f['name'] for m, f in out if m is M]:
+                    out.append((M, p['fig']))
+    return out
 
 
 def write_all(days=()):

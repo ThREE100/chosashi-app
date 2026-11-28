@@ -4,7 +4,7 @@ REPO = 'https://github.com/ThREE100/chosashi-app/blob/main/'
 RAW = 'https://raw.githubusercontent.com/ThREE100/chosashi-app/main/'
 
 
-def instructions(label, prompts_rel, pages, file_prefix, kata_rel, figs=None):
+def instructions(label, prompts_rel, pages, file_prefix, kata_rel, figs=None, alt=None):
     """label: 「一枚まとめ B-01」など。prompts_rel / kata_rel：リポジトリの中のパス。figs: [(ページ, 図の名前, リポジトリの中のパス)]。"""
     n = len(pages)
     heads = [f"## {k}ページ目：{p['caption']}" for k, p in enumerate(pages, 1)]
@@ -58,4 +58,7 @@ def instructions(label, prompts_rel, pages, file_prefix, kata_rel, figs=None):
            "「同じファイルの『## 見出し画像（note用 1280×670）』の見出しの下のプロンプトで、同じやり方で1枚作ってください。最初の1行を書いてから作ってください。」（Instagram用は見出しを『## 見出し画像（Instagram用 1080×1440）』に替える）", "",
            "ページの見出し一覧（コピー用。図を添付するページに印）：", ""]
     gp += [f"- {h}" + ("　← 図を添付：" + "、".join(nm + ".png" for nm, _ in figpages[k]) if k in figpages else "") for k, h in enumerate(heads, 1)]
+    if alt:
+        gp += ["", "別解の版（同じファイルの後ろ。本解答の同じ番号のページと差し替えて使う。最初の1行は本解答と同じ「Draw page ○ of …」）：", ""]
+        gp += [f"- ## 別解 {k}ページ目：{cap}" + ("　← 図を添付：" + "、".join(n + ".png" for n in fn) if fn else "") for k, cap, fn in alt]
     return "\n".join(cx), "\n".join(gp)

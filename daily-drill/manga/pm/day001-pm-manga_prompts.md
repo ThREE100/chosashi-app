@@ -13,10 +13,12 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 |---|---|---|---|
 | 2 | `PM-01_mondai.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_mondai.png |
 | 4 | `PM-01_housha.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_housha.png |
-| 7 | `PM-01_vector.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_vector.png |
+| 7 | `PM-01_houkoukaku.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkoukaku.png |
 | 13 | `PM-01_kouten.png` | 40, 380, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png |
 | 14 | `PM-01_zahyou.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_zahyou.png |
 | 19 | `PM-01_kotae.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kotae.png |
+| 別解7 | `PM-01_vector.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_vector.png |
+| 別解13 | `PM-01_kouten.png` | 40, 380, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png |
 
 図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。
 
@@ -234,14 +236,14 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 7ページ目：交点①：点Rの考え方
+## 7ページ目：交点①：直線を「点と方向角」で表す
 
-ねらい：点Rを「K1からK2の向きに t 本分進んだ点」と考え、t を求めればよいことをつかむ。
+ねらい：2本の筆界の直線を、それぞれ「通る点」と「向き（方向角）」で表し、交点はその両方の上にあることをつかむ。
 
 ```
 Draw page 7 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-01_vector.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-01_houkoukaku.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -255,14 +257,14 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「PM-01_vector.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_vector.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「3本の矢印 u・v・w で考える」
-PANEL 2 (wide, middle): A whiteboard with one formula in dark navy; the letter t is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「R ＝ K1 ＋ t × (K2 − K1)」、「t ＝ K1からK2の何本分か」
-PANEL 3 (short strip, bottom): The student tilts her head; the teacher points at the letter t.
+      FIGURE SLOT (critical): the attached image 「PM-01_houkoukaku.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkoukaku.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「直線は、通る点と向きで決まる」
+PANEL 2 (wide, middle): A whiteboard with two short lines in dark navy; the two angle names are highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「東の筆界：K1を通り 向きα」、「南の筆界：Sを通り 向きβ」
+PANEL 3 (short strip, bottom): The student points at the two lines; the teacher nods.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「tさえ分かれば、Rが出る？」
-      - speech bubble from the TEACHER (tail points at the teacher): 「そう。tを2つの量の比で出すの」
+      - speech bubble from the STUDENT (tail points at the student): 「2本の線を点と向きで表す？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。交点は両方の線の上よ」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
@@ -271,9 +273,9 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
-## 8ページ目：交点②：3本の矢印を引き算で作る
+## 8ページ目：交点②：2本の方向角を出す
 
-ねらい：u・v・w を、X と Y を別々に引き算して作る。
+ねらい：それぞれの直線の方向角を、2点の引き算と arg で出す。
 
 ```
 Draw page 8 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -289,15 +291,15 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard: the first subtraction worked out in two lines, X and Y separately, in dark navy.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「uはK1からK2へ。Xの差とYの差」
-      words inside the drawing (exactly these, nothing else): 「X：527.28 − 534.83 ＝ −7.55」、「Y：416.37 − 416.21 ＝ 0.16」、「u ＝ −7.55 ＋ 0.16i」
-PANEL 2 (wide, middle): The same whiteboard style with two more results, each highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「v ＝ M − S ＝ −0.07 ＋ 7.03i」、「w ＝ S − K1 ＝ −13.05 − 15.35i」
-PANEL 3 (short strip, bottom): The student counts on her fingers; the teacher nods.
+PANEL 1 (wide, top): A whiteboard with the first angle worked out in dark navy; the angle is highlighted in yellow.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「向きは「行き先 − 出発点」の arg」
+      words inside the drawing (exactly these, nothing else): 「α ＝ arg(K2 − K1)」、「＝ 178°47′09.48″」
+PANEL 2 (wide, middle): The same whiteboard style with the second angle; the angle is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「β ＝ arg(M − S)」、「＝ 90°34′13.78″」
+PANEL 3 (short strip, bottom): The student looks at the second angle with a slight frown; the teacher raises one wing.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「後ろの点から前の点を引く」
-      - speech bubble from the TEACHER (tail points at the teacher): 「向きを逆にすると符号が逆よ」
+      - speech bubble from the STUDENT (tail points at the student): 「βはほとんど90°ですね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そこは後で効いてくるわ」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
@@ -306,9 +308,9 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 9ページ目：交点③：たすき掛けで t を出す式
+## 9ページ目：交点③：方向角を tan ＋ i に直す
 
-ねらい：Conjg(a) × b の i の係数（たすき掛け）の意味と、t の式を見せる。
+ねらい：方向角を「tan(方向角) ＋ i」に直す。tan は線の傾き（Yの差 ÷ Xの差）で検算できることを見せる。
 
 ```
 Draw page 9 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -324,15 +326,15 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard: two arrows a and b drawn from one point with a light parallelogram between them, and the formula in dark navy.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「たすき掛け＝2本の矢印の平行四辺形の面積」
-      words inside the drawing (exactly these, nothing else): 「Conjg(a) × b の i の係数」、「＝ aのX × bのY − aのY × bのX」、「平行なら 0」
-PANEL 2 (wide, middle): The same whiteboard style with the formula for t; the fraction is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「t ＝ (wとvのたすき掛け) ÷ (uとvのたすき掛け)」
-PANEL 3 (short strip, bottom): The student looks surprised; the teacher explains with one wing raised.
+PANEL 1 (wide, top): A whiteboard with two conversions in dark navy; each result is highlighted in yellow.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「tan＝Xが1進むとYがどれだけ動くか」
+      words inside the drawing (exactly these, nothing else): 「a ＝ tan(α) ＋ i ＝ −0.0211… ＋ i」、「b ＝ tan(β) ＋ i ＝ −100.4285… ＋ i」
+PANEL 2 (wide, middle): A small check card on the whiteboard with two divisions in dark navy.
+      words inside the drawing (exactly these, nothing else): 「検算」、「0.16 ÷ (−7.55) ＝ −0.0211…」、「7.03 ÷ (−0.07) ＝ −100.4285…」
+PANEL 3 (short strip, bottom): The student compares the two cards, delighted; the teacher nods.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「どうして割り算でtになるの？」
-      - speech bubble from the TEACHER (tail points at the teacher): 「SMまでの遠さ÷1本で縮む量よ」
+      - speech bubble from the STUDENT (tail points at the student): 「tanはYの差÷Xの差と同じ！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「だから引き算で確かめられるの」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
@@ -341,9 +343,9 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 10ページ目：交点④：分子（w と v）
+## 10ページ目：交点④：X を出す式の意味
 
-ねらい：分子のたすき掛けを、掛け算2つと引き算で手計算し、電卓の表示と照らす。
+ねらい：2本の直線の式から、交点の X を出す式の形と、i を付ける理由をつかむ。
 
 ```
 Draw page 10 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -359,15 +361,14 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard: two multiplications and one subtraction written step by step in dark navy.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「wのXとvのY、wのYとvのXを掛ける」
-      words inside the drawing (exactly these, nothing else): 「(−13.05) × 7.03 ＝ −91.7415」、「(−15.35) × (−0.07) ＝ 1.0745」、「−91.7415 − 1.0745 ＝ −92.816」
-PANEL 2 (wide, middle): A calculator display drawn as a plain rectangle showing one line; the part after the minus sign before i is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「Conjg(S − K1) × (M − S)」、「−106.997 − 92.816i」
-PANEL 3 (short strip, bottom): The student compares her notebook with the display; the teacher nods.
+PANEL 1 (wide, top): A whiteboard with two lines of explanation in dark navy.
+      words inside the drawing (exactly these, nothing else): 「直線：Y ＝ 点のY ＋ tan ×（X − 点のX）」、「2本のYが同じになる X が交点」
+PANEL 2 (wide, middle): The same whiteboard style with the formula; the word Real is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「X ＝ Real((K1 × a − S × b) ÷ (a − b))」
+PANEL 3 (short strip, bottom): The student tilts her head; the teacher explains with one wing raised.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「iの係数が手計算と同じ！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「実数の部分は使わないのよ」
+      - speech bubble from the STUDENT (tail points at the student): 「どうして ＋ i を付けるの？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「掛けると実部に点のX×tan−点のYが出るの」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
@@ -376,9 +377,9 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 11ページ目：交点⑤：分母（u と v）
+## 11ページ目：交点⑤：X を計算する
 
-ねらい：分母のたすき掛けも同じ手順で出し、電卓の表示と照らす。
+ねらい：X の式を、実部を2つ・差・割り算の順に1段ずつ計算する。
 
 ```
 Draw page 11 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -391,29 +392,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large whiteboard panel filling the top 75 percent, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard: two multiplications and one subtraction written step by step in dark navy.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「uのXとvのY、uのYとvのXを掛ける」
-      words inside the drawing (exactly these, nothing else): 「(−7.55) × 7.03 ＝ −53.0765」、「0.16 × (−0.07) ＝ −0.0112」、「−53.0765 − (−0.0112) ＝ −53.0653」
-PANEL 2 (wide, middle): A calculator display drawn as a plain rectangle showing one line; the part before i is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「Conjg(K2 − K1) × (M − S)」、「1.6533 − 53.0653i」
-PANEL 3 (short strip, bottom): The student underlines a minus sign twice; the teacher raises one wing.
+PANEL 1 (large, top 75 percent): A whiteboard with five lines worked out step by step in dark navy; the last result is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「Real(K1 × a) ＝ −427.5441…」、「Real(S × b) ＝ −52802.48」、「差 ＝ 52374.9358…」、「a − b ＝ 100.4073…」、「X ＝ 52374.9358… ÷ 100.4073… ＝ 521.6243…」
+PANEL 2 (short strip, bottom): The student circles the result; the teacher nods.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「マイナスを引くと足し算だ」
-      - speech bubble from the TEACHER (tail points at the teacher): 「符号の取り違えが一番多いわ」
+      - speech bubble from the STUDENT (tail points at the student): 「i の部分は使わないんですね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。X は実部だけよ」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 12ページ目：交点⑥：t と点R
+## 12ページ目：交点⑥：Y を計算する
 
-ねらい：t を割り算で出し、u に掛けて K1 に足し、点Rを出す。
+ねらい：求めた X を、傾きの小さい直線（K1の線）の式に入れて Y を出す。
 
 ```
 Draw page 12 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -429,14 +427,14 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard: the division and the two multiplications in dark navy; the value of t is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「t ＝ −92.816 ÷ −53.0653 ＝ 1.7490…」、「X：−7.55 × t ＝ −13.2056…」、「Y：0.16 × t ＝ 0.2798…」
-PANEL 2 (wide, middle): The same whiteboard style; the final rounded result is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「R ＝ K1 ＋ t × u」、「＝ 521.6243… ＋ 416.4898…i」、「X 521.62　Y 416.49」
-PANEL 3 (short strip, bottom): The student writes the answer; the teacher nods.
+PANEL 1 (wide, top): A whiteboard with the formula and its steps in dark navy.
+      words inside the drawing (exactly these, nothing else): 「Y ＝ Real((X − K1) × a)」、「＝ 416.21 ＋ (−13.2056…) × (−0.0211…)」、「＝ 416.21 ＋ 0.2798… ＝ 416.4898…」
+PANEL 2 (wide, middle): A clean result card; the rounded coordinates are highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「R ＝ 521.62 ＋ 416.49i」
+PANEL 3 (short strip, bottom): The student points at the K1 line; the teacher raises one wing.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「マイナスどうしの割り算で正」
-      - speech bubble from the TEACHER (tail points at the teacher): 「K1の座標に足すのを忘れないで」
+      - speech bubble from the STUDENT (tail points at the student): 「Y はK1の線の式で出すんですね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「傾きが小さいほうが誤差に強いの」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
@@ -445,9 +443,9 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 13ページ目：交点⑦：点Rを図で確かめる
+## 13ページ目：交点⑦：点Rを確かめる・90°に近い線
 
-ねらい：求めた点Rが2本の直線の交点にあることを、正確な図と t の大きさで確かめる。
+ねらい：求めた点Rを正確な図で確かめ、方向角が90°に近い線・ちょうど90°の線の扱いを押さえる。
 
 ```
 Draw page 13 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -472,10 +470,10 @@ PANEL 1 (short strip, top): The student points at a drawing of a block wall; the
 PANEL 2 (large, middle): A clean panel with only the attached exact figure in it.
       FIGURE SLOT (critical): the attached image 「PM-01_kouten.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x661 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「直線K1K2と直線SMの交点が点R」
-PANEL 3 (wide, bottom): The teacher points at the figure with one wing; the student nods.
-      characters: student left, teacher right
-      - speech bubble from the TEACHER (tail points at the teacher): 「tが1より大きい＝K2の先」
-      - speech bubble from the STUDENT (tail points at the student): 「だからRはK2より南なんだ」
+PANEL 3 (wide, bottom): A small caution card in dark navy with the key phrase highlighted in yellow; the teacher points at it.
+      characters: teacher small at right
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「方向角が90°・270°ちょうどなら」
+      words inside the drawing (exactly these, nothing else): 「tan は使えない」、「その線の X は点の X のまま」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
@@ -694,6 +692,294 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 
 ## 20ページ目：まとめ：この問題のポイント
+
+ねらい：結論・覚え方を1ページにまとめ、生徒が自分の言葉で言い直す。
+
+```
+Draw page 20 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large panel filling the top two thirds, and one wide panel at the bottom.
+
+## 3. Panels
+PANEL 1 (large, top two thirds): A large summary board. At the top the heading この問題のポイント on a yellow highlighter band. Below, a checklist with blue check marks, one line each.
+      words inside the drawing (exactly these, nothing else): 「この問題のポイント」、「観測角は後視の向きに時計回りに足す」、「交点は点と方向角、tan ＋ i で X」、「Y は傾きの小さい線の式で」、「座標法は小数第2位の座標で」、「地積は切り捨てて298.81㎡」
+PANEL 2 (wide, bottom): The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「式の形と符号、もう迷いません！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「それで本番の点の計算も怖くないわ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+# 別解：交点をたすき掛けの比 t で出す
+
+交点の部分（7〜13ページ目）とまとめ（20ページ目）だけを、R ＝ K1 ＋ t ×（K2 − K1）と置いてたすき掛けの比で t を出す解き方にした版。方向角も tan も使わないので、90°・270°の例外がない。ほかのページは本解答と同じ画像を使う。
+
+別解のページは、本解答の同じ番号のページ（7・8・9・10・11・12・13・20ページ目）と差し替えて使う。ほかのページは本解答と同じ画像。ファイル名は `毎晩ドリル漫画_Day001_別解_p07.png` の形。
+
+## 別解 7ページ目：交点①：点Rの考え方
+
+ねらい：点Rを「K1からK2の向きに t 本分進んだ点」と考え、t を求めればよいことをつかむ。
+
+```
+Draw page 7 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-01_vector.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
+
+## 3. Panels
+PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
+      FIGURE SLOT (critical): the attached image 「PM-01_vector.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_vector.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「3本の矢印 u・v・w で考える」
+PANEL 2 (wide, middle): A whiteboard with one formula in dark navy; the letter t is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「R ＝ K1 ＋ t × (K2 − K1)」、「t ＝ K1からK2の何本分か」
+PANEL 3 (short strip, bottom): The student tilts her head; the teacher points at the letter t.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「tさえ分かれば、Rが出る？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。tを2つの量の比で出すの」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 8ページ目：交点②：3本の矢印を引き算で作る
+
+ねらい：u・v・w を、X と Y を別々に引き算して作る。
+
+```
+Draw page 8 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+
+## 3. Panels
+PANEL 1 (wide, top): A whiteboard: the first subtraction worked out in two lines, X and Y separately, in dark navy.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「uはK1からK2へ。Xの差とYの差」
+      words inside the drawing (exactly these, nothing else): 「X：527.28 − 534.83 ＝ −7.55」、「Y：416.37 − 416.21 ＝ 0.16」、「u ＝ −7.55 ＋ 0.16i」
+PANEL 2 (wide, middle): The same whiteboard style with two more results, each highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「v ＝ M − S ＝ −0.07 ＋ 7.03i」、「w ＝ S − K1 ＝ −13.05 − 15.35i」
+PANEL 3 (short strip, bottom): The student counts on her fingers; the teacher nods.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「後ろの点から前の点を引く」
+      - speech bubble from the TEACHER (tail points at the teacher): 「向きを逆にすると符号が逆よ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 9ページ目：交点③：たすき掛けで t を出す式
+
+ねらい：Conjg(a) × b の i の係数（たすき掛け）の意味と、t の式を見せる。
+
+```
+Draw page 9 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+
+## 3. Panels
+PANEL 1 (wide, top): A whiteboard: two arrows a and b drawn from one point with a light parallelogram between them, and the formula in dark navy.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「たすき掛け＝2本の矢印の平行四辺形の面積」
+      words inside the drawing (exactly these, nothing else): 「Conjg(a) × b の i の係数」、「＝ aのX × bのY − aのY × bのX」、「平行なら 0」
+PANEL 2 (wide, middle): The same whiteboard style with the formula for t; the fraction is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「t ＝ (wとvのたすき掛け) ÷ (uとvのたすき掛け)」
+PANEL 3 (short strip, bottom): The student looks surprised; the teacher explains with one wing raised.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「どうして割り算でtになるの？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「SMまでの遠さ÷1本で縮む量よ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 10ページ目：交点④：分子（w と v）
+
+ねらい：分子のたすき掛けを、掛け算2つと引き算で手計算し、電卓の表示と照らす。
+
+```
+Draw page 10 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+
+## 3. Panels
+PANEL 1 (wide, top): A whiteboard: two multiplications and one subtraction written step by step in dark navy.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「wのXとvのY、wのYとvのXを掛ける」
+      words inside the drawing (exactly these, nothing else): 「(−13.05) × 7.03 ＝ −91.7415」、「(−15.35) × (−0.07) ＝ 1.0745」、「−91.7415 − 1.0745 ＝ −92.816」
+PANEL 2 (wide, middle): A calculator display drawn as a plain rectangle showing one line; the part after the minus sign before i is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「Conjg(S − K1) × (M − S)」、「−106.997 − 92.816i」
+PANEL 3 (short strip, bottom): The student compares her notebook with the display; the teacher nods.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「iの係数が手計算と同じ！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「実数の部分は使わないのよ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 11ページ目：交点⑤：分母（u と v）
+
+ねらい：分母のたすき掛けも同じ手順で出し、電卓の表示と照らす。
+
+```
+Draw page 11 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+
+## 3. Panels
+PANEL 1 (wide, top): A whiteboard: two multiplications and one subtraction written step by step in dark navy.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「uのXとvのY、uのYとvのXを掛ける」
+      words inside the drawing (exactly these, nothing else): 「(−7.55) × 7.03 ＝ −53.0765」、「0.16 × (−0.07) ＝ −0.0112」、「−53.0765 − (−0.0112) ＝ −53.0653」
+PANEL 2 (wide, middle): A calculator display drawn as a plain rectangle showing one line; the part before i is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「Conjg(K2 − K1) × (M − S)」、「1.6533 − 53.0653i」
+PANEL 3 (short strip, bottom): The student underlines a minus sign twice; the teacher raises one wing.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「マイナスを引くと足し算だ」
+      - speech bubble from the TEACHER (tail points at the teacher): 「符号の取り違えが一番多いわ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 12ページ目：交点⑥：t と点R
+
+ねらい：t を割り算で出し、u に掛けて K1 に足し、点Rを出す。
+
+```
+Draw page 12 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+
+## 3. Panels
+PANEL 1 (wide, top): A whiteboard: the division and the two multiplications in dark navy; the value of t is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「t ＝ −92.816 ÷ −53.0653 ＝ 1.7490…」、「X：−7.55 × t ＝ −13.2056…」、「Y：0.16 × t ＝ 0.2798…」
+PANEL 2 (wide, middle): The same whiteboard style; the final rounded result is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「R ＝ K1 ＋ t × u」、「＝ 521.6243… ＋ 416.4898…i」、「X 521.62　Y 416.49」
+PANEL 3 (short strip, bottom): The student writes the answer; the teacher nods.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「マイナスどうしの割り算で正」
+      - speech bubble from the TEACHER (tail points at the teacher): 「K1の座標に足すのを忘れないで」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 13ページ目：交点⑦：点Rを図で確かめる
+
+ねらい：求めた点Rが2本の直線の交点にあることを、正確な図と t の大きさで確かめる。
+
+```
+Draw page 13 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-01_kouten.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a short strip on top, one large panel in the middle holding an exact figure, and a wide panel at the bottom.
+
+## 3. Panels
+PANEL 1 (short strip, top): The student points at a drawing of a block wall; the teacher shakes his head.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「東の筆界はブロック塀の線？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「塀は筆界の根拠にしないの」
+PANEL 2 (large, middle): A clean panel with only the attached exact figure in it.
+      FIGURE SLOT (critical): the attached image 「PM-01_kouten.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x661 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「直線K1K2と直線SMの交点が点R」
+PANEL 3 (wide, bottom): The teacher points at the figure with one wing; the student nods.
+      characters: student left, teacher right
+      - speech bubble from the TEACHER (tail points at the teacher): 「tが1より大きい＝K2の先」
+      - speech bubble from the STUDENT (tail points at the student): 「だからRはK2より南なんだ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+```
+
+## 別解 20ページ目：まとめ：この問題のポイント
 
 ねらい：結論・覚え方を1ページにまとめ、生徒が自分の言葉で言い直す。
 
