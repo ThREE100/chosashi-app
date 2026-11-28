@@ -35,9 +35,10 @@ for M in scripts():
     if alt:
         ng += [x.replace(tag + ':', tag + ' 別解:') for x in common(tag, altp, fig_dir=FIG, max_pages=24) if 'ページ数' not in x]
         for k, p in alt_pages(alt):
-            if not 1 <= k <= len(M['pages']):
-                ng.append(f"{tag}: 別解の{k}ページ目が本解答のページの外")
-            if f"## 別解 {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {len(M['pages'])}" not in pr:
+            tot = alt.get('total', len(M['pages']))
+            if not 1 <= k <= tot:
+                ng.append(f"{tag}: 別解の{k}ページ目が別解の版のページの外")
+            if f"## 別解 {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {tot}" not in pr:
                 ng.append(f"{tag}: プロンプトに別解 {k}ページ目がない")
     allp = M['pages'] + altp
     txt = '\n'.join(all_texts(M['pages']))

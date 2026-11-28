@@ -120,7 +120,7 @@ def alt_pages(alt):
 
 def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=None, alt=None):
     """プロンプトのファイル（md）。見出しの形は貼り付け文が参照するので変えない。
-    alt：別解の版（本解答の一部のページだけを差し替える）。同じファイルの後ろに「## 別解 Nページ目：…」で並べる。"""
+    alt：別解の版（dict(title, note, pages=[(別解の版の中のページ番号, page)], total=別解の版の全ページ数)）。同じファイルの後ろに「## 別解 Nページ目：…」で並べる。"""
     n = len(pages)
     pr = [f"# {title}", ""] + intro_lines + ["", SHEETS_NOTE + "「鳥が先生、女性が生徒です。名前は画像に書かないでください」と添えてから、1ページずつ貼る。2ページ目からは同じチャットで続ける。", "",
           f"ファイル名：`{file_prefix}_p01.png`〜`_p{n:02d}.png`、見出し画像 `{file_prefix}_見出し_note.png`／`_見出し_IG.png`。", ""]
@@ -137,9 +137,9 @@ def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=Non
     if alt:
         ks = [k for k, _ in alt_pages(alt)]
         pr += [f"# {alt['title']}", "", alt['note'], "",
-               f"別解のページは、本解答の同じ番号のページ（{'・'.join(map(str, ks))}ページ目）と差し替えて使う。ほかのページは本解答と同じ画像。ファイル名は `{file_prefix}_別解_p{ks[0]:02d}.png` の形。", ""]
+               f"別解のページ（{'・'.join(map(str, ks))}ページ目。番号は別解の版の中の番号）。ファイル名は `{file_prefix}_別解_p{ks[0]:02d}.png` の形。", ""]
         for k, page in alt_pages(alt):
-            pr += [f"## 別解 {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt(pages, k, page, url_of), "```", ""]
+            pr += [f"## 別解 {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt([None] * alt.get('total', n), k, page, url_of), "```", ""]
     pr += ["## 見出し画像（note用 1280×670）", "", "```", header_prompt(header, scene, 1280, 670, 'landscape note.com'), "```", "",
            "## 見出し画像（Instagram用 1080×1440）", "", "```", header_prompt(header, scene, 1080, 1440, 'portrait Instagram (3:4)'), "```", ""]
     return "\n".join(pr)

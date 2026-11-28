@@ -1,6 +1,6 @@
 # ChatGPTに貼る指示文（GitHubから直接読み込ませる形・毎日ドリル 第1日（夜） 学習まんが）
 
-使い方：GitHubと接続したChatGPTに、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付し、「ここから」〜「ここまで」を貼る。1回の返事で1ページだけ作らせ、2ページ目からは同じチャットで下の1行を送る（全20ページ＋見出し画像2枚）。
+使い方：GitHubと接続したChatGPTに、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付し、「ここから」〜「ここまで」を貼る。1回の返事で1ページだけ作らせ、2ページ目からは同じチャットで下の1行を送る（全22ページ＋見出し画像2枚）。
 ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/day001-pm-manga_prompts.md` の該当ページのコードブロックの中身を、そのまま全文貼る（6枚の添付と一言はそのまま）。
 
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day001-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
@@ -8,9 +8,9 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 - 2ページ目：PM-01_mondai.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_mondai.png
 - 4ページ目：PM-01_housha.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_housha.png
 - 7ページ目：PM-01_houkoukaku.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkoukaku.png
-- 13ページ目：PM-01_kouten.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png
-- 14ページ目：PM-01_zahyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_zahyou.png
-- 19ページ目：PM-01_kotae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kotae.png
+- 15ページ目：PM-01_kouten.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png
+- 16ページ目：PM-01_zahyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_zahyou.png
+- 21ページ目：PM-01_kotae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kotae.png
 
 ---ここから---
 
@@ -23,14 +23,14 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day001-p
 - 名前・役割名は画像のどこにも書かないでください。話し手は、絵と吹き出しのしっぽで見分けます。
 - 大きさは 1024×1536（縦長）。作るのはこの1ページだけです。
 - プロンプトに「FIGURE SLOT」があるページでは、添付した図の画像を、指定の枠にそのまま置いてください。図を描き直したり、線・文字・数字を変えたりしないでください。
-- 作る前に、読み込んだプロンプトの最初の1行（「Draw page 1 of 20 …」で始まる行）をそのまま返事に書いて、正しいプロンプトを読めたことを示してから画像を作ってください。読めなかったときは、画像を作らずに「読めなかった」と答えてください。
+- 作る前に、読み込んだプロンプトの最初の1行（「Draw page 1 of 22 …」で始まる行）をそのまま返事に書いて、正しいプロンプトを読めたことを示してから画像を作ってください。読めなかったときは、画像を作らずに「読めなかった」と答えてください。
 
 ---ここまで---
 
 2ページ目以降は、同じチャットで次の1行だけを送る（○に数字）。図のあるページは、その図のPNGを添付してから送る。
 「同じファイルの『## ○ページ目：…』の見出しの下のプロンプトで、同じやり方で次の1枚を作ってください。最初の1行を書いてから作ってください。」
 
-途中のページから作り直すとき（例：4ページ目から）は、上の「ここから」〜「ここまで」の『## 1ページ目：扉：3つの点と地積を出す』をそのページの見出しに、「Draw page 1 of 20」をそのページの番号に替えて貼る。
+途中のページから作り直すとき（例：4ページ目から）は、上の「ここから」〜「ここまで」の『## 1ページ目：扉：3つの点と地積を出す』をそのページの見出しに、「Draw page 1 of 22」をそのページの番号に替えて貼る。
 
 見出し画像は、次の1行を送る（大きさはプロンプトのとおり）。
 「同じファイルの『## 見出し画像（note用 1280×670）』の見出しの下のプロンプトで、同じやり方で1枚作ってください。最初の1行を書いてから作ってください。」（Instagram用は見出しを『## 見出し画像（Instagram用 1080×1440）』に替える）
@@ -46,17 +46,19 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day001-p
 - ## 7ページ目：交点①：直線を「点と方向角」で表す　← 図を添付：PM-01_houkoukaku.png
 - ## 8ページ目：交点②：2本の方向角を出す
 - ## 9ページ目：交点③：方向角を tan ＋ i に直す
-- ## 10ページ目：交点④：＋ i を付けると何が出るか
-- ## 11ページ目：交点⑤：X を計算する
-- ## 12ページ目：交点⑥：Y を計算する
-- ## 13ページ目：交点⑦：点Rを確かめる・90°に近い線　← 図を添付：PM-01_kouten.png
-- ## 14ページ目：座標法①：順番と式　← 図を添付：PM-01_zahyou.png
-- ## 15ページ目：座標法②：Yの差を4つ出す
-- ## 16ページ目：座標法③：掛けて足す
-- ## 17ページ目：座標法④：2で割って切り捨て
-- ## 18ページ目：座標法⑤：電卓なら対角線で1回
-- ## 19ページ目：答えの図　← 図を添付：PM-01_kotae.png
-- ## 20ページ目：まとめ：この問題のポイント
+- ## 10ページ目：交点④：tan で直線の式を書く
+- ## 11ページ目：交点⑤：2本の式から Y を消す
+- ## 12ページ目：交点⑥：＋ i で右辺を1回で作る
+- ## 13ページ目：交点⑦：X を電卓で出す
+- ## 14ページ目：交点⑧：Y を計算する
+- ## 15ページ目：交点⑨：点Rを確かめる・90°に近い線　← 図を添付：PM-01_kouten.png
+- ## 16ページ目：座標法①：順番と式　← 図を添付：PM-01_zahyou.png
+- ## 17ページ目：座標法②：Yの差を4つ出す
+- ## 18ページ目：座標法③：掛けて足す
+- ## 19ページ目：座標法④：2で割って切り捨て
+- ## 20ページ目：座標法⑤：電卓なら対角線で1回
+- ## 21ページ目：答えの図　← 図を添付：PM-01_kotae.png
+- ## 22ページ目：まとめ：この問題のポイント
 
 別解の版（同じファイルの後ろ。本解答の同じ番号のページと差し替えて使う。最初の1行は本解答と同じ「Draw page ○ of …」）：
 
