@@ -343,9 +343,9 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 10ページ目：交点④：X を出す式の意味
+## 10ページ目：交点④：＋ i を付けると何が出るか
 
-ねらい：2本の直線の式から、交点の X を出す式の形と、i を付ける理由をつかむ。
+ねらい：＋ i が a・b の中にあることを示し、(点) × (tan ＋ i) を展開すると実部に「点のX × tan − 点のY」が出ることを一段ずつ見せ、X の式につなげる。
 
 ```
 Draw page 10 of 20 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -358,23 +358,27 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Four panels stacked vertically: three wide whiteboard panels and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with two lines of explanation in dark navy.
-      words inside the drawing (exactly these, nothing else): 「直線：Y ＝ 点のY ＋ tan ×（X − 点のX）」、「2本のYが同じになる X が交点」
-PANEL 2 (wide, middle): The same whiteboard style with the formula; the word Real is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「X ＝ Real((K1 × a − S × b) ÷ (a − b))」
-PANEL 3 (short strip, bottom): The student tilts her head; the teacher explains with one wing raised.
+PANEL 1 (wide, first): A whiteboard with two lines in dark navy; the part ＋ i in each line is circled in red and highlighted in yellow.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「＋ i は a・b の中」
+      words inside the drawing (exactly these, nothing else): 「a ＝ tan(α) ＋ i」、「b ＝ tan(β) ＋ i」
+PANEL 2 (wide, second): A whiteboard with three lines of expansion written step by step in dark navy; the last line is highlighted in yellow.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点を x ＋ yi として掛ける」
+      words inside the drawing (exactly these, nothing else): 「(x ＋ yi) × (t ＋ i)」、「＝ xt ＋ xi ＋ yti ＋ yi²」、「i² ＝ −1 で 実部 ＝ xt − y」
+PANEL 3 (wide, third): A whiteboard with two lines in dark navy; the word Real is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「Real(K1 × a) ＝ 534.83 × tan(α) − 416.21」、「X ＝ Real((K1 × a − S × b) ÷ (a − b))」
+PANEL 4 (short strip, bottom): The student points at the yellow line, convinced; the teacher nods.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「どうして ＋ i を付けるの？」
-      - speech bubble from the TEACHER (tail points at the teacher): 「掛けると実部に点のX×tan−点のYが出るの」
+      - speech bubble from the STUDENT (tail points at the student): 「実部に X × tan − Y が出る！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「直線の式の形よ」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 4 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
 ## 11ページ目：交点⑤：X を計算する
