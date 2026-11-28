@@ -143,6 +143,24 @@ BETSUKAI_MATOME = matome('この問題のポイント',
                          ['観測角は後視の向きに時計回りに足す', '交点は t ＝ たすき掛けの比', 'R ＝ K1 ＋ t × (K2 − K1)', '座標法は小数第2位の座標で', '地積は切り捨てて298.81㎡'],
                          '式の形と符号、もう迷いません！', 'それで本番の点の計算も怖くないわ')
 
+# 交点の全体像（2026-11-28 ユーザー指示：細かい計算の前に、何のために・どんな順で解くかを見せる）
+KOUTEN_GAIYOU = dict(caption='交点の全体像：点Rを出す道すじ', aim='点Rは観測していない点で、東と南の2本の筆界の交点として計算で出すこと、未知数が X と Y の2つなので2本の線の式を使うこと、このあとの計算が5段で進むことを、細かい式に入る前につかむ。',
+    layout='Four panels stacked vertically: one large panel on top holding an exact figure, two wide whiteboard panels, and a short strip at the bottom.',
+    panels=[
+        dict(size='large, top', art='A clean panel with only the attached exact figure in it.',
+             narration='Rは東と南の筆界が交わる点',
+             fig=dict(name='PM-01_gaiyou', kind='sub', rect=(158, 110) + FIG_S, road=False,
+                      points=['K1', 'K2', 'S', 'M', 'R'],
+                      lines=[dict(a='K1', b='K2', style='bold'), dict(a='K2', b='R', style='dash'), dict(a='S', b='M', style='bold'),
+                             dict(a='M', b='R', style='dash')])),
+        dict(size='wide, second', art='A whiteboard with two lines in dark navy; the second line is highlighted in yellow.',
+             words=['わかるのは、線ごとに通る2点', '未知数は X と Y の2つ → 線の式も2本']),
+        dict(size='wide, third', art='A whiteboard with a numbered list of five short steps in dark navy, each on its own line, connected by small downward arrows.',
+             words=['① 線の向き（方向角）を出す', '② 向きを tan ＋ i に直す', '③ 2本の線の式から X', '④ X を入れて Y', '⑤ 図で確かめる']),
+        dict(size='short strip, bottom', art='The student looks at the list, relieved; the teacher points at it with one wing.', chars='student left, teacher right',
+             talk=[(S, '式の前に道すじを見るんだ'), (T, '迷ったらこの5段に戻るの')]),
+    ])
+
 # 本解答：交点は「点と方向角」で直線を表し、方向角を tan(方向角) ＋ i に直して X、次に Y を出す（2026-11-28 ユーザー指示で本解答に）
 HONKAI_KOUTEN = [
     dict(caption='交点①：直線を「点と方向角」で表す', aim='2本の筆界の直線を、それぞれ「通る点」と「向き（方向角）」で表し、交点はその両方の上にあることをつかむ。',
@@ -329,6 +347,7 @@ MANGA = dict(
                  dict(size='short strip, bottom', art='The student points at the last digit; the teacher nods.', chars='student left, teacher right',
                       talk=[(S, '416.0983…は416.10ですね'), (T, '【注】の2、小数第3位で四捨五入')]),
              ]),
+        KOUTEN_GAIYOU,
         *HONKAI_KOUTEN,
         dict(caption='座標法①：順番と式', aim='座標法の式の形と、点を回る順番（P→Q→R→S→P）を正確な図で見せる。',
              layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
