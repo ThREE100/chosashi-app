@@ -14,6 +14,7 @@ GitHub のリポジトリ ThREE100/chosashi-app（https://github.com/ThREE100/ch
   - 4ページ目：PM-01_housha.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_housha.png
   - 7ページ目：PM-01_gaiyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_gaiyou.png
   - 8ページ目：PM-01_houkoukaku.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkoukaku.png
+  - 10ページ目：PM-01_houkou_ab.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkou_ab.png
   - 16ページ目：PM-01_kouten.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png
   - 17ページ目：PM-01_zahyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_zahyou.png
   - 22ページ目：PM-01_kotae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kotae.png

@@ -52,13 +52,67 @@ def make_svg(spec, P):
         return s.replace('</svg>', _coord_labels(fig, ans, spec.get('coord_pos', {})) + '</svg>')
     if kind == 'sub':
         keep = spec['points']
-        sub = dict(points={k: dict(fig['points'][k], kind=spec.get('kinds', {}).get(k, fig['points'][k]['kind'])) for k in keep},
+        lp = spec.get('label_pos', {})
+        sub = dict(points={k: dict(fig['points'][k], kind=spec.get('kinds', {}).get(k, fig['points'][k]['kind']),
+                                   **(dict(dx=lp[k][0], dy=lp[k][1]) if k in lp else {})) for k in keep},
                    polys=[pg for pg in fig.get('polys', []) if all(n in keep for n in pg['pts'])],
                    lines=spec['lines'], texts=spec.get('texts', fig.get('texts', [])))
         if 'road' in fig and spec.get('road', True):
             sub['road'] = fig['road']
-        return figure.svg_generic(sub, reveal=True, vh=VH)
+        svg = figure.svg_generic(sub, reveal=True, vh=VH)
+        if spec.get('angles') or spec.get('legend'):
+            svg = svg.replace('</svg>', _angles(sub, spec) + '</svg>')
+        return svg
     raise ValueError(kind)
+
+
+def _angles(sub, spec):
+    """方向角の図：angles＝[{at, to, color, r, text, tdx, tdy}] で、点 at から北（X軸）の向きの補助線と、
+    北から時計回りに at→to の向きまでの弧（矢じりつき）、at→to の向きの矢印を色で描く。角は座標から計算する（台本に書かない）。
+    legend＝[{x, y, color, text}]（viewBox の位置）で、色の意味を書く。"""
+    import cmath
+    import math
+    P = {k: tuple(v['xy']) for k, v in sub['points'].items()}
+    extra = [tuple(t['xy']) for t in sub.get('texts', [])]
+    if 'road' in sub:
+        extra += [tuple(sub['road']['a']), tuple(sub['road']['b'])]
+    h0 = figure.H
+    figure.H = VH
+    try:
+        f = figure.Fig(list(P.values()) + extra)
+        out = []
+
+        def head(x, y, ang, c, size=16):
+            # ang：画面上の向き（ラジアン、x右・y下）
+            a1, a2 = ang + math.radians(150), ang - math.radians(150)
+            return (f'<polygon points="{x:.1f},{y:.1f} {x + size * math.cos(a1):.1f},{y + size * math.sin(a1):.1f} '
+                    f'{x + size * math.cos(a2):.1f},{y + size * math.sin(a2):.1f}" fill="{c}"/>')
+        for a in spec.get('angles', []):
+            c, r = a['color'], a.get('r', 60)
+            za, zb = complex(*P[a['at']]), complex(*P[a['to']])
+            deg = math.degrees(cmath.phase(zb - za)) % 360          # 北（X）から時計回り
+            x0, y0 = f.xy(P[a['at']])
+            t = math.radians(deg)
+            dx, dy = math.sin(t), -math.cos(t)                       # 画面での向き
+            out.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{y0 - r - 40:.1f}" stroke="{c}" stroke-width="3" stroke-dasharray="8 6"/>')
+            out.append(head(x0, y0 - r - 44, -math.pi / 2, c, 14))
+            out.append(f'<text x="{x0:.1f}" y="{y0 - r - 54:.1f}" font-size="22" fill="{c}" font-weight="700" text-anchor="middle" '
+                       f'stroke="#fff" stroke-width="6" paint-order="stroke">北（X）</text>')
+            ex, ey = x0 + r * dx, y0 + r * dy
+            large = 1 if deg > 180 else 0
+            out.append(f'<path d="M {x0:.1f} {y0 - r:.1f} A {r} {r} 0 {large} 1 {ex:.1f} {ey:.1f}" fill="none" stroke="{c}" stroke-width="4"/>')
+            out.append(head(ex, ey, math.atan2(dy, dx) + math.pi / 2, c))  # 弧の終わりは時計回りの接線の向き
+            L = a.get('len', 95)
+            out.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0 + L * dx:.1f}" y2="{y0 + L * dy:.1f}" stroke="{c}" stroke-width="7" stroke-linecap="round"/>')
+            out.append(head(x0 + (L + 8) * dx, y0 + (L + 8) * dy, math.atan2(dy, dx), c, 22))
+            out.append(f'<text x="{x0 + a.get("tdx", 0):.1f}" y="{y0 + a.get("tdy", 0):.1f}" font-size="26" fill="{c}" font-weight="700" '
+                       f'text-anchor="{a.get("anchor", "start")}" stroke="#fff" stroke-width="7" paint-order="stroke">{E(a["text"])}</text>')
+        for g in spec.get('legend', []):
+            out.append(f'<line x1="{g["x"]:.1f}" y1="{g["y"] - 8:.1f}" x2="{g["x"] + 40:.1f}" y2="{g["y"] - 8:.1f}" stroke="{g["color"]}" stroke-width="7" stroke-linecap="round"/>')
+            out.append(f'<text x="{g["x"] + 52:.1f}" y="{g["y"]:.1f}" font-size="26" fill="{g["color"]}" font-weight="700">{E(g["text"])}</text>')
+        return ''.join(out)
+    finally:
+        figure.H = h0
 
 
 def specs():

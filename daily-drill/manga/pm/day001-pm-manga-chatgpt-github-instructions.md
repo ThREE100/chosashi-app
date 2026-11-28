@@ -9,6 +9,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 - 4ページ目：PM-01_housha.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_housha.png
 - 7ページ目：PM-01_gaiyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_gaiyou.png
 - 8ページ目：PM-01_houkoukaku.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkoukaku.png
+- 10ページ目：PM-01_houkou_ab.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_houkou_ab.png
 - 16ページ目：PM-01_kouten.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kouten.png
 - 17ページ目：PM-01_zahyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_zahyou.png
 - 22ページ目：PM-01_kotae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-01_kotae.png
@@ -47,7 +48,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day001-p
 - ## 7ページ目：交点の全体像：点Rを出す道すじ　← 図を添付：PM-01_gaiyou.png
 - ## 8ページ目：交点①：直線を「点と方向角」で表す　← 図を添付：PM-01_houkoukaku.png
 - ## 9ページ目：交点②：2本の方向角を出す
-- ## 10ページ目：交点③：方向角を tan ＋ i に直す
+- ## 10ページ目：交点③：方向角を tan ＋ i に直す　← 図を添付：PM-01_houkou_ab.png
 - ## 11ページ目：交点④：tan で直線の式を書く
 - ## 12ページ目：交点⑤：2本の式から Y を消す
 - ## 13ページ目：交点⑥：＋ i で右辺を1回で作る
