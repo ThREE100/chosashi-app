@@ -439,9 +439,9 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 PANEL 1 (wide, top): A whiteboard with two rearranged equations aligned one above the other in dark navy; the right-hand sides are underlined.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「Y を左にそろえて並べかえる」
       words inside the drawing (exactly these, nothing else): 「X × tanα − Y ＝ 534.83 × tanα − 416.21」、「X × tanβ − Y ＝ 521.78 × tanβ − 400.86」
-PANEL 2 (wide, middle): The same whiteboard style; a fraction written with a horizontal bar, the whole fraction highlighted in yellow.
+PANEL 2 (wide, middle): The same whiteboard style. On the left, the first phrase; to its right, a fraction: the second phrase as the numerator above a horizontal bar and the third phrase as the denominator below it, in dark navy; the whole fraction highlighted in yellow.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「上の式 − 下の式で Y が消える」
-      words inside the drawing (exactly these, nothing else): 「X ＝ 右辺の差 ÷（tanα − tanβ）」
+      words inside the drawing (exactly these, nothing else): 「X ＝」、「(534.83 × tanα − 416.21) − (521.78 × tanβ − 400.86)」、「tanα − tanβ」
 PANEL 3 (short strip, bottom): The student looks at the long right-hand sides, a little worried; the teacher raises one wing.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「右辺を作るのが大変そう」
