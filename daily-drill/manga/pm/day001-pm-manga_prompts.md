@@ -405,7 +405,7 @@ PANEL 2 (wide, middle): The same whiteboard style; a fraction written with a hor
 PANEL 3 (short strip, bottom): The student looks at the long right-hand sides, a little worried; the teacher raises one wing.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「右辺を作るのが大変そう」
-      - speech bubble from the TEACHER (tail points at the teacher): 「そこで ＋ i の出番よ」
+      - speech bubble from the TEACHER (tail points at the teacher): 「点に tan ＋ i を掛けるの」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
@@ -416,7 +416,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 
 ## 12ページ目：交点⑥：＋ i で右辺を1回で作る
 
-ねらい：(点) × (tan ＋ i) を展開すると実部に右辺「点のX × tan − 点のY」が出ることを一段ずつ見せ、X の式を複素数の形にまとめる。
+ねらい：点は電卓に X ＋ Yi の1つの数で入っているので、右辺「点のX × tan − 点のY」を作るには点に tan ＋ i を掛ければよいことを、K1 の数で展開して見せ、X の式を複素数の形にまとめる。
 
 ```
 Draw page 12 of 22 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -432,17 +432,18 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Four panels stacked vertically: three wide whiteboard panels and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, first): A whiteboard with three lines of expansion written step by step in dark navy; the last line is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点 x ＋ yi に掛ける」
-      words inside the drawing (exactly these, nothing else): 「(x ＋ yi) × (tan ＋ i)」、「＝ x tan ＋ xi ＋ y tan i ＋ yi²」、「i² ＝ −1 で 実部 ＝ x tan − y」
-PANEL 2 (wide, second): A whiteboard with two lines in dark navy; the part ＋ i in a is circled in red.
-      words inside the drawing (exactly these, nothing else): 「a ＝ tanα ＋ i で」、「Real(K1 × a) ＝ 534.83 × tanα − 416.21」
-PANEL 3 (wide, third): A whiteboard with two lines in dark navy; the second line is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「a − b ＝ tanα − tanβ（i が消える）」、「X ＝ Real((K1 × a − S × b) ÷ (a − b))」
+PANEL 1 (wide, first): A whiteboard with two lines in dark navy; the second line is underlined.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点は電卓に X ＋ Yi の1つの数」
+      words inside the drawing (exactly these, nothing else): 「K1 ＝ 534.83 ＋ 416.21i」、「ほしい右辺：534.83 × tanα − 416.21」
+PANEL 2 (wide, second): A whiteboard with the expansion written step by step in dark navy; the last line is highlighted in yellow.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「K1 に a ＝ tanα ＋ i を掛ける」
+      words inside the drawing (exactly these, nothing else): 「(534.83 ＋ 416.21i) × (tanα ＋ i)」、「i² ＝ −1 で 実部 ＝ 534.83 × tanα − 416.21」
+PANEL 3 (wide, third): A whiteboard with one line in dark navy, highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「X ＝ Real((K1 × a − S × b) ÷ (a − b))」
 PANEL 4 (short strip, bottom): The student points at the yellow line, convinced; the teacher nods.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「右辺が実部に出る！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「だから ＋ i なの」
+      - speech bubble from the STUDENT (tail points at the student): 「掛けるだけで右辺が出る！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「だから ＋ i を付けるの」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
