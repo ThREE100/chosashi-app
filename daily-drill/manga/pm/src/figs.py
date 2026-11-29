@@ -10,6 +10,7 @@ from html import escape as E
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from common import DD, FIG, problem, scripts  # noqa: E402
+from dentaku import KEY_W, _key_rows, keys_height  # noqa: E402
 sys.path.insert(0, DD)
 import figure  # noqa: E402
 
@@ -63,7 +64,35 @@ def make_svg(spec, P):
         if spec.get('angles') or spec.get('legend'):
             svg = svg.replace('</svg>', _angles(sub, spec) + '</svg>')
         return svg
+    if kind == 'keys':
+        return keys_svg(spec['rows'])
     raise ValueError(kind)
+
+
+def keys_svg(rows):
+    """電卓版のキーの図：キー（角の丸い枠）と、その下に電卓の画面（入力した式と表示）。キー列・式・表示は dentaku.py が計算したもの。"""
+    H = keys_height(rows)
+    font = 'font-family="Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif"'
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {KEY_W} {H}" {font}>',
+           f'<rect x="2" y="2" width="{KEY_W - 4}" height="{H - 4}" rx="18" fill="#fff" stroke="#d5dbd8" stroke-width="3"/>']
+    y = 24
+    for r in rows:
+        for line in _key_rows(r['keys']):
+            for x, k, w in line:
+                if k.startswith('#'):
+                    out.append(f'<text x="{x + w / 2:.1f}" y="{y + 40}" font-size="32" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(k[1:])}</text>')
+                else:
+                    out.append(f'<rect x="{x}" y="{y}" width="{w}" height="54" rx="10" fill="#eef2f0" stroke="{figure.INK}" stroke-width="2.5"/>'
+                               f'<text x="{x + w / 2:.1f}" y="{y + 37}" font-size="27" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(k)}</text>')
+            y += 66
+        if r.get('screen'):
+            out.append(f'<rect x="30" y="{y + 4}" width="{KEY_W - 60}" height="104" rx="10" fill="#e3ece5" stroke="#5f7a6a" stroke-width="3"/>')
+            out.append(f'<text x="50" y="{y + 44}" font-size="28" fill="{figure.INK}">{E(r["screen"])}</text>')
+            out.append(f'<text x="{KEY_W - 50}" y="{y + 92}" font-size="34" font-weight="700" fill="{figure.INK}" text-anchor="end">{E(r["display"])}</text>')
+            y += 118
+        y += 22
+    out.append('</svg>')
+    return ''.join(out)
 
 
 def _angles(sub, spec):
@@ -119,7 +148,7 @@ def specs():
     """[(台本, fig の指定)]"""
     out = []
     for M in scripts():
-        pages = M['pages'] + [pg for _, pg in (M.get('betsukai') or {}).get('pages', [])]
+        pages = M['pages'] + [pg for key in ('betsukai', 'dentaku') for _, pg in (M.get(key) or {}).get('pages', [])]
         for pg in pages:
             for p in pg['panels']:
                 if p.get('fig') and p['fig']['name'] not in [f['name'] for m, f in out if m is M]:

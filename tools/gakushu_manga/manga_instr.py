@@ -4,7 +4,7 @@ REPO = 'https://github.com/ThREE100/chosashi-app/blob/main/'
 RAW = 'https://raw.githubusercontent.com/ThREE100/chosashi-app/main/'
 
 
-def instructions(label, prompts_rel, pages, file_prefix, kata_rel, figs=None, alt=None):
+def instructions(label, prompts_rel, pages, file_prefix, kata_rel, figs=None, alt=None, extra=None):
     """label: 「一枚まとめ B-01」など。prompts_rel / kata_rel：リポジトリの中のパス。figs: [(ページ, 図の名前, リポジトリの中のパス)]。"""
     n = len(pages)
     heads = [f"## {k}ページ目：{p['caption']}" for k, p in enumerate(pages, 1)]
@@ -61,4 +61,7 @@ def instructions(label, prompts_rel, pages, file_prefix, kata_rel, figs=None, al
     if alt:
         gp += ["", "別解の版（同じファイルの後ろ。本解答の同じ番号のページと差し替えて使う。最初の1行は本解答と同じ「Draw page ○ of …」）：", ""]
         gp += [f"- ## 別解 {k}ページ目：{cap}" + ("　← 図を添付：" + "、".join(n + ".png" for n in fn) if fn else "") for k, cap, fn in alt]
+    for lb, note, rows in (extra or []):
+        gp += ["", note, ""]
+        gp += [f"- ## {lb} {k}ページ目：{cap}" + ("　← 図を添付：" + "、".join(n + ".png" for n in fn) if fn else "") for k, cap, fn in rows]
     return "\n".join(cx), "\n".join(gp)

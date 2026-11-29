@@ -122,6 +122,7 @@ def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=Non
     """プロンプトのファイル（md）。見出しの形は貼り付け文が参照するので変えない。
     alt：別解の版（dict(title, note, pages=[(別解の版の中のページ番号, page)], total=別解の版の全ページ数)）。同じファイルの後ろに「## 別解 Nページ目：…」で並べる。"""
     n = len(pages)
+    alts = alt if isinstance(alt, list) else ([alt] if alt else [])
     pr = [f"# {title}", ""] + intro_lines + ["", SHEETS_NOTE + "「鳥が先生、女性が生徒です。名前は画像に書かないでください」と添えてから、1ページずつ貼る。2ページ目からは同じチャットで続ける。", "",
           f"ファイル名：`{file_prefix}_p01.png`〜`_p{n:02d}.png`、見出し画像 `{file_prefix}_見出し_note.png`／`_見出し_IG.png`。", ""]
     fl = figs_of(pages)
@@ -129,17 +130,18 @@ def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=Non
         pr += ["## 差し込む図（Claudeが作った正確な図。描き直させない）", "",
                "| ページ | 図のファイル | 置く枠（x, y, 幅, 高さ px） | URL |", "|---|---|---|---|"]
         pr += [f"| {k} | `{f['name']}.png` | {f['rect'][0]}, {f['rect'][1]}, {f['rect'][2]}, {f['rect'][3]} | {url_of(f) if url_of else ''} |" for k, _, f in fl]
-        pr += [f"| 別解{k} | `{p['fig']['name']}.png` | {', '.join(str(v) for v in p['fig']['rect'])} | {url_of(p['fig']) if url_of else ''} |"
-               for k, pg in alt_pages(alt) for p in pg['panels'] if p.get('fig')]
+        pr += [f"| {a.get('label', '別解')}{k} | `{p['fig']['name']}.png` | {', '.join(str(v) for v in p['fig']['rect'])} | {url_of(p['fig']) if url_of else ''} |"
+               for a in alts for k, pg in alt_pages(a) for p in pg['panels'] if p.get('fig')]
         pr += ["", "図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。", ""]
     for k, page in enumerate(pages, 1):
         pr += [f"## {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt(pages, k, page, url_of), "```", ""]
-    if alt:
-        ks = [k for k, _ in alt_pages(alt)]
-        pr += [f"# {alt['title']}", "", alt['note'], "",
-               f"別解のページ（{'・'.join(map(str, ks))}ページ目。番号は別解の版の中の番号）。ファイル名は `{file_prefix}_別解_p{ks[0]:02d}.png` の形。", ""]
-        for k, page in alt_pages(alt):
-            pr += [f"## 別解 {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt([None] * alt.get('total', n), k, page, url_of), "```", ""]
+    for a in alts:
+        lb = a.get('label', '別解')
+        ks = [k for k, _ in alt_pages(a)]
+        pr += [f"# {a['title']}", "", a['note'], "",
+               f"{lb}のページ（{'・'.join(map(str, ks))}ページ目。番号は{lb}の版の中の番号）。ファイル名は `{file_prefix}_{lb}_p{ks[0]:02d}.png` の形。", ""]
+        for k, page in alt_pages(a):
+            pr += [f"## {lb} {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt([None] * a.get('total', n), k, page, url_of), "```", ""]
     pr += ["## 見出し画像（note用 1280×670）", "", "```", header_prompt(header, scene, 1280, 670, 'landscape note.com'), "```", "",
            "## 見出し画像（Instagram用 1080×1440）", "", "```", header_prompt(header, scene, 1080, 1440, 'portrait Instagram (3:4)'), "```", ""]
     return "\n".join(pr)

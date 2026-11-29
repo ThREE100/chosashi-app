@@ -1,5 +1,5 @@
 """ChatGPT・Codexが作ったページの画像に、Claudeが作った正確な図を、プロンプトで指定した枠にそのまま貼り直す。
-使い方：python3 tools/gakushu_manga/paste_fig.py <生成した画像> <プロンプトのmd> <ページ番号（別解のページは「別解7」の形）> [出力（省略時は _fig を付けた名前）]
+使い方：python3 tools/gakushu_manga/paste_fig.py <生成した画像> <プロンプトのmd> <ページ番号（別解のページは「別解7」、電卓版は「電卓版3」の形）> [出力（省略時は _fig を付けた名前）]
 図は、プロンプトのmdと同じフォルダの fig/<名前>.png を使う。生成した画像は 1024×1536 にそろえてから貼る（縦横比を保ち中央で切る）。"""
 import os
 import re
@@ -12,7 +12,7 @@ W, H = 1024, 1536
 def slots(md_path, page):
     out = []
     for line in open(md_path, encoding='utf-8'):
-        m = re.match(r'\|\s*((?:別解)?\d+)\s*\|\s*`([^`]+)\.png`\s*\|\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\s*\|', line)
+        m = re.match(r'\|\s*((?:別解|電卓版)?\d+)\s*\|\s*`([^`]+)\.png`\s*\|\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\s*\|', line)
         if m and m.group(1) == str(page):
             out.append((m.group(2), tuple(int(m.group(i)) for i in range(3, 7))))
     return out

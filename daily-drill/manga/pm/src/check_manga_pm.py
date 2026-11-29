@@ -18,7 +18,34 @@ import build_manga_pm as BLD  # noqa: E402
 import figs  # noqa: E402
 import calc as CALC  # noqa: E402
 from manga_core import figs_of, alt_pages  # noqa: E402
+import dentaku as DK  # noqa: E402
 from manga_check import common, all_texts, numbers_from  # noqa: E402
+
+def DK_CHECK(M):
+    """電卓版：キー列・画面・表示を dentaku.py で計算し直し、キーの図と、点の数を問題データと照らす。"""
+    ng = []
+    dk = M['dentaku']
+    P = problem(M['problem'])
+    run, _ = DK.run(dk['steps'], {})
+    for st in run:
+        if st.get('point'):
+            xy = P['fig']['points'][st['point']]['xy']
+            if abs(st['value'] - complex(*xy)) > 1e-9:
+                ng.append(f"電卓版の点{st['point']}の数が問題データ {xy} と違う")
+    for _, pg in alt_pages(dk):
+        for p in pg['panels']:
+            f = p.get('fig')
+            if f and f['kind'] == 'keys':
+                want = [dict(keys=r['keys'], screen=r['screen'], display=r['display']) if f['screen'] else dict(keys=r['keys'])
+                        for r in run if r['title'] in f['steps']]
+                if want != f['rows'] or tuple(f['rect']) != DK.keys_rect(want, y=f['rect'][1]):
+                    ng.append(f"電卓版の図 {f['name']} のキー・表示が計算し直したものと違う")
+    ans = {a['label']: a['value'] for a in P['answers']}
+    x, y = run[-3]['value'].real, run[-1]['value'].real
+    if [f'{x:.2f}', f'{y:.2f}'] != ans.get('点R'):
+        ng.append(f'電卓版の点R（{x:.2f}, {y:.2f}）が答え {ans.get("点R")} と違う')
+    return ng
+
 
 ng = []
 for M in scripts():
@@ -40,7 +67,17 @@ for M in scripts():
                 ng.append(f"{tag}: 別解の{k}ページ目が別解の版のページの外")
             if f"## 別解 {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {tot}" not in pr:
                 ng.append(f"{tag}: プロンプトに別解 {k}ページ目がない")
-    allp = M['pages'] + altp
+    dk = M.get('dentaku')
+    dkp = [p for _, p in alt_pages(dk)]
+    if dk:
+        ng += [x.replace(tag + ':', tag + ' 電卓版:') for x in common(tag, dkp, fig_dir=FIG, max_pages=24) if 'ページ数' not in x]
+        if [k for k, _ in alt_pages(dk)] != list(range(1, dk['total'] + 1)):
+            ng.append(f"{tag}: 電卓版のページ番号が1〜{dk['total']}の連番でない")
+        for k, p in alt_pages(dk):
+            if f"## {dk['label']} {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {dk['total']}" not in pr:
+                ng.append(f"{tag}: プロンプトに電卓版 {k}ページ目がない")
+        ng += [f"{tag}: {x}" for x in DK_CHECK(M)]
+    allp = M['pages'] + altp + dkp
     txt = '\n'.join(all_texts(M['pages']))
     txt_all = '\n'.join(all_texts(allp))
     vals = []

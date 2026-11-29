@@ -2,6 +2,7 @@
 座標・角・距離・答えは evening/problems/PM-01.json から（漫画の数は照合スクリプトがデータと突き合わせる）。
 図は figs.py が問題データから作る（fig の kind：mondai＝問題の図、kotae＝答えの図、sub＝一部）。"""
 from manga_kata import S, T, tobira, tsumazuki, matome
+import dentaku as DK
 
 FIG_W, FIG_H = 944, 661   # 図の枠（縦横比は図の viewBox 1000×700 と同じ）
 FIG_S = (708, 496)        # 小さめの図の枠（同じ縦横比）
@@ -50,6 +51,8 @@ CALC = [
     ('(K1 * (tan(argd(K2 - K1)) + 1j) - S * (tan(argd(M - S)) + 1j)) / (tan(argd(K2 - K1)) - tan(argd(M - S)))', '521.6243… ＋ 400.9867…i'),
     (f'(K1 + ({T_}) * (K2 - K1)).real', '521.6243…'),
     (f'(K1 + ({T_}) * (K2 - K1)).imag', '416.4898…'),
+    # 電卓版：(交点のX − K1) × a の虚部（使わない数として見せる）
+    (f'(((K1 + ({T_}) * (K2 - K1)).real - K1) * (tan(argd(K2 - K1)) + 1j)).imag', '−4.3852…'),
     ('S - Q', '−18.71 − 15.24i'),
 ]
 
@@ -290,6 +293,107 @@ HONKAI_KOUTEN = [
          ]),
 ]
 
+# 電卓版（2026-11-29 ユーザー指示）：交点の計算を、式と電卓の操作（キー・画面・表示）で見せる単独の版。
+# 電卓は夜のドリル・記述式の記事と同じキヤノン F-789SG（複素数モード、角度は度）。キー列・画面の式・表示は dentaku.py が計算する（手で書かない）。
+DK_STEPS = [
+    dict(title='K1', point='K1', toks=['534.83', '+', '416.21', 'i'], sto='A'),
+    dict(title='K2', point='K2', toks=['527.28', '+', '416.37', 'i'], sto='B'),
+    dict(title='S', point='S', toks=['521.78', '+', '400.86', 'i'], sto='C'),
+    dict(title='M', point='M', toks=['521.71', '+', '407.89', 'i'], sto='D'),
+    dict(title='a', toks=['tan', 'arg', 'B', '-', 'A', ')', ')', '+', 'i'], sto='X'),
+    dict(title='b', toks=['tan', 'arg', 'D', '-', 'C', ')', ')', '+', 'i'], sto='Y'),
+    dict(title='分子', toks=['A', '*', 'X', '-', 'C', '*', 'Y']),
+    dict(title='割る', toks=['/', '(', 'X', '-', 'Y', ')']),
+    dict(title='Xの実部', toks=['real', 'ans', ')'], sto='E'),
+    dict(title='Yの掛け算', toks=['(', 'E', '-', 'A', ')', '*', 'X']),
+    dict(title='Yの実部', toks=['real', 'ans', ')']),
+]
+DK_RUN, _ = DK.run(DK_STEPS, {})
+
+
+def dk_fig(name, titles, screen=True, y=380):
+    rows = [dict(keys=r['keys'], screen=r['screen'], display=r['display']) if screen else dict(keys=r['keys'])
+            for r in DK_RUN if r['title'] in titles]
+    return dict(name=name, kind='keys', rect=DK.keys_rect(rows, y=y), steps=list(titles), screen=screen, rows=rows)
+
+
+def dk_page(caption, aim, narration, words, fig, talk):
+    return dict(caption=caption, aim=aim,
+                layout='Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.',
+                panels=[
+                    dict(size='wide, top', art='A whiteboard with short lines in dark navy; the key part is highlighted in yellow.', narration=narration, words=words),
+                    dict(size='large, middle', art='A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.', fig=fig),
+                    dict(size='short strip, bottom', art='The student presses keys on a scientific calculator; the teacher watches and nods.', chars='student left, teacher right', talk=talk),
+                ])
+
+
+DENTAKU_PAGES = [
+    tobira('電卓で交点Rを出す', 'キーを押す順は？', 'Rも電卓で一気に！', '押す順、言えるかしら？'),
+    dict(caption='電卓①：モードと4つの点を記憶する', aim='複素数モード・角度は度にして、K1・K2・S・M を A〜D に記憶する。',
+         layout='Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.',
+         panels=[
+             dict(size='wide, top', art='A whiteboard with three short lines in dark navy; the last line is highlighted in yellow.',
+                  narration='最初にモードと点を入れる', words=['複素数モード（CMPLX）', '角度の単位は度（D）', 'A＝K1　B＝K2　C＝S　D＝M']),
+             dict(size='large, middle', art='A clean panel with only the attached exact figure (calculator keys) in it.',
+                  fig=dk_fig('PM-01_dk_kioku', ['K1', 'K2', 'S', 'M'], screen=False)),
+             dict(size='short strip, bottom', art='The student presses keys on a scientific calculator; the teacher nods.', chars='student left, teacher right',
+                  talk=[(S, '点を文字に入れておくのね'), (T, 'あとはAやBで呼び出すの')]),
+         ]),
+    dict(caption='電卓②：計算の道すじと記憶の使い道', aim='このあとの計算の式と、記憶 X・Y・E に何を入れるかを先に見せる（記憶の X は座標の X ではない）。',
+         layout='Four panels stacked vertically: one large panel on top holding an exact figure, two wide whiteboard panels, and a short strip at the bottom.',
+         panels=[
+             dict(size='large, top', art='A clean panel with only the attached exact figure in it.',
+                  fig=dict(name='PM-01_houkou_ab', kind='sub', rect=(158, 110) + FIG_S, road=False,
+                           points=['K1', 'K2', 'S', 'M', 'R'],
+                           lines=[dict(a='K1', b='K2', style='bold'), dict(a='K2', b='R', style='dash'), dict(a='S', b='M', style='bold'),
+                                  dict(a='M', b='R', style='dash')],
+                           angles=[dict(at='K1', to='K2', color='#1f5fbf', r=62, text='α ＝ 178°47′', tdx=78, tdy=10),
+                                   dict(at='S', to='M', color='#1e8a4c', r=62, text='β ＝ 90°34′', tdx=-20, tdy=-84, anchor='end')],
+                           label_pos={'K1': (-16, -6), 'S': (-16, 36)},
+                           legend=[dict(x=520, y=612, color='#1f5fbf', text='a ＝ tanα ＋ i：K1→K2 の向き'),
+                                   dict(x=520, y=654, color='#1e8a4c', text='b ＝ tanβ ＋ i：S→M の向き')])),
+             dict(size='wide, second', art='A whiteboard with three short lines in dark navy.',
+                  narration='残りの記憶の使い道', words=['X＝a　Y＝b', 'E＝交点のX座標']),
+             dict(size='wide, third', art='A whiteboard with two formulas in dark navy; both are highlighted in yellow.',
+                  words=['交点のX ＝ Real((A × X − C × Y) ÷ (X − Y))', '交点のY ＝ Real((E − A) × X)']),
+             dict(size='short strip, bottom', art='The student points at the formulas; the teacher raises one wing in warning.', chars='student left, teacher right',
+                  talk=[(S, '式の文字がそのままキー！'), (T, '記憶のXは座標のXじゃないわ')]),
+         ]),
+    dk_page('電卓③：a を作って X に記憶', 'α を arg で出し、tan ＋ i にして記憶 X に入れる。かっこを2つ閉じる。',
+            'a ＝ tan(α) ＋ i を X に記憶', ['α ＝ arg(B − A)'], dk_fig('PM-01_dk_a', ['a']),
+            [(S, ') を2つ閉じるのね'), (T, 'arg と tan の2つ分よ')]),
+    dk_page('電卓④：b を作って Y に記憶', 'β も同じ手順で tan ＋ i にして記憶 Y に入れる。',
+            'b ＝ tan(β) ＋ i を Y に記憶', ['β ＝ arg(D − C)'], dk_fig('PM-01_dk_b', ['b']),
+            [(S, 'bは −100.4285… ＋ i'), (T, '90°に近いから大きいの')]),
+    dk_page('電卓⑤：分子 A × X − C × Y', '分子 K1 × a − S × b を、記憶の文字のまま押す。',
+            '分子：K1 × a − S × b', ['A × X − C × Y'], dk_fig('PM-01_dk_bunshi', ['分子']),
+            [(S, '式のとおりに押すだけ'), (T, '掛け算が先。かっこは要らないわ')]),
+    dk_page('電卓⑥：(X − Y) で割る', '答えが出たまま ÷ を押すと Ans に続けて計算できることと、(X − Y) のかっこを見せる。',
+            '続けて ÷ を押すと Ans から', ['÷ (a − b)'], dk_fig('PM-01_dk_waru', ['割る']),
+            [(S, '(X − Y) のかっこは必須ね'), (T, 'ないと Ans ÷ X − Y になるわ')]),
+    dk_page('電卓⑦：実部を取り出して E に記憶', 'Real（実部）で交点の X 座標を取り出し、記憶 E に入れる。',
+            '実部が交点の X 座標', ['Real ＝ 実部（虚部は捨てる）'], dk_fig('PM-01_dk_jitsubu_x', ['Xの実部']),
+            [(S, 'E に入れておくのね'), (T, '次の Y で使うのよ')]),
+    dk_page('電卓⑧：(E − A) × X', '交点の Y は、傾きの小さい K1 の線から (E − K1) × a で出す。',
+            '交点のYは K1 の線から', ['(交点のX − K1) × a'], dk_fig('PM-01_dk_kake', ['Yの掛け算']),
+            [(S, '虚部の −4.3852… は？'), (T, '使わないわ。実部だけ')]),
+    dict(caption='電卓⑨：実部が Y、点Rが出る', aim='Real で交点の Y 座標を取り出し、小数第3位を四捨五入して点Rにする。',
+         layout='Three panels: a large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
+         panels=[
+             dict(size='large, top', art='A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.',
+                  narration='実部が交点の Y 座標', fig=dk_fig('PM-01_dk_jitsubu_y', ['Yの実部'], y=110)),
+             dict(size='wide, middle', art='A whiteboard with two lines in dark navy; the first line is highlighted in yellow.',
+                  words=['R ＝ 521.62 ＋ 416.49i', '小数第3位を四捨五入']),
+             dict(size='short strip, bottom', art='The student cheers with the calculator raised; the teacher smiles.', chars='student left, teacher right',
+                  talk=[(S, 'Rが出た！'), (T, '本解答の答えと同じね')]),
+         ]),
+    tsumazuki('記憶のXに交点のXを入れる？', '待ちなさい！', '記憶のXには何を入れた？', 'aでした！座標じゃない',
+              ['記憶 X ＝ a（tanα ＋ i）', '記憶 Y ＝ b（tanβ ＋ i）', '交点のX座標は E'],
+              'On the card, three labeled memory boxes in blue.', '記憶のXと座標のX'),
+    matome('電卓で交点を出す順', ['点を A〜D に記憶', 'tan(arg(…)) ＋ i を X・Y に', 'A × X − C × Y、÷ (X − Y)', 'Real で実部 → E', '(E − A) × X の実部が Y'],
+           'キーの順が言える！', '本番もこの順よ'),
+]
+
 MANGA = dict(
     day=1, problem='PM-01', catch='観測角は時計回り、地積は切り捨て',
     intro='放射で2点、地積測量図の直線の交点で1点、最後に座標法で地積。初めて解く人がつまずきやすい交点と座標法は、途中の式と数を1段ずつ見せています。交点は、直線を「点と方向角」で表して tan を使う解き方を本解答にし、最後に別解（たすき掛けの比で出す解き方）も載せました。正確な図を入れた漫画で、手を動かしながら追ってください。',
@@ -309,6 +413,10 @@ MANGA = dict(
     betsukai=dict(title='別解：交点をたすき掛けの比 t で出す', total=20,
                   note='別解の版は全20ページ。1〜6ページ目は本解答の1〜6ページ目、14〜19ページ目は本解答の16〜21ページ目と同じ画像を使い、交点の部分（7〜13ページ目）とまとめ（20ページ目）だけを、R ＝ K1 ＋ t ×（K2 − K1）と置いてたすき掛けの比で t を出す解き方にした版。方向角も tan も使わないので、90°・270°の例外がない。',
                   pages=[(7 + i, pg) for i, pg in enumerate(BETSUKAI_PAGES)] + [(20, BETSUKAI_MATOME)]),
+    # 電卓版：交点の計算を電卓の操作で見せる単独の版（同じファイルの後ろ）
+    dentaku=dict(label='電卓版', title='電卓版：交点を電卓（F-789SG）で出す', total=len(DENTAKU_PAGES), steps=DK_STEPS,
+                 note=f'電卓版は全{len(DENTAKU_PAGES)}ページの単独で読む版。本解答と同じ式（点と方向角、tan ＋ i）で交点Rを出す手順を、夜のドリルと同じ関数電卓（キヤノン F-789SG。複素数モード、角度は度）のキー・画面の式・表示で見せる。キーと画面の図は、Claude が式を計算し直して作った正確な図。',
+                 pages=[(k, pg) for k, pg in enumerate(DENTAKU_PAGES, 1)]),
     pages=[
         # 1〜3ページ目は作成済みの画像を使う（中身を変えない）
         tobira('3つの点と地積を出す', '点P・Q・Rの座標と、12番の地積は？', '放射で全部出せます！', '……Rも放射で？'),
