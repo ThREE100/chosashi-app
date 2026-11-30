@@ -214,8 +214,8 @@ PANEL 1 (large, top 65 percent): A clean whiteboard: the field name in a small g
       words inside the drawing (exactly these, nothing else): 「【添付情報】」、「建物図面」、「各階平面図」、「所有権証明情報」、「代理権限証明情報」
 PANEL 2 (wide, bottom): The student asks with her pencil raised; the teacher answers with one wing pointing at the board.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「住所証明情報は？」
-      - speech bubble from the TEACHER (tail points at the teacher): 「表題登記ではないから要らないの」
+      - speech bubble from the STUDENT (tail points at the student): 「所有権の証明は何で？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「工事完了引渡証明書よ。住所証明は不要」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
