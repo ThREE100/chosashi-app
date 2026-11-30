@@ -351,7 +351,10 @@ def svg_generic(fig, reveal=False, vh=700, labels=None):
                 cy = (y0 + min(b[1] for b in inner)) / 2
             if pg.get('label_xy'):                      # 位置を指定したときはそれに従う
                 cx, cy = f.xy(pg['label_xy'])
-            parts.append(_label((cx, cy), pg['label'], dx=0, dy=10, size=34, color=MUTE, anchor='middle'))
+            size = 34                                   # 小さい建物の名前が枠からはみ出すときは字を小さくする（監査 2026-11-30 第12日）
+            if pg['label'] and not inner and not pg.get('label_xy'):
+                size = max(20, min(34, int((x1 - x0 - 12) / max(1, len(pg['label'])))))
+            parts.append(_label((cx, cy), pg['label'], dx=0, dy=size * 10 // 34, size=size, color=MUTE, anchor='middle'))
         for t in fig.get('texts', []):
             parts.append(_label(f.xy(t['xy']), t['text'], dx=0, dy=8, size=30, color=MUTE, anchor='middle', weight='500'))
         for nm, v in fig['points'].items():

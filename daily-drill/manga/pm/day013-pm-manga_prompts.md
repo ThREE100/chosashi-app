@@ -12,6 +12,7 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | ページ | 図のファイル | 置く枠（x, y, 幅, 高さ px） | URL |
 |---|---|---|---|
 | 2 | `PM-13_genzu.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-13_genzu.png |
+| 4 | `PM-13_menseki.png` | 212, 110, 600, 420 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-13_menseki.png |
 | 10 | `PM-13_hyou_toh.png` | 40, 110, 944, 204 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-13_hyou_toh.png |
 | 11 | `PM-13_hyou_mae.png` | 40, 110, 944, 291 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-13_hyou_mae.png |
 | 12 | `PM-13_hyou_ato.png` | 40, 110, 944, 347 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-13_hyou_ato.png |
@@ -128,10 +129,12 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 
 ## 4ページ目：専有部分の床面積
 
-ねらい：中心線の寸法から壁の厚さの半分を両側で引き、内法で掛け算して切り捨てる。
+ねらい：（イ）部分（西）の中心線の寸法から壁の厚さの半分を両側で引き、内法で掛け算して切り捨てる。どの壁から引くかは図で確かめる。
 
 ```
 Draw page 4 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-13_menseki.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -141,22 +144,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large whiteboard panel filling the top 65 percent, and one wide panel at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (large, top 65 percent): A clean whiteboard with short lines in dark navy; the key words are highlighted in yellow.
+PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
+      FIGURE SLOT (critical): the attached image 「PM-13_menseki.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-13_menseki.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 600x420 pixels with its top-left corner at x=212, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「6.00 − 0.10 − 0.10」
-      words inside the drawing (exactly these, nothing else): 「東西 6.00 − 0.10 − 0.10 ＝ 5.80」、「南北も 5.80」、「5.80 × 5.80 ＝ 33.64（各階）」、「電卓：5.8 [×] 5.8 [=]」
-PANEL 2 (wide, bottom): The student nods while taking notes; the teacher raises one wing.
+PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the result is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「東西：西の外壁と界壁（点線）で 6.00 − 0.10 − 0.10 ＝ 5.80」、「南北：北と南の外壁で 6.00 − 0.10 − 0.10 ＝ 5.80」、「5.80 × 5.80 ＝ 33.64（各階、（ロ）も同じ）」、「電卓：5.8 [×] 5.8 [=]」
+PANEL 3 (short strip, bottom): The student points at the figure; the teacher nods.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「両側で引くんですね」
       - speech bubble from the TEACHER (tail points at the teacher): 「外壁側と界壁側の両方よ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
 ## 5ページ目：登記の目的
