@@ -33,7 +33,7 @@ def dump(n):
             if '「' in s and not s.startswith(('ATTACHED', 'FIGURE SLOT')):
                 who = 'ナ' if 'narration' in s else '板' if 'words inside' in s else \
                     '生' if 'STUDENT' in s else '先' if 'TEACHER' in s else '・'
-                strs = re.findall(r'「(.*?)」', s)
+                strs = re.findall(r'「((?:[^「」]|「[^「」]*」)*)」', s)
                 out.append(f'     {who} ' + ' / '.join(strs))
     return '\n'.join(out)
 

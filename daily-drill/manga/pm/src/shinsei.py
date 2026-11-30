@@ -151,6 +151,20 @@ def genzu_page(P, name, narr, talk, words=None):
                 else 'Two panels: one large panel on top holding an exact figure, and a wide panel at the bottom.', panels=panels)
 
 
+def fig_board_page(P, name, caption, aim, narr, words, talk, max_h=560):
+    """問題の図（genzu と同じ図）を上に置いて、ボードで計算を見せるページ（床面積の掛け算など、図の寸法を使う計算）。監査 2026-11-30。"""
+    spec = dict(name=name, kind='genzu')
+    spec['rect'] = FG.fig_rect(P, spec, x=40, y=110, w=FIG_W)
+    if spec['rect'][3] > max_h:
+        w = round(FIG_W * max_h / spec['rect'][3])
+        spec['rect'] = FG.fig_rect(P, spec, x=(1024 - w) // 2, y=110, w=w)
+    return dict(caption=caption, aim=aim,
+                layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
+                panels=[dict(size='large, top', art='A clean panel with only the attached exact figure in it.', narration=narr, fig=spec),
+                        dict(size='wide, middle', art='A whiteboard with short lines in dark navy; the result is highlighted in yellow.', words=words),
+                        dict(size='short strip, bottom', art='The student points at the figure; the teacher nods.', chars='student left, teacher right', talk=talk)])
+
+
 def board_page(caption, aim, narr, words, talk, art='A clean whiteboard with short lines in dark navy; the key words are highlighted in yellow.'):
     """ホワイトボード1枚と会話のページ（事実の整理・時系列など）"""
     return dict(caption=caption, aim=aim,
