@@ -162,7 +162,7 @@ def _wrap(t, n):
                 cur, w = '', 0.0
             if _vlen(tok.rstrip()) > n + 1e-9:          # 長すぎる語は文字で切る
                 for c in tok:
-                    if w + _vw(c) > n + 1e-9 and cur:
+                    if w + _vw(c) > n + 1e-9 and cur and c not in '、。，,）)」』':   # 閉じ括弧・読点は行頭に置かない
                         out.append(cur)
                         cur, w = '', 0.0
                     cur += c

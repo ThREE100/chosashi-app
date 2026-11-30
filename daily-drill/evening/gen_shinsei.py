@@ -623,8 +623,8 @@ bld14 = {
                           {'row': '合体前の乙建物', 'col': 4, 'fmt': '{0:.2f}', 'values': [['o0', 'o1', 'o2', 'o3']]},
                           {'row': '合体後の建物', 'col': 4, 'fmt': '1階　{0:.2f}\n2階　{1:.2f}', 'values': [['w0', 'w1', 'w2', 'w3', 'w4', 'w5'], 9.10 * 4.55]}], 'tax_count': 0},
  'fig': {'points': {**{k: {'xy': list(v), 'kind': 'ref'} for k, v in LOT14.items()}, **{k: {'xy': list(v), 'kind': 'hidden'} for k, v in {**kou14, **zou14, **otsu14}.items()}},
-         'polys': [{'pts': ['A', 'B', 'C', 'D'], 'fill': '#f4f8f6', 'label': '12番'}, {'pts': list(kou14), 'fill': '#e8f4f0', 'label': '甲'}, {'pts': list(zou14), 'fill': '#fdf3e3', 'label': ''}, {'pts': list(otsu14), 'fill': '#e8f4f0', 'label': '乙'}],
-         'lines': [], 'texts': [{'xy': [542.6, 311.0], 'text': '市道'}, {'xy': [531.0, 309.5], 'text': '増築'}], 'road': {'a': [542.5, 297.0], 'b': [542.3, 325.0]}},
+         'polys': [{'pts': ['A', 'B', 'C', 'D'], 'fill': '#f4f8f6', 'label': '12番', 'label_xy': [536.5, 311.0]}, {'pts': list(kou14), 'fill': '#e8f4f0', 'label': '甲'}, {'pts': list(zou14), 'fill': '#fdf3e3', 'label': ''}, {'pts': list(otsu14), 'fill': '#e8f4f0', 'label': '乙'}],
+         'lines': [], 'texts': [{'xy': [542.6, 311.0], 'text': '市道'}, {'xy': [522.6, 312.47], 'text': '増築'}], 'road': {'a': [542.5, 297.0], 'b': [542.3, 325.0]}},
  'coords': [],
  'form': {
   'title': '合 体 に よ る 登 記 等 申 請 書',

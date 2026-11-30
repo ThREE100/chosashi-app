@@ -322,6 +322,8 @@ def svg_generic(fig, reveal=False, vh=700, labels=None):
             pts = [f.xy(P[n]) for n in pg['pts']]
             cx = sum(x for x, _ in pts) / len(pts)
             cy = sum(y for _, y in pts) / len(pts)
+            if pg.get('label_xy'):                      # 中の建物と重なるときは名前の位置を指定する
+                cx, cy = f.xy(pg['label_xy'])
             parts.append(_label((cx, cy), pg['label'], dx=0, dy=10, size=34, color=MUTE, anchor='middle'))
         for t in fig.get('texts', []):
             parts.append(_label(f.xy(t['xy']), t['text'], dx=0, dy=8, size=30, color=MUTE, anchor='middle', weight='500'))
