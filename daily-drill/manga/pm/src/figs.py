@@ -77,7 +77,60 @@ def make_svg(spec, P):
         return draw_svg(P, spec.get('part', 0))
     if kind == 'quad':
         return quad_svg(P, spec)
+    if kind == 'plan':
+        return plan_svg(spec['plan'])
     raise ValueError(kind)
+
+
+def plan_svg(pl):
+    """問題データに図がない回の、寸法どおりの間取りの図（監査 2026-11-30 第17日で追加）。
+    pl：rects＝[{x, y, w, h, label, fill}]（メートル。x は東、y は北）、dims＝[{a, b, text, off}]（寸法線。off は図の外側へのずらし〈px〉）、
+    notes＝[{xy, text}]（引き出しの文字）。寸法の数は問題データの値を書く（台本で手で計算しない）。"""
+    rs = pl['rects']
+    x0 = min(r['x'] for r in rs); x1 = max(r['x'] + r['w'] for r in rs)
+    y0 = min(r['y'] for r in rs); y1 = max(r['y'] + r['h'] for r in rs)
+    W, M = 1000, 130
+    k = min((W - 2 * M) / (x1 - x0), 460 / (y1 - y0))
+    H = round((y1 - y0) * k + 2 * M)
+    ox = (W - (x1 - x0) * k) / 2
+    X = lambda x: ox + (x - x0) * k
+    Y = lambda y: M + (y1 - y) * k
+    ink = figure.INK
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" {FONT}>',
+           f'<rect x="2" y="2" width="{W - 4}" height="{H - 4}" rx="14" fill="#fff" stroke="#cfd8d4" stroke-width="3"/>']
+    for r in rs:
+        out.append(f'<rect x="{X(r["x"]):.1f}" y="{Y(r["y"] + r["h"]):.1f}" width="{r["w"] * k:.1f}" height="{r["h"] * k:.1f}" '
+                   f'fill="{r.get("fill", "#e8f3ef")}" stroke="{ink}" stroke-width="{r.get("sw", 3)}"/>')
+        if r.get('label'):
+            out.append(f'<text x="{X(r["x"] + r["w"] / 2):.1f}" y="{Y(r["y"] + r["h"] / 2) + 12:.1f}" font-size="{r.get("size", 36)}" '
+                       f'font-weight="700" fill="{ink}" text-anchor="middle">{E(r["label"])}</text>')
+    for d in pl.get('dims', []):
+        (ax, ay), (bx, by) = d['a'], d['b']
+        off = d.get('off', 40)
+        if ay == by:          # 横の寸法（上下にずらす）
+            yy = Y(ay) + off
+            out.append(f'<line x1="{X(ax):.1f}" y1="{yy:.1f}" x2="{X(bx):.1f}" y2="{yy:.1f}" stroke="#2f6fd6" stroke-width="3"/>')
+            for xx in (X(ax), X(bx)):
+                out.append(f'<line x1="{xx:.1f}" y1="{yy - 12:.1f}" x2="{xx:.1f}" y2="{yy + 12:.1f}" stroke="#2f6fd6" stroke-width="3"/>')
+            ty = yy + (34 if off > 0 else -12)
+            out.append(f'<text x="{(X(ax) + X(bx)) / 2:.1f}" y="{ty:.1f}" font-size="30" font-weight="700" fill="#2f6fd6" text-anchor="middle">{E(d["text"])}</text>')
+        else:                 # 縦の寸法（左右にずらす）
+            xx = X(ax) + off
+            out.append(f'<line x1="{xx:.1f}" y1="{Y(ay):.1f}" x2="{xx:.1f}" y2="{Y(by):.1f}" stroke="#2f6fd6" stroke-width="3"/>')
+            for yy in (Y(ay), Y(by)):
+                out.append(f'<line x1="{xx - 12:.1f}" y1="{yy:.1f}" x2="{xx + 12:.1f}" y2="{yy:.1f}" stroke="#2f6fd6" stroke-width="3"/>')
+            tx = xx + (12 if off > 0 else -12)
+            out.append(f'<text x="{tx:.1f}" y="{(Y(ay) + Y(by)) / 2 + 10:.1f}" font-size="30" font-weight="700" fill="#2f6fd6" '
+                       f'text-anchor="{"start" if off > 0 else "end"}">{E(d["text"])}</text>')
+    for n in pl.get('notes', []):
+        (nx, ny), (tx, ty) = n['xy'], n['at']
+        out.append(f'<line x1="{X(nx):.1f}" y1="{Y(ny):.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{ink}" stroke-width="2"/>')
+        out.append(f'<text x="{tx:.1f}" y="{ty - 8:.1f}" font-size="28" font-weight="700" fill="{ink}" text-anchor="middle">{E(n["text"])}</text>')
+    out.append(f'<text x="{W - 60}" y="60" font-size="30" font-weight="700" fill="{ink}" text-anchor="middle">北</text>'
+               f'<line x1="{W - 60}" y1="120" x2="{W - 60}" y2="72" stroke="{ink}" stroke-width="4"/>'
+               f'<path d="M{W - 70},84 L{W - 60},66 L{W - 50},84 Z" fill="{ink}"/>')
+    out.append('</svg>')
+    return ''.join(out)
 
 
 QUAD_FILLS = ['#e8f3ef', '#fdf2e3', '#eef0fb', '#f7ecf3']

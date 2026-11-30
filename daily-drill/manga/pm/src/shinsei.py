@@ -165,6 +165,20 @@ def fig_board_page(P, name, caption, aim, narr, words, talk, max_h=560):
                         dict(size='short strip, bottom', art='The student points at the figure; the teacher nods.', chars='student left, teacher right', talk=talk)])
 
 
+def plan_board_page(P, name, plan, caption, aim, narr, words, talk, max_h=520):
+    """問題データに図がない回で、寸法どおりの間取りの図（figs.plan_svg）を上に置き、ボードで計算を見せるページ（監査 2026-11-30 第17日）。"""
+    spec = dict(name=name, kind='plan', plan=plan)
+    spec['rect'] = FG.fig_rect(P, spec, x=40, y=110, w=FIG_W)
+    if spec['rect'][3] > max_h:
+        w = round(FIG_W * max_h / spec['rect'][3])
+        spec['rect'] = FG.fig_rect(P, spec, x=(1024 - w) // 2, y=110, w=w)
+    return dict(caption=caption, aim=aim,
+                layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
+                panels=[dict(size='large, top', art='A clean panel with only the attached exact figure in it.', narration=narr, fig=spec),
+                        dict(size='wide, middle', art='A whiteboard with short lines in dark navy; the result is highlighted in yellow.', words=words),
+                        dict(size='short strip, bottom', art='The student points at the figure; the teacher nods.', chars='student left, teacher right', talk=talk)])
+
+
 def board_page(caption, aim, narr, words, talk, art='A clean whiteboard with short lines in dark navy; the key words are highlighted in yellow.'):
     """ホワイトボード1枚と会話のページ（事実の整理・時系列など）"""
     return dict(caption=caption, aim=aim,
