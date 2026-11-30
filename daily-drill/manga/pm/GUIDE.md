@@ -94,9 +94,10 @@
 1. 問題データ（`evening/problems/PM-NN.json`）を読み、自分で解いて答えと一致させる。
 2. `src/dayNNN.py` に台本を書く：本文（扉・図で見る・つまずき・全体像・手順・答えの図・まとめ）→ 計算があれば `dentaku`（電卓版）と `betsukai`（別解）。途中の数は `calc` に。
 3. `python3 daily-drill/manga/pm/src/build_manga_pm.py N`（図も作る）→ 図の PNG を目で確かめる。
-4. `python3 daily-drill/manga/pm/src/check_manga_pm.py` を NG 0件にする（文字数：吹き出し30字・ナレーション28字・1ページ220字まで）。`python3 daily-drill/check_all.py` も NG 0件。
-5. `main` にコミット・push（push の前に `git pull`）。
-6. ユーザーに、ページ構成・図の一覧（URL）・1ページ目の貼り付け文（下）を渡す。
+4. 監査の指示 `AUDIT.md`（0. の「まず見る3つ」と 2. の観点。`src/audit_dump.py N --sheet …` で文字と図の一覧を見る）で1回通す。
+5. `python3 daily-drill/manga/pm/src/check_manga_pm.py` を NG 0件にする（文字数：吹き出し30字・ナレーション28字・1ページ220字まで）。`python3 daily-drill/check_all.py` も NG 0件。
+6. `main` にコミット・push（push の前に `git pull`）。
+7. ユーザーに、ページ構成・図の一覧（URL）・1ページ目の貼り付け文（下）を渡す。
 
 ## 8. ユーザーへの渡し方
 
