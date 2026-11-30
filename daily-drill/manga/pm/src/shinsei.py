@@ -64,8 +64,8 @@ def copy_page(P, ids, s, t, title='書き写す欄'):
                              chars='student left, teacher right', talk=[(S, s), (T, t)])])
 
 
-def table_fig(P, tid, name, hl_rows=(), y=110):
-    spec = dict(name=name, kind='form', items=[tid], hl=[[tid, r] for r in hl_rows])
+def table_fig(P, tid, name, hl_rows=(), y=110, extra=()):
+    spec = dict(name=name, kind='form', items=[tid, *extra], hl=[[t, r] for t in [tid, *extra] for r in hl_rows])
     spec['rect'] = FG.fig_rect(P, spec, x=40, y=y, w=FIG_W)
     return spec
 
@@ -81,14 +81,17 @@ def row_words(P, tid, rname):
     return out
 
 
-def table_page(P, tid, rows, s, t, figname, title=None, narr=None, show_words=True, note_words=None):
-    """表の行のページ：上に表の図（その行を黄色に）、中にその行の中身、下に会話。rows：行の名前のリスト。"""
+def table_page(P, tid, rows, s, t, figname, title=None, narr=None, show_words=True, note_words=None, extra=()):
+    """表の行のページ：上に表の図（その行を黄色に）、中にその行の中身、下に会話。rows：行の名前のリスト。
+    extra：1行だけの小さい表を、同じ図にもう1つ並べるときの表のid（図が低すぎないように）。"""
     it = item(P, tid)
-    f = table_fig(P, tid, figname, rows)
+    f = table_fig(P, tid, figname, rows, extra=extra)
     words = []
     if show_words:
         for rn in rows:
             words += ([f'【{rn}の行】'] if rn else []) + row_words(P, tid, rn)
+        for x in extra:
+            words += [f'【{item(P, x)["label"]}】'] + row_words(P, x, '')
     words += note_words or []
     big = f['rect'][3] > 560
     panels = [dict(size='large, top', art='A clean panel with only the attached exact figure (a part of the application form) in it.',

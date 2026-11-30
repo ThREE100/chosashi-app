@@ -50,7 +50,7 @@ PROBLEM = {
  'fig': fig_generic({**LOT, **KOU, **ZOU, **OTSU},
                     [{'pts': ['A', 'B', 'C', 'D'], 'fill': '#f4f8f6', 'label': '3番'}, {'pts': list(KOU), 'fill': '#e8f4f0', 'label': '甲'},
                      {'pts': list(ZOU), 'fill': '#fdf3e3', 'label': ''}, {'pts': list(OTSU), 'fill': '#e8f4f0', 'label': '乙'}],
-                    [{'xy': [542.6, 312.0], 'text': '市道'}, {'xy': [530.5, 314.3], 'text': '増築'}], road={'a': [542.5, 297.0], 'b': [542.3, 327.0]},
+                    [{'xy': [542.6, 312.0], 'text': '市道'}, {'xy': [522.2, 314.29], 'text': '増築'}], road={'a': [542.5, 297.0], 'b': [542.3, 327.0]},
                     hidden=list(KOU) + list(ZOU) + list(OTSU)),
  'coords': [],
  'form': {

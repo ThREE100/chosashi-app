@@ -44,8 +44,8 @@ PROBLEM = {
                           {'table': 'bld', 'row': '附属建物 符号1', 'col': 4, 'fmt': '{0:.2f}', 'values': [list(FU)]}], 'tax_count': 0},
  'fig': fig_generic({**LOT, **SHU, **ZOU, **FU},
                     [{'pts': ['A', 'B', 'C', 'D'], 'fill': '#f4f8f6', 'label': '7番'}, {'pts': list(SHU), 'fill': '#e8f4f0', 'label': '主'},
-                     {'pts': list(ZOU), 'fill': '#fdf3e3', 'label': ''}, {'pts': list(FU), 'fill': '#e8f4f0', 'label': '符号1'}],
-                    [{'xy': [542.6, 311.0], 'text': '市道'}, {'xy': [530.5, 312.5], 'text': '増築'}], road={'a': [542.5, 297.0], 'b': [542.3, 325.0]},
+                     {'pts': list(ZOU), 'fill': '#fdf3e3', 'label': ''}, {'pts': list(FU), 'fill': '#e8f4f0', 'label': '物置'}],
+                    [{'xy': [542.6, 311.0], 'text': '市道'}, {'xy': [522.2, 312.47], 'text': '増築'}], road={'a': [542.5, 297.0], 'b': [542.3, 325.0]},
                     hidden=list(SHU) + list(ZOU) + list(FU)),
  'coords': [],
  'form': {

@@ -38,8 +38,8 @@ PROBLEM = {
  },
  'calc': {'points': {k: list(v) for k, v in P.items()},
           'area_checks': [{'row': '（ロ）', 'col': 3, 'fmt': '{0:.2f}', 'values': [['A', 'E', 'G', 'H']]}], 'tax_count': 1},
- 'fig': fig_generic(P, [{'pts': ['E', 'B', 'C', 'D', 'H', 'G'], 'fill': '#e8f4f0', 'label': '（イ）山林'}, {'pts': ['A', 'E', 'G', 'H'], 'fill': '#fdf3e3', 'label': '（ロ）'}],
-                    [{'xy': [538.6, 308.0], 'text': '市道'}], road={'a': [538.2, 296.0], 'b': [538.2, 320.0]},
+ 'fig': fig_generic(P, [{'pts': ['E', 'B', 'C', 'D', 'H', 'G'], 'fill': '#e8f4f0', 'label': '（イ）山林'}, {'pts': ['A', 'E', 'G', 'H'], 'fill': '#fdf3e3', 'label': ''}],
+                    [{'xy': [538.6, 308.0], 'text': '市道'}, {'xy': [534.5, 298.3], 'text': '（ロ）'}], road={'a': [538.2, 296.0], 'b': [538.2, 320.0]},
                     lines=[{'a': 'E', 'b': 'G', 'style': 'bold'}, {'a': 'G', 'b': 'H', 'style': 'bold'}]),
  'coords': ['A', 'E', 'B', 'C', 'D', 'H', 'G'],
  'form': {

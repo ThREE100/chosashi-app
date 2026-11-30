@@ -45,7 +45,7 @@ PROBLEM = {
  'fig': fig_generic({**LOT, **KOU, **ZOU, **OTSU},
                     [{'pts': ['A', 'B', 'C', 'D'], 'fill': '#f4f8f6', 'label': '30番'}, {'pts': list(KOU), 'fill': '#e8f4f0', 'label': '甲'},
                      {'pts': list(ZOU), 'fill': '#fdf3e3', 'label': ''}, {'pts': list(OTSU), 'fill': '#e8f4f0', 'label': '乙'}],
-                    [{'xy': [547.6, 317.0], 'text': '市道'}, {'xy': [526.0, 319.4], 'text': '増築'}], road={'a': [547.5, 297.0], 'b': [547.3, 338.0]},
+                    [{'xy': [547.6, 317.0], 'text': '市道'}, {'xy': [518.3, 319.43], 'text': '甲と乙の間は増築'}], road={'a': [547.5, 297.0], 'b': [547.3, 338.0]},
                     hidden=list(KOU) + list(ZOU) + list(OTSU)),
  'coords': [],
  'form': {

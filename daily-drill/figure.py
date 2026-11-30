@@ -318,11 +318,22 @@ def svg_generic(fig, reveal=False, vh=700, labels=None):
             parts.append(_line(f.xy(s_), f.xy(e_), dash=True, color=ACC, w=3))
             parts.append(_line(a1, a2, color=ACC, w=6))
             parts.append(_label(a2, f'ABから{off["off"]:.2f}m（直角に測る）', dx=18, dy=6, size=24, color=ACC))
+        boxes = []
         for pg in fig.get('polys', []):
+            pts = [f.xy(P[n]) for n in pg['pts']]
+            boxes.append((min(x for x, _ in pts), min(y for _, y in pts), max(x for x, _ in pts), max(y for _, y in pts)))
+        txy = [f.xy(t['xy']) for t in fig.get('texts', [])]
+        for k, pg in enumerate(fig.get('polys', [])):
             pts = [f.xy(P[n]) for n in pg['pts']]
             cx = sum(x for x, _ in pts) / len(pts)
             cy = sum(y for _, y in pts) / len(pts)
-            if pg.get('label_xy'):                      # 中の建物と重なるときは名前の位置を指定する
+            # 土地の名前が中の建物や文字と重なるときは、土地の上の辺と中の建物の上端の間へ移す
+            x0, y0, x1, y1 = boxes[k]
+            inner = [b for j, b in enumerate(boxes) if j != k and b[0] >= x0 - 1 and b[2] <= x1 + 1 and b[1] >= y0 - 1 and b[3] <= y1 + 1]
+            hit = any(b[0] - 50 <= cx <= b[2] + 50 and b[1] - 40 <= cy <= b[3] + 40 for b in inner) or any(abs(tx - cx) < 90 and abs(ty - cy) < 45 for tx, ty in txy)
+            if pg['label'] and inner and hit and min(b[1] for b in inner) - y0 >= 70:
+                cy = (y0 + min(b[1] for b in inner)) / 2
+            if pg.get('label_xy'):                      # 位置を指定したときはそれに従う
                 cx, cy = f.xy(pg['label_xy'])
             parts.append(_label((cx, cy), pg['label'], dx=0, dy=10, size=34, color=MUTE, anchor='middle'))
         for t in fig.get('texts', []):
