@@ -22,17 +22,21 @@
 
 | 場所 | 中身 |
 |---|---|
+| `00-mokuji.md` | シリーズの目次（民法・調査士法・不動産登記法 → 大項目 → 小項目。小項目1つが1回） |
 | `NN-*/article.md` | 記事（投稿メモ＋本文＋確認事項）。noteには「## 本文」から「（本文ここまで）」の前までを貼る |
 | `NN-*/header-prompts.md` | 見出し画像のプロンプト（note用1280×670・Instagram用1080×1440。人物はキャラクターシート_I-01〜03の1人。背景は白紙のカードを目次の形に並べたコルクボードのある勉強部屋で、人柄の記事〈図書館〉と見分けられるようにした） |
 | `NN-*/zu01_mokuji_kuuran_*.png` | 空欄の目次（読者が書き込む用。`_note` は本文用、`_ig` はInstagram用3:4） |
 | `NN-*/zu02_mokuji_kotae_*.png` | 答えの目次 |
 | `src/data.py` | 回ごとのデータ（目次の見出し・空欄・答え、使った過去問の肢、見出し画像の文字） |
 | `src/make_figs.py` | 図を書き出す（`hitogara/src/hlib.py` の部品を使う。Python の playwright が要る） |
+| `src/check_mokuji.py`・`src/lawcount.py` | 目次の〔 〕の条が原文にあるか、「全N号」が第1項の号の数と合うかの照合（NG 0件にする） |
 | `src/check.py` | 機械チェック（NG 0件にする）。過去問の肢の文と正誤がバンクどおりか、引用が原文どおりか、書かない語、図の寸法、【要確認】の数、見出し画像の文字に数字・英字がないか、条文の見出しがあるか |
 
 作り方：`src/data.py` に回を足す → `article.md`・`header-prompts.md` を書く → `python3 note-unei/open-question/src/make_figs.py` → `python3 note-unei/open-question/src/check.py`。
 
 ## 回の一覧
+
+全体の目次（今後の回の候補）は [`00-mokuji.md`](00-mokuji.md)。作った回だけ下の表に足す。
 
 | # | テーマ | 状態 |
 |---|---|---|
