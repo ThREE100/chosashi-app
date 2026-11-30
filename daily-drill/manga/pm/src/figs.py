@@ -85,9 +85,34 @@ def genzu_svg(P):
     if P.get('plan'):
         return figure.svg_plan(P)
     if P['kind'] == 'draw':
-        import draw_forms
-        return draw_forms.chiseki_blank() if P['draw'] == 'chiseki' else draw_forms.tatemono_blank()[0]
+        return figure.svg_generic(draw_genzu_fig(P), reveal=False, vh=VH)
     return figure.svg_land(P)
+
+
+def draw_genzu_fig(P):
+    """作図の回の問題の図（答案用紙の白紙ではなく、表の座標から描いた土地・建物の形）。座標値は図に書かず、問題の表で読む。"""
+    sp = P['spec']
+    if P['draw'] == 'chiseki':
+        pts = {k: dict(xy=v, kind='given') for k, v in sp['pts'].items()}
+        pts.update({k: dict(xy=v, kind='ref') for k, v in sp.get('datum', {}).items()})
+        fills = ['#e8f3ef', '#fdf2e3']
+        polys = [dict(pts=lot['poly'], fill=fills[k % 2], label='') for k, lot in enumerate(sp['lots'])]
+        lines = [dict(a=sp['split'][0], b=sp['split'][1], style='bold')]
+        d = list(sp.get('datum', {}))
+        lines += [dict(a=d[k], b=d[k + 1], style='faint') for k in range(len(d) - 1)]
+        texts = [dict(xy=xy, text=t) for t, xy in sp['adj']]
+        return dict(points=pts, polys=polys, lines=lines, texts=texts)
+    site = dict(zip('ABCD', sp['site']))
+    b1 = dict(zip('abcdef', sp['bld1']))
+    pts = {k: dict(xy=v, kind='ref') for k, v in site.items()}
+    pts.update({k: dict(xy=v, kind='given') for k, v in b1.items()})
+    b2 = sp['bld2']                       # g・h・i・j（h・i が2階の北の端）
+    pts['h'] = dict(xy=b2[1], kind='given', dx=-14, dy=-10)
+    pts['i'] = dict(xy=b2[2], kind='given')
+    polys = [dict(pts=list('ABCD'), fill='#f6f8f7', label=''), dict(pts=list('abcdef'), fill='#e8f3ef', label='')]
+    lines = [dict(a='h', b='i', style='dash')]
+    texts = [dict(xy=xy, text=t) for t, xy in sp['adj']] + [dict(xy=sp['lot_xy'], text=sp['lot'])]
+    return dict(points=pts, polys=polys, lines=lines, texts=texts)
 
 
 def draw_svg(P, part=0):
@@ -118,18 +143,34 @@ def _vlen(t):
     return sum(_vw(c) for c in t)
 
 
+def _tokens(ln):
+    """折り返してよい切れ目（全角・半角の空白、読点の後）で区切った語"""
+    import re
+    return [t for t in re.findall(r'[^\s　、，,]*[\s　、，,]?', ln) if t]
+
+
 def _wrap(t, n):
-    """見た目の幅 n（全角の文字数）で折り返す（改行はそのまま）"""
+    """見た目の幅 n（全角の文字数）で折り返す（改行はそのまま）。語（空白・読点で区切った塊）の途中では切らず、
+    1語が n より長いときだけ文字の途中で切る（「62.93」が「62.9／3」にならないように）。"""
     out = []
     for ln in str(t).split('\n'):
         cur, w = '', 0.0
-        for c in ln:
-            if w + _vw(c) > n + 1e-9 and cur:
-                out.append(cur)
+        for tok in _tokens(ln) or ['']:
+            tw = _vlen(tok.rstrip())
+            if cur and w + tw > n + 1e-9:
+                out.append(cur.rstrip())
                 cur, w = '', 0.0
-            cur += c
-            w += _vw(c)
-        out.append(cur)
+            if _vlen(tok.rstrip()) > n + 1e-9:          # 長すぎる語は文字で切る
+                for c in tok:
+                    if w + _vw(c) > n + 1e-9 and cur:
+                        out.append(cur)
+                        cur, w = '', 0.0
+                    cur += c
+                    w += _vw(c)
+            else:
+                cur += tok
+                w += _vlen(tok)
+        out.append(cur.rstrip())
     return out
 
 
@@ -166,19 +207,34 @@ def form_svg(P, items=None, hl=None):
             def clen(j):
                 vals = [cols[j]] + [(r['name'] if rn and j == 0 else r['cells'][j - rn] if (j - rn) >= 0 else '') for r in it['rows']]
                 return max(3, max(max((_vlen(x) for x in str(v).split('\n')), default=0) for v in vals))
+            def tlen(j):                  # 切れない語のいちばん長いもの（列をこれより狭くしない）
+                vals = [(r['name'] if rn and j == 0 else r['cells'][j - rn] if (j - rn) >= 0 else '') for r in it['rows']]
+                def unit(ln):             # 全角6字までの行（「1階　62.93」など）は切らない。長い行は語の単位で
+                    return _vlen(ln) if _vlen(ln) <= 6 else max([0.0] + [_vlen(tk.rstrip()) for tk in _tokens(ln)])
+                return max([2.0] + [unit(ln) for v in vals for ln in str(v).split('\n')])
             CW = 23                       # 1文字の幅（font-size 22）
             need = [clen(j) * CW + 20 for j in range(len(cols))]
-            while sum(need) > 960:        # 収まらないときは、いちばん広い列を詰める（折り返す）
-                j = need.index(max(need))
+            mins = [min(need[j], tlen(j) * CW + 20) for j in range(len(cols))]
+            while sum(need) > 960:        # 収まらないときは、語より広い列のうちいちばん広い列を詰める（折り返す）
+                cand = [j for j in range(len(cols)) if need[j] - CW / 2 >= mins[j]]
+                if not cand:
+                    break
+                j = max(cand, key=lambda k: need[k])
                 need[j] -= CW / 2
+            sc = min(1.0, 960 / sum(need))  # 語を切らずに収まらないときは、表の文字を小さくする
             extra = 960 - sum(need)
             ws = [w + extra * w / sum(need) for w in need]
-            cap = [max(2, int((w - 16) / CW)) for w in ws]
-            hh = 40
+            cap = [max(2.0, (w - 16) / (CW * sc)) for w in ws]
+            tfs = 22 * sc
+            def head(c, n):               # 見出しは列の幅で折り返す（かっこの前で切る）
+                return _wrap(c.replace('（', '\n（') if _vlen(c) > n else c, n)
+            heads = [head(c, max(2, int((ws[j] - 12) / 21))) for j, c in enumerate(cols)]
+            hh = 14 + 26 * max(len(hd) for hd in heads)
             x = 20
             for j, c in enumerate(cols):
                 out.append(f'<rect x="{x:.1f}" y="{y}" width="{ws[j]:.1f}" height="{hh}" fill="#eef2f0" stroke="{figure.INK}" stroke-width="2"/>')
-                out.append(f'<text x="{x + ws[j] / 2:.1f}" y="{y + 28}" font-size="20" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(c)}</text>')
+                for k, ln in enumerate(heads[j]):
+                    out.append(f'<text x="{x + ws[j] / 2:.1f}" y="{y + 30 + 26 * k}" font-size="20" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(ln)}</text>')
                 x += ws[j]
             y += hh
             for r in it['rows']:
@@ -190,7 +246,7 @@ def form_svg(P, items=None, hl=None):
                 for j, w in enumerate(wl):
                     out.append(f'<rect x="{x:.1f}" y="{y}" width="{ws[j]:.1f}" height="{h}" fill="{rbg}" stroke="{figure.INK}" stroke-width="2"/>')
                     for k, ln in enumerate(w):
-                        out.append(f'<text x="{x + 8:.1f}" y="{y + 32 + 30 * k}" font-size="22" fill="{figure.INK}">{E(ln)}</text>')
+                        out.append(f'<text x="{x + 8:.1f}" y="{y + 32 + 30 * k}" font-size="{tfs:.1f}" fill="{figure.INK}">{E(ln)}</text>')
                     x += ws[j]
                 y += h
             y += 14
@@ -305,6 +361,7 @@ def _angles(sub, spec):
             a1, a2 = ang + math.radians(150), ang - math.radians(150)
             return (f'<polygon points="{x:.1f},{y:.1f} {x + size * math.cos(a1):.1f},{y + size * math.sin(a1):.1f} '
                     f'{x + size * math.cos(a2):.1f},{y + size * math.sin(a2):.1f}" fill="{c}"/>')
+        north_done = set()
         for a in spec.get('angles', []):
             c, r = a['color'], a.get('r', 60)
             za, zb = complex(*P[a['at']]), complex(*P[a['to']])
@@ -312,10 +369,14 @@ def _angles(sub, spec):
             x0, y0 = f.xy(P[a['at']])
             t = math.radians(deg)
             dx, dy = math.sin(t), -math.cos(t)                       # 画面での向き
-            out.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{y0 - r - 40:.1f}" stroke="{c}" stroke-width="3" stroke-dasharray="8 6"/>')
-            out.append(head(x0, y0 - r - 44, -math.pi / 2, c, 14))
-            out.append(f'<text x="{x0:.1f}" y="{y0 - r - 54:.1f}" font-size="22" fill="{c}" font-weight="700" text-anchor="middle" '
-                       f'stroke="#fff" stroke-width="6" paint-order="stroke">北（X）</text>')
+            if a['at'] not in north_done:      # 同じ点の北の補助線は1本だけ（いちばん外の弧の半径に合わせる）
+                north_done.add(a['at'])
+                rn = max(b.get('r', 60) for b in spec['angles'] if b['at'] == a['at'])
+                nc = c if sum(b['at'] == a['at'] for b in spec['angles']) == 1 else figure.INK
+                out.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x0:.1f}" y2="{y0 - rn - 40:.1f}" stroke="{nc}" stroke-width="3" stroke-dasharray="8 6"/>')
+                out.append(head(x0, y0 - rn - 44, -math.pi / 2, nc, 14))
+                out.append(f'<text x="{x0:.1f}" y="{y0 - rn - 54:.1f}" font-size="22" fill="{nc}" font-weight="700" text-anchor="middle" '
+                           f'stroke="#fff" stroke-width="6" paint-order="stroke">北（X）</text>')
             ex, ey = x0 + r * dx, y0 + r * dy
             large = 1 if deg > 180 else 0
             out.append(f'<path d="M {x0:.1f} {y0 - r:.1f} A {r} {r} 0 {large} 1 {ex:.1f} {ey:.1f}" fill="none" stroke="{c}" stroke-width="4"/>')

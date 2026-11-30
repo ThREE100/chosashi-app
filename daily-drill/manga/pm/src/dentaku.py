@@ -10,6 +10,10 @@ def _tan(z):
     return math.tan(math.radians(z.real))
 
 
+def _sin(z):
+    return math.sin(math.radians(z.real))
+
+
 def _arg(z):
     return math.degrees(cmath.phase(z))
 
@@ -17,6 +21,7 @@ def _arg(z):
 # トークン → (キー, 画面の文字, Python の式)
 K = {
     'tan': (['tan'], 'tan(', '_tan('),
+    'sin': (['sin'], 'sin(', '_sin('),
     'arg': (['Apps', '3'], 'arg(', '_arg('),
     'conj': (['Apps', '4'], 'Conjg(', '_conj('),
     'real': (['Apps', '5'], 'Real(', '_real('),
@@ -85,7 +90,7 @@ def run(steps, mem):
             keys.append(k)
             scr += s
             py += p
-        ns = dict(mem, Ans=ans, _sqrt=lambda z: cmath.sqrt(z), _cis=lambda d: cmath.rect(1, math.radians(complex(d).real)), _tan=_tan, _arg=_arg, _conj=lambda z: complex(z).conjugate(), _real=lambda z: complex(z).real, abs=abs)
+        ns = dict(mem, Ans=ans, _sqrt=lambda z: cmath.sqrt(z), _cis=lambda d: cmath.rect(1, math.radians(complex(d).real)), _tan=_tan, _sin=_sin, _arg=_arg, _conj=lambda z: complex(z).conjugate(), _real=lambda z: complex(z).real, abs=abs)
         v = complex(eval(py, {'__builtins__': {}}, ns))
         if st.get('sto'):
             keys.append(['SHIFT', 'STO', st['sto']])

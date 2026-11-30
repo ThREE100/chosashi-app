@@ -115,6 +115,8 @@ for M in scripts():
             if xy and [f"{c:.2f}" for c in xy] != a['value']:
                 ng.append(f"{tag}: 図の点{nm}の座標 {xy} が答え {a['value']} と違う")
     for k, _, f in figs_of(allp):
+        if f['rect'][1] + f['rect'][3] > 1270:   # 下の会話の帯の場所を残す（ページは1024×1536）
+            ng.append(f"{tag}: 図 {f['name']} が下にはみ出す（下端 {f['rect'][1] + f['rect'][3]}px。図を分けるか小さくする）")
         sp = os.path.join(FIG, f['name'] + '.svg')
         if not os.path.exists(sp) or open(sp, encoding='utf-8').read() != figs.make_svg(f, P):
             ng.append(f"{tag}: 図 {f['name']}.svg が問題データから作り直したものと違う（build_manga_pm.py を流す）")

@@ -142,6 +142,7 @@ def chiseki_solved(s):
     # 隣接地・道路の表示
     for t, xy in s['adj']:
         x, y = m(*xy)
+        y = min(y, ay + ah * 0.60 - 1.2)   # 下段の表に重ならないよう、上段の下端で止める
         p.append(_t(x, y, t, 3.4, 'middle', color=MUTE))
     # 基準点
     for n, q in datum.items():

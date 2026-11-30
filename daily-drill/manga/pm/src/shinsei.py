@@ -118,6 +118,21 @@ def kansei_page(P, name, s, t, title='答えの完成形'):
                              talk=[(S, s), (T, t)])])
 
 
+def draw_page(P, name, s, t, part=0, title='答えの完成形：作図', narr='縮尺どおりに描いた完成形'):
+    """作図の回の模範の作図（ドリルの解答と同じ図。part：建物図面＝0、各階平面図＝1）"""
+    spec = dict(name=name, kind='draw', part=part)
+    spec['rect'] = FG.fig_rect(P, spec, x=40, y=110, w=FIG_W)
+    if spec['rect'][3] > 1150:
+        w = round(FIG_W * 1150 / spec['rect'][3])
+        spec['rect'] = FG.fig_rect(P, spec, x=(1024 - w) // 2, y=110, w=w)
+    return dict(caption=title, aim='書くものをすべて書き込んだ完成形を、正確な図で見直す。',
+                layout='Two panels: one very large panel holding an exact figure filling most of the page, and a short strip at the bottom.',
+                panels=[dict(size='very large, top', art='A clean panel with only the attached exact figure (the completed drawing on the answer sheet) in it.',
+                             narration=narr, fig=spec),
+                        dict(size='short strip, bottom', art='The student holds a ruler and a pencil proudly; the teacher gives a small nod.', chars='student left, teacher right',
+                             talk=[(S, s), (T, t)])])
+
+
 def genzu_page(P, name, narr, talk, words=None):
     spec = dict(name=name, kind='genzu')
     spec['rect'] = FG.fig_rect(P, spec, x=40, y=110, w=FIG_W)
@@ -267,10 +282,11 @@ def dk_page(caption, aim, narr, fig, words, talk, top_fig=True):
                 else 'Two panels: a large panel on top holding an exact figure, and a short strip at the bottom.', panels=panels)
 
 
-def dk_area_pages(P, prefix, areas, intro_talk, end_talk, title='電卓版：座標から地積を出す（F-789SG）'):
+def dk_area_pages(P, prefix, areas, intro_talk, end_talk, title='電卓版：座標から地積を出す（F-789SG）', order=None):
     """areas：[(ラベル, 点の名前4つ)]。点を記憶 → 区画ごとに Conjg(対角線) × 対角線 → i の係数 ÷ 2。
-    返り値：(pages, steps, checks)。checks＝[(手順の名前, 式, 答え)]（照合スクリプトが確かめる）。"""
-    names = []
+    order：点を記憶する順（例 'ABCDEF' なら点Aを記憶A…と同じ文字にそろう）。省くと区画に出てくる順。
+    返り値：(pages, steps, checks, calc)。checks＝[(手順の名前, 式, 答え)]（照合スクリプトが確かめる）。"""
+    names = list(order or [])
     for _, pts in areas:
         for n in pts:
             if n not in names:
