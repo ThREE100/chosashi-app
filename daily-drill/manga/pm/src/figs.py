@@ -226,7 +226,7 @@ def _wrap(t, n):
     1語が n より長いときだけ文字の途中で切る（「62.93」が「62.9／3」にならないように）。"""
     out = []
     for ln in str(t).split('\n'):
-        cur, w = '', 0.0
+        cur, w, k0 = '', 0.0, len(out)
         for tok in _tokens(ln) or ['']:
             tw = _vlen(tok.rstrip())
             if cur and w + tw > n + 1e-9:
@@ -242,7 +242,27 @@ def _wrap(t, n):
             else:
                 cur += tok
                 w += _vlen(tok)
-        out.append(cur.rstrip())
+        cur = cur.rstrip()
+        if len(out) > k0 and len(cur) == 1 and _vw(cur) == 1 and len(out[-1]) > 2 and not out[-1].endswith(' '):   # 1文字だけ次の行に残さない（「建\n物」→「建物」を下の行に）
+            cur = out[-1][-1] + cur
+            out[-1] = out[-1][:-1]
+        out.append(cur)
+    return out
+
+
+def _label_lines(lab, n):
+    """欄の名前を語の途中で切らずに折り返す：かっこの前・後ろで切り、長い部分は「の」の後ろで切る（監査 2026-11-30 第11日）。"""
+    import re
+    if _vlen(lab) <= n:
+        return [lab]
+    parts = [p for p in re.split(r'(?=（)|(?<=）)', lab) if p]
+    out = []
+    for p in parts:
+        while _vlen(p) > n:
+            k = max([i + 1 for i, ch in enumerate(p[:n]) if ch in 'の・、'] or [n])
+            out.append(p[:k]); p = p[k:]
+        if p:
+            out.append(p)
     return out
 
 
@@ -262,7 +282,7 @@ def form_svg(P, items=None, hl=None, blank_after=False):
         if it['kind'] == 'field':
             lines = _wrap(it['answer'], 24)
             lab = it['label']                 # 欄の名前は、かっこの前で切る（「申請人（住所・氏\n名）」にしない。監査 2026-11-30）
-            labs = _wrap(lab.replace('（', '\n（', 1) if _vlen(lab) > 8 else lab, 8)
+            labs = _label_lines(lab, 8)
             h = max(22 + 36 * len(lines), 20 + 30 * len(labs))
             out.append(f'<rect x="20" y="{y}" width="{FW - 40}" height="{h}" fill="{bg}" stroke="{figure.INK}" stroke-width="2"/>')
             out.append(f'<line x1="{20 + LW}" y1="{y}" x2="{20 + LW}" y2="{y + h}" stroke="{figure.INK}" stroke-width="2"/>')
@@ -303,13 +323,19 @@ def form_svg(P, items=None, hl=None, blank_after=False):
             tfs = 22 * sc
             def head(c, n):               # 見出しは列の幅で折り返す（かっこの前で切る）
                 return _wrap(c.replace('（', '\n（') if _vlen(c) > n else c, n)
-            heads = [head(c, max(2, int((ws[j] - 12) / 21))) for j, c in enumerate(cols)]
+            heads, hfs = [], []
+            for j, c in enumerate(cols):        # 見出しの語（かっこの前）が列に入らないときは、切らずに字を小さくする
+                n = max(2, int((ws[j] - 12) / 21))
+                w0 = _vlen(c.split('（')[0])
+                short = w0 > n and w0 <= 5          # 「家屋番号」のような短い1語だけ、切らずに字を小さくする
+                hfs.append(max(14, int((ws[j] - 10) / w0)) if short else 20)
+                heads.append(head(c, max(n, int(w0)) if short else n))
             hh = 14 + 26 * max(len(hd) for hd in heads)
             x = 20
             for j, c in enumerate(cols):
                 out.append(f'<rect x="{x:.1f}" y="{y}" width="{ws[j]:.1f}" height="{hh}" fill="#eef2f0" stroke="{figure.INK}" stroke-width="2"/>')
                 for k, ln in enumerate(heads[j]):
-                    out.append(f'<text x="{x + ws[j] / 2:.1f}" y="{y + 30 + 26 * k}" font-size="20" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(ln)}</text>')
+                    out.append(f'<text x="{x + ws[j] / 2:.1f}" y="{y + 30 + 26 * k}" font-size="{hfs[j]}" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(ln)}</text>')
                 x += ws[j]
             y += hh
             hls = [tuple(x) if isinstance(x, (list, tuple)) else (x, None) for x in (hl or [])]
