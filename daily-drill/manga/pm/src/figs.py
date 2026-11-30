@@ -13,6 +13,7 @@ from common import DD, FIG, problem, scripts  # noqa: E402
 from dentaku import KEY_W, _key_rows, keys_height  # noqa: E402
 sys.path.insert(0, DD)
 import figure  # noqa: E402
+import draw_forms  # noqa: E402,F401
 
 VH = 700   # 図の縦（viewBox 1000×700）。枠は 944×661（同じ縦横比）
 
@@ -43,13 +44,13 @@ def _coord_labels(fig, pts_xy, pos):
 def make_svg(spec, P):
     """spec: 台本の fig（name, kind, rect, …）。kind：mondai＝問題の図、kotae＝答えの図（座標つき）、sub＝問題の図の一部（points・lines を絞る）。
     sub の texts を渡すと、問題の図の文字（市道・地番）の代わりにその文字を置く（例：ベクトルの名前）。road=False で道路を描かない。"""
-    fig = P['fig']
+    fig = P.get('fig')
     kind = spec['kind']
     if kind == 'mondai':
         return figure.svg_generic(fig, reveal=False, vh=VH)
     if kind == 'kotae':
         s = figure.svg_generic(fig, reveal=True, vh=VH)
-        ans = {a['label'].replace('点', ''): a['value'] for a in P['answers'] if a['kind'] == 'xy'}
+        ans = {a['label'].replace('点', '').split('（')[0]: a['value'] for a in P['answers'] if a['kind'] == 'xy'}
         return s.replace('</svg>', _coord_labels(fig, ans, spec.get('coord_pos', {})) + '</svg>')
     if kind == 'sub':
         keep = spec['points']
@@ -66,7 +67,195 @@ def make_svg(spec, P):
         return svg
     if kind == 'keys':
         return keys_svg(spec['rows'])
+    if kind == 'genzu':
+        return genzu_svg(P)
+    if kind == 'form':
+        return form_svg(P, spec.get('items'), spec.get('hl'))
+    if kind == 'zahyou':
+        return zahyou_svg(P, spec['pts'], spec.get('title', ''), spec.get('rule', 'floor2'))
+    if kind == 'draw':
+        return draw_svg(P, spec.get('part', 0))
     raise ValueError(kind)
+
+
+def genzu_svg(P):
+    """申請書の回・作図の回の問題の図（ドリルの問題ページと同じ作図）。"""
+    if P.get('fig'):
+        return figure.svg_generic(P['fig'], vh=VH)
+    if P.get('plan'):
+        return figure.svg_plan(P)
+    if P['kind'] == 'draw':
+        import draw_forms
+        return draw_forms.chiseki_blank() if P['draw'] == 'chiseki' else draw_forms.tatemono_blank()[0]
+    return figure.svg_land(P)
+
+
+def draw_svg(P, part=0):
+    """作図の回の模範の作図（ドリルの解答と同じ）。part：建物図面＝0、各階平面図＝1"""
+    import draw_forms
+    if P['draw'] == 'chiseki':
+        return draw_forms.chiseki_solved(P['spec'])
+    return draw_forms.tatemono_solved(P['spec'])[part]
+
+
+def svg_ratio(svg):
+    """SVG の viewBox の縦÷横"""
+    import re
+    m = re.search(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"', svg)
+    return float(m.group(2)) / float(m.group(1))
+
+
+FW = 1000          # 申請書の図の横（viewBox）
+FONT = 'font-family="Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif"'
+
+
+def _vw(ch):
+    """1文字の見た目の幅（全角＝1、半角の英数字・記号＝0.55）"""
+    return 0.55 if ord(ch) < 0x2000 else 1.0
+
+
+def _vlen(t):
+    return sum(_vw(c) for c in t)
+
+
+def _wrap(t, n):
+    """見た目の幅 n（全角の文字数）で折り返す（改行はそのまま）"""
+    out = []
+    for ln in str(t).split('\n'):
+        cur, w = '', 0.0
+        for c in ln:
+            if w + _vw(c) > n + 1e-9 and cur:
+                out.append(cur)
+                cur, w = '', 0.0
+            cur += c
+            w += _vw(c)
+        out.append(cur)
+    return out
+
+
+def form_svg(P, items=None, hl=None):
+    """申請書の記入例の図（答えは問題データの form から。手で書かない）。items：描く欄の id（None で全部）、hl：黄色で強調する欄の id。"""
+    f = P['form']
+    its = [it for it in f['items'] if items is None or it['id'] in items]
+    out, y = [], 20
+    fs = 24
+    if items is None:
+        out.append(f'<text x="{FW / 2}" y="62" font-size="38" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(f["title"])}</text>')
+        y = 92
+    LW = 230
+    for it in its:
+        bg = '#fff6b8' if hl and it['id'] in hl else '#fff'
+        if it['kind'] == 'field':
+            lines = _wrap(it['answer'], 24)
+            labs = _wrap(it['label'], 8)
+            h = max(22 + 36 * len(lines), 20 + 30 * len(labs))
+            out.append(f'<rect x="20" y="{y}" width="{FW - 40}" height="{h}" fill="{bg}" stroke="{figure.INK}" stroke-width="2"/>')
+            out.append(f'<line x1="{20 + LW}" y1="{y}" x2="{20 + LW}" y2="{y + h}" stroke="{figure.INK}" stroke-width="2"/>')
+            for k, ln in enumerate(labs):
+                out.append(f'<text x="34" y="{y + 40 + 30 * k}" font-size="23" font-weight="700" fill="{figure.INK}">{E(ln)}</text>')
+            for k, ln in enumerate(lines):
+                out.append(f'<text x="{40 + LW}" y="{y + 42 + 36 * k}" font-size="{fs + 4}" fill="{figure.INK}">{E(ln)}</text>')
+            y += h
+        else:
+            out.append(f'<text x="24" y="{y + 34}" font-size="26" font-weight="700" fill="{figure.INK}">{E(it["label"])}</text>')
+            y += 46
+            cols = it['cols']
+            rn = cols[0] == ''
+            names = [r['name'] for r in it['rows']]
+            # 列の幅：見出しと中身の長さから（全体 960）
+            def clen(j):
+                vals = [cols[j]] + [(r['name'] if rn and j == 0 else r['cells'][j - rn] if (j - rn) >= 0 else '') for r in it['rows']]
+                return max(3, max(max((_vlen(x) for x in str(v).split('\n')), default=0) for v in vals))
+            CW = 23                       # 1文字の幅（font-size 22）
+            need = [clen(j) * CW + 20 for j in range(len(cols))]
+            while sum(need) > 960:        # 収まらないときは、いちばん広い列を詰める（折り返す）
+                j = need.index(max(need))
+                need[j] -= CW / 2
+            extra = 960 - sum(need)
+            ws = [w + extra * w / sum(need) for w in need]
+            cap = [max(2, int((w - 16) / CW)) for w in ws]
+            hh = 40
+            x = 20
+            for j, c in enumerate(cols):
+                out.append(f'<rect x="{x:.1f}" y="{y}" width="{ws[j]:.1f}" height="{hh}" fill="#eef2f0" stroke="{figure.INK}" stroke-width="2"/>')
+                out.append(f'<text x="{x + ws[j] / 2:.1f}" y="{y + 28}" font-size="20" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(c)}</text>')
+                x += ws[j]
+            y += hh
+            for r in it['rows']:
+                vals = ([r['name']] if rn else []) + r['cells']
+                wl = [_wrap(v, cap[j]) for j, v in enumerate(vals)]
+                h = 16 + 30 * max(len(w) for w in wl)
+                rbg = '#fff6b8' if hl and (it['id'], r['name']) in [tuple(x) if isinstance(x, (list, tuple)) else (x, None) for x in hl] else bg
+                x = 20
+                for j, w in enumerate(wl):
+                    out.append(f'<rect x="{x:.1f}" y="{y}" width="{ws[j]:.1f}" height="{h}" fill="{rbg}" stroke="{figure.INK}" stroke-width="2"/>')
+                    for k, ln in enumerate(w):
+                        out.append(f'<text x="{x + 8:.1f}" y="{y + 32 + 30 * k}" font-size="22" fill="{figure.INK}">{E(ln)}</text>')
+                    x += ws[j]
+                y += h
+            y += 14
+        y += 8
+    H = y + 12
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {FW} {H}" {FONT}>'
+            f'<rect x="2" y="2" width="{FW - 4}" height="{H - 4}" rx="14" fill="#fff" stroke="#cfd8d4" stroke-width="3"/>' + ''.join(out) + '</svg>')
+
+
+def zahyou_rows(P, names):
+    """座標法の表の数（点・X・Y・次のY−前のY・X×差）。座標は問題データの値。"""
+    from common import points
+    pts = points(P)
+    n = len(names)
+    rows = []
+    for k, nm in enumerate(names):
+        x, y = pts[nm]
+        dy = pts[names[(k + 1) % n]][1] - pts[names[k - 1]][1]
+        rows.append((nm, x, y, round(dy, 6), round(x * dy, 6)))
+    return rows
+
+
+def zahyou_svg(P, names, title='', rule='floor2'):
+    """座標法の表の図。地積の端数は rule（floor2＝小数第2位未満切捨て、floor0＝1㎡未満切捨て）。"""
+    import math
+    rows = zahyou_rows(P, names)
+    tot = round(sum(r[4] for r in rows), 6)
+    area = abs(tot) / 2
+    fin = math.floor(area * 100 + 1e-9) / 100 if rule == 'floor2' else math.floor(area + 1e-9)
+    def n(v, d):
+        s_ = f'{v:.{d}f}'
+        return s_.replace('-', '−')
+    cols = ['点', 'X（北）', 'Y（東）', '次のY − 前のY', 'X ×（次のY − 前のY）']
+    ws = [110, 170, 170, 230, 280]
+    out = [f'<text x="30" y="56" font-size="30" font-weight="700" fill="{figure.INK}">{E(title)}</text>']
+    y = 80
+    x = 20
+    for c, w in zip(cols, ws):
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="50" fill="#eef2f0" stroke="{figure.INK}" stroke-width="2"/>'
+                   f'<text x="{x + w / 2}" y="{y + 34}" font-size="23" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(c)}</text>')
+        x += w
+    y += 50
+    for nm, X, Y, dy, pr in rows:
+        x = 20
+        for v, w in zip([nm, n(X, 2), n(Y, 2), n(dy, 2), n(pr, 4)], ws):
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="50" fill="#fff" stroke="{figure.INK}" stroke-width="2"/>'
+                       f'<text x="{x + w - 16 if v != nm else x + w / 2}" y="{y + 34}" font-size="26" fill="{figure.INK}" text-anchor="{"end" if v != nm else "middle"}">{E(v)}</text>')
+            x += w
+        y += 50
+    lines = [('倍面積（合計）', n(tot, 4)), ('面積（÷ 2）', n(area, 6).rstrip('0').rstrip('.')),
+             ('地積（' + ('小数第2位未満を切り捨て' if rule == 'floor2' else '1㎡未満を切り捨て') + '）', (f'{fin:.2f}' if rule == 'floor2' else f'{fin}') + ' ㎡')]
+    for lab, v in lines:
+        out.append(f'<rect x="20" y="{y}" width="960" height="52" fill="{"#fff6b8" if lab.startswith("地積") else "#fff"}" stroke="{figure.INK}" stroke-width="2"/>'
+                   f'<text x="40" y="{y + 35}" font-size="25" font-weight="700" fill="{figure.INK}">{E(lab)}</text>'
+                   f'<text x="960" y="{y + 35}" font-size="28" font-weight="700" fill="{figure.INK}" text-anchor="end">{E(v)}</text>')
+        y += 52
+    H = y + 24
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {FW} {H}" {FONT}>'
+            f'<rect x="2" y="2" width="{FW - 4}" height="{H - 4}" rx="14" fill="#fff" stroke="#cfd8d4" stroke-width="3"/>' + ''.join(out) + '</svg>')
+
+
+def fig_rect(P, spec, x=40, y=110, w=944):
+    """図の枠（縦横比を SVG に合わせる）"""
+    r = svg_ratio(make_svg(dict(spec, rect=(x, y, w, 100)), P))
+    return (x, y, w, round(w * r))
 
 
 def keys_svg(rows):

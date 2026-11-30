@@ -13,7 +13,7 @@ import json
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import OUT, FIG, problem, scripts  # noqa: E402
+from common import OUT, FIG, problem, scripts, points, answer_values, ref_text  # noqa: E402
 import build_manga_pm as BLD  # noqa: E402
 import figs  # noqa: E402
 import calc as CALC  # noqa: E402
@@ -22,14 +22,17 @@ import dentaku as DK  # noqa: E402
 from manga_check import common, all_texts, numbers_from  # noqa: E402
 
 def DK_CHECK(M):
-    """電卓版：キー列・画面・表示を dentaku.py で計算し直し、キーの図と、点の数を問題データと照らす。"""
+    """電卓版：キー列・画面・表示を dentaku.py で計算し直し、キーの図と、記憶した点の数を問題データと、
+    台本の checks（[(手順の名前, 式, 答え)]。式は v＝その手順の値）を答えと照らす。"""
+    import math
     ng = []
     dk = M['dentaku']
     P = problem(M['problem'])
+    pts = points(P)
     run, _ = DK.run(dk['steps'], {})
     for st in run:
         if st.get('point'):
-            xy = P['fig']['points'][st['point']]['xy']
+            xy = pts[st['point']]
             if abs(st['value'] - complex(*xy)) > 1e-9:
                 ng.append(f"電卓版の点{st['point']}の数が問題データ {xy} と違う")
     for _, pg in alt_pages(dk):
@@ -40,10 +43,18 @@ def DK_CHECK(M):
                         for r in run if r['title'] in f['steps']]
                 if want != f['rows'] or tuple(f['rect']) != DK.keys_rect(want, y=f['rect'][1]):
                     ng.append(f"電卓版の図 {f['name']} のキー・表示が計算し直したものと違う")
-    ans = {a['label']: a['value'] for a in P['answers']}
-    x, y = run[-3]['value'].real, run[-1]['value'].real
-    if [f'{x:.2f}', f'{y:.2f}'] != ans.get('点R'):
-        ng.append(f'電卓版の点R（{x:.2f}, {y:.2f}）が答え {ans.get("点R")} と違う')
+    vals = answer_values(P)
+    if not dk.get('checks'):
+        ng.append('電卓版に checks（答えとの照合）がない')
+    for title, expr, want in dk.get('checks', []):
+        r = next((x for x in run if x['title'] == title), None)
+        if r is None:
+            ng.append(f'電卓版の checks の手順「{title}」がない')
+            continue
+        got = eval(expr, {'__builtins__': {}}, dict(v=r['value'], floor2=lambda x: math.floor(x * 100 + 1e-9) / 100, r2=lambda x: f'{x:.2f}', abs=abs))
+        g = got if isinstance(got, str) else f'{got:.2f}'
+        if g != want or want not in vals:
+            ng.append(f'電卓版の「{title}」の結果 {g} が答え {want} と違う（または答えにない）')
     return ng
 
 
@@ -80,9 +91,7 @@ for M in scripts():
     allp = M['pages'] + altp + dkp
     txt = '\n'.join(all_texts(M['pages']))
     txt_all = '\n'.join(all_texts(allp))
-    vals = []
-    for a in P['answers']:
-        vals += a['value'] if a['kind'] == 'xy' else [a['value']]
+    vals = answer_values(P)
     for v in vals:
         if v not in txt:
             ng.append(f"{tag}: 答え「{v}」が漫画にない")
@@ -97,10 +106,10 @@ for M in scripts():
             ng.append(f"{tag}: calc の「{shown}」が漫画にない（使わない計算は消す）")
     ng += [f"{tag}: {x}" for x in numbers_from(allp, json.dumps(P, ensure_ascii=False), allow=list(wrong) + sorted(c_ok) + M.get('consts', []))]
     for sec, i, w in M.get('refs', []):
-        if w not in P['text'][sec][i - 1]:
+        if w not in ref_text(P, sec, i):
             ng.append(f"{tag}: 【{sec}】の{i}に「{w}」がない")
-    for a in P['answers']:
-        if a['kind'] == 'xy':
+    for a in P.get('answers', []):
+        if a['kind'] == 'xy' and P.get('fig'):
             nm = a['label'].replace('点', '')
             xy = P['fig']['points'].get(nm, {}).get('xy')
             if xy and [f"{c:.2f}" for c in xy] != a['value']:

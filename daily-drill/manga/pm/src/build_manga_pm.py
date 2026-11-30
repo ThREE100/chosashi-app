@@ -24,7 +24,21 @@ def article(M, P):
         L += ['---', '', f"### {alt['title']}", '', alt['note'], '']
         for k, p in alt_pages(alt):
             L += [f"> 【画像挿入】{lb} {k}ページ目：{p['caption']}", '']
-    L += ['---', '', '### 答え（文字で確かめたい人へ）', '', '| 求めるもの | 答え |', '|---|---|']
+    L += ['---', '', '### 答え（文字で確かめたい人へ）', '']
+    if P['kind'] == 'shinsei2':
+        L += [f"**{P['form']['title'].replace(' ', '')}**", '', '| 欄 | 記入 |', '|---|---|']
+        for it in P['form']['items']:
+            if it['kind'] == 'field':
+                L.append(f"| {it['label']} | {it['answer'].replace(chr(10), '　')} |")
+        for it in P['form']['items']:
+            if it['kind'] == 'table':
+                L += ['', f"**{it['label']}**", '', '| ' + ' | '.join(c or '　' for c in it['cols']) + ' |', '|' + '---|' * len(it['cols'])]
+                for r in it['rows']:
+                    cells = ([r['name']] if it['cols'][0] == '' else []) + r['cells']
+                    L.append('| ' + ' | '.join(c.replace(chr(10), '　') or '　' for c in cells) + ' |')
+        L += ['', '### 欄ごとの理由', ''] + [f"- **{it['label']}**：{it['note']}" for it in P['form']['items']] + ['']
+        return '\n'.join(L)
+    L += ['| 求めるもの | 答え |', '|---|---|']
     for a in P['answers']:
         v = f"X {a['value'][0]}　Y {a['value'][1]}" if a['kind'] == 'xy' else a['value']
         L.append(f"| {a['label']} | {v} |")

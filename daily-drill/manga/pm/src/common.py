@@ -36,3 +36,40 @@ def fig_rel(name):
 
 def fig_url(f):
     return RAW + fig_rel(f['name'])
+
+
+def points(P):
+    """問題の点 → [X, Y]。計算問題・作図は fig、申請書は calc の points（なければ空）。作図の spec の pts も足す。"""
+    out = {}
+    if P.get('fig'):
+        out.update({k: list(v['xy']) for k, v in P['fig']['points'].items()})
+    for k, v in ((P.get('calc') or {}).get('points') or {}).items():
+        out.setdefault(k, list(v))
+    for k, v in ((P.get('spec') or {}).get('pts') or {}).items():
+        out.setdefault(k, list(v))
+    for k, v in ((P.get('spec') or {}).get('datum') or {}).items():
+        out.setdefault(k, list(v))
+    return out
+
+
+def answer_values(P):
+    """漫画に必ず出す答えの文字。計算問題・作図は answers、申請書は記入する欄の答え（表は空でない各マス、改行は行ごと）。"""
+    vals = []
+    if P['kind'] == 'shinsei2':
+        for it in P['form']['items']:
+            if it['kind'] == 'field':      # 欄の答えは「、」で区切った1つずつ（ホワイトボードでは1行ずつ書く）
+                vals += [y for x in it['answer'].split('\n') for y in x.split('、') if y]
+            else:
+                for r in it['rows']:
+                    for c in r['cells']:
+                        vals += [x for x in c.split('\n') if x]
+        return vals
+    for a in P['answers']:
+        vals += a['value'] if a['kind'] == 'xy' else [a['value']]
+    return vals
+
+
+def ref_text(P, sec, i):
+    """台本の refs が名指しする文（計算問題：text の conditions・notes など、申請書：exam の facts・notes）"""
+    src = P.get('text') or P['exam']
+    return src[sec][i - 1]

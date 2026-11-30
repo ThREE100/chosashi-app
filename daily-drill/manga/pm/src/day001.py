@@ -415,6 +415,7 @@ MANGA = dict(
                   pages=[(7 + i, pg) for i, pg in enumerate(BETSUKAI_PAGES)] + [(20, BETSUKAI_MATOME)]),
     # 電卓版：交点の計算を電卓の操作で見せる単独の版（同じファイルの後ろ）
     dentaku=dict(label='電卓版', title='電卓版：交点を電卓（F-789SG）で出す', total=len(DENTAKU_PAGES), steps=DK_STEPS,
+                 checks=[('Xの実部', 'r2(v.real)', '521.62'), ('Yの実部', 'r2(v.real)', '416.49')],
                  note=f'電卓版は全{len(DENTAKU_PAGES)}ページの単独で読む版。本解答と同じ式（点と方向角、tan ＋ i）で交点Rを出す手順を、夜のドリルと同じ関数電卓（キヤノン F-789SG。複素数モード、角度は度）のキー・画面の式・表示で見せる。キーと画面の図は、Claude が式を計算し直して作った正確な図。',
                  pages=[(k, pg) for k, pg in enumerate(DENTAKU_PAGES, 1)]),
     pages=[

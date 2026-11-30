@@ -28,11 +28,12 @@ def cross(a, b):
 
 
 def names(P):
-    """問題の図の点 → 複素数（X ＋ Yi）。点P・Q・R は答え（小数第2位）の値"""
-    return {k: complex(*v['xy']) for k, v in P['fig']['points'].items()}
+    """問題の点 → 複素数（X ＋ Yi）。求める点は答え（小数第2位）の値（common.points）"""
+    from common import points
+    return {k: complex(*v) for k, v in points(P).items()}
 
 
-NS = dict(tan=lambda d: math.tan(math.radians(d)), ang=ang, argd=argd, polar=polar, cross=cross, abs=abs, conj=lambda z: z.conjugate())
+NS = dict(floor2=lambda v: math.floor(v * 100 + 1e-9) / 100, r2=lambda v: round(v, 2), sqrt=math.sqrt, area2=lambda *z: sum((z[k].conjugate() * z[(k + 1) % len(z)]).imag for k in range(len(z))), tan=lambda d: math.tan(math.radians(d)), ang=ang, argd=argd, polar=polar, cross=cross, abs=abs, conj=lambda z: z.conjugate())
 NUM = r'[−-]?\d+(?:\.\d+)?'
 
 

@@ -28,6 +28,9 @@ K = {
     '*': (['×'], '×', '*'),
     '/': (['÷'], '÷', '/'),
     'i': (['i'], 'i', '1j'),
+    'abs': (['Abs'], 'Abs(', 'abs('),
+    'sqrt': (['√'], '√', '_sqrt'),        # [√] [(] … [)]（夜のドリルのキー列と同じく括弧を自分で開く）
+    'ang': (['∠'], '∠', '*_cis'),       # r∠(θ)：後ろの (…) を角度（度）として r × (cos θ ＋ i sin θ)
 }
 for _v in 'ABCDEFXY':
     K[_v] = (['ALPHA', _v], _v, _v)
@@ -36,6 +39,9 @@ for _v in 'ABCDEFXY':
 def tok(t):
     if t in K:
         return K[t]
+    if t.startswith('dms:'):      # 度分秒の入力 'dms:40,51,46' → 40 [°′″] 51 [°′″] 46 [°′″]
+        d, m, s_ = t[4:].split(',')
+        return (['#' + d, '°′″', '#' + m, '°′″', '#' + s_, '°′″'], f'{d}°{m}°{s_}°', f'({d}+{m}/60+{s_}/3600)')
     float(t)   # 数字だけ（キーの図では囲まずに数字で書く）
     return (['#' + t], t, t)
 
@@ -73,13 +79,13 @@ def run(steps, mem):
         prev = None
         for t in toks:
             k, s, p = tok(t)
-            if t == 'i' and prev is not None and prev not in K:
+            if t == 'i' and prev is not None and prev not in K and not str(prev).startswith('dms:'):
                 p = '*1j'   # 数のすぐ後の i（416.21 [i]）
             prev = t
             keys.append(k)
             scr += s
             py += p
-        ns = dict(mem, Ans=ans, _tan=_tan, _arg=_arg, _conj=lambda z: complex(z).conjugate(), _real=lambda z: complex(z).real)
+        ns = dict(mem, Ans=ans, _sqrt=lambda z: cmath.sqrt(z), _cis=lambda d: cmath.rect(1, math.radians(complex(d).real)), _tan=_tan, _arg=_arg, _conj=lambda z: complex(z).conjugate(), _real=lambda z: complex(z).real, abs=abs)
         v = complex(eval(py, {'__builtins__': {}}, ns))
         if st.get('sto'):
             keys.append(['SHIFT', 'STO', st['sto']])
