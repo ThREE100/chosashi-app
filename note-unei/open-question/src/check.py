@@ -1,0 +1,119 @@
+"""オープンクエスチョン勉強法の機械チェック。使い方：python3 note-unei/open-question/src/check.py [回のフォルダ名 ...]
+省くと data.py の全部の回を確かめる。NG があれば終了コード1。
+確かめること：
+ 1. 本文の過去問の肢（**R07-Q16 イ** の行・「…」の行・「→ 答え：×」の行）が data.py の past と同じ並び・同じ数で、
+    肢の文が問題バンク（tools/drill/data/items.json）の文（頭の〔…〕【…】を除く）とそのまま一致し、
+    答えの○×がバンクの truth と一致する（正誤を勝手に変えないため）
+ 2. 本文の引用（「> 」の行）が note-articles/laws/ の原文にそのままある
+ 3. 「書かないこと」（senryaku.md 3.）と、個人の演習結果を思わせる語が本文にない
+ 4. 図のPNGがあり、Instagram用は 1080×1440
+ 5. 投稿メモの「【要確認】の付いたNか所」と本文の【要確認】の数が一致する（残っていれば警告）
+ 6. 見出し画像のプロンプトが2つ（note用・Instagram用）あり、data.py の header の3行（タイトル2行・副題）がどちらにも入り、数字・英字がない
+ 7. 本文の「第N条」が不動産登記法の原文の見出しにある
+"""
+import sys, os, re, json
+SRC = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(SRC)
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, SRC)
+from data import KAI
+
+NG_WORDS = ["合格するまで更新", "合格するまで追記", "予備校の解答例と照合", "教材としてまとめたものではな", "学習の過程の記録にすぎない",
+            "誤答", "正答率", "回間違え", "回まちがえ", "回目で正解", "自己採点", "点数は", "ドリルの記録"]
+
+def norm(s):
+    return re.sub(r"[\s　]+", "", s)
+
+def strip_head(s):
+    while True:
+        m = re.match(r"^(〔[^〕]*〕|【[^】]*】)", s)
+        if not m: return s
+        s = s[m.end():]
+
+def body_of(t):
+    a = t.index("## 本文"); b = t.index("（本文ここまで）")
+    return t[a:b]
+
+def check(slug):
+    ng = []
+    k = KAI[slug]
+    d = os.path.join(HERE, slug)
+    art = open(os.path.join(d, "article.md"), encoding="utf-8").read()
+    body = body_of(art)
+    bank = {x["id"]: x for x in json.load(open(os.path.join(ROOT, "tools/drill/data/items.json"), encoding="utf-8"))["items"]}
+
+    # 1. 過去問の肢
+    found = re.findall(r"^\*\*([HR]\d{2}-Q\d{2}) (\S+)\*\*.*\n「(.+)」\n→ 答え：(○|×)　目次の位置：", body, re.M)
+    if len(found) != len(k["past"]):
+        ng.append(f"過去問の肢の数：本文 {len(found)}／data.py {len(k['past'])}")
+    for (q, lab, stmt, ans), (iid, pq, plab, pans, _) in zip(found, k["past"]):
+        x = bank.get(iid)
+        if not x: ng.append(f"{iid} がバンクにない"); continue
+        src = x["sources"][0]
+        if (q, lab) != (pq, plab) or (src["q"], src["label"]) != (pq, plab):
+            ng.append(f"{iid}：出典の記号が違う（本文 {q} {lab}／data {pq} {plab}／バンク {src['q']} {src['label']}）")
+        if norm(stmt) != norm(strip_head(x["statement"])):
+            ng.append(f"{iid}（{q} {lab}）：肢の文がバンクと違う")
+        if ans != pans or (ans == "○") != bool(x["truth"]):
+            ng.append(f"{iid}（{q} {lab}）：答え {ans} がバンクの正誤（{'○' if x['truth'] else '×'}）と違う")
+        if x.get("status") != "verified":
+            ng.append(f"{iid}：バンクの status が verified でない")
+
+    # 2. 条文の引用
+    lawtxt = "".join(norm(open(os.path.join(ROOT, "note-articles/laws", f), encoding="utf-8").read()) for f in k["laws"])
+    for line in body.splitlines():
+        if line.startswith("> "):
+            q = norm(line[2:].lstrip("-"))
+            if q not in lawtxt:
+                ng.append(f"引用が原文にない：{line[:40]}")
+
+    # 3. 書かない語
+    for w in NG_WORDS:
+        if w in body: ng.append(f"書かない語：{w}")
+
+    # 4. 図
+    from PIL import Image
+    for name in ["zu01_mokuji_kuuran", "zu02_mokuji_kotae"]:
+        for sfx in ("note", "ig"):
+            p = os.path.join(d, f"{name}_{sfx}.png")
+            if not os.path.exists(p): ng.append(f"図がない：{os.path.basename(p)}"); continue
+            if sfx == "ig" and Image.open(p).size != (1080, 1440): ng.append(f"Instagram用の寸法が違う：{os.path.basename(p)}")
+            if sfx == "note" and f"{name}_note.png" not in body: ng.append(f"本文に図の名前がない：{name}_note.png")
+
+    # 5. 【要確認】
+    m = re.search(r"【要確認】の付いた(\d+)か所", art)
+    n = body.count("【要確認】")
+    if not m or int(m.group(1)) != n:
+        ng.append(f"【要確認】の数が投稿メモと合わない（本文 {n}）")
+    elif n:
+        print(f"  警告：{slug} に【要確認】が{n}か所残っている（投稿前にユーザーが直す）")
+
+    # 6. 見出し画像の文字
+    hp = os.path.join(d, "header-prompts.md")
+    if not os.path.exists(hp): ng.append("header-prompts.md がない")
+    else:
+        h = open(hp, encoding="utf-8").read()
+        blocks = re.findall(r"```\n(.*?)```", h, re.S)
+        if len(blocks) != 2: ng.append(f"見出し画像のプロンプトが2つでない（{len(blocks)}）")
+        for b in blocks:
+            for s in k["header"]:
+                if s not in b: ng.append(f"見出し画像のプロンプトに文字がない：{s}")
+        for s in k["header"]:
+            if re.search(r"[0-9０-９A-Za-zＡ-Ｚａ-ｚ]", s): ng.append(f"画像の文字に数字・英字：{s}")
+
+    # 7. 条文の見出し
+    law = open(os.path.join(ROOT, "note-articles/laws/fudousan-touki-hou.md"), encoding="utf-8").read()
+    heads = set(int(a) for a in re.findall(r"^##### 第(\d+)条", law, re.M))
+    for a in set(int(a) for a in re.findall(r"第(\d+)条", body)):
+        if a not in heads: ng.append(f"第{a}条が不動産登記法の見出しにない")
+
+    return ng
+
+if __name__ == "__main__":
+    bad = 0
+    for s in (sys.argv[1:] or list(KAI)):
+        ng = check(s)
+        print(f"{s}：NG {len(ng)}件")
+        for x in ng: print("  NG", x)
+        bad += len(ng)
+    sys.exit(1 if bad else 0)
