@@ -1,15 +1,16 @@
 # ChatGPTに貼る指示文（GitHubから直接読み込ませる形・毎日ドリル 第24日（夜） 学習まんが）
 
-使い方：GitHubと接続したChatGPTに、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付し、「ここから」〜「ここまで」を貼る。1回の返事で1ページだけ作らせ、2ページ目からは同じチャットで下の1行を送る（全16ページ＋見出し画像2枚）。
+使い方：GitHubと接続したChatGPTに、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付し、「ここから」〜「ここまで」を貼る。1回の返事で1ページだけ作らせ、2ページ目からは同じチャットで下の1行を送る（全17ページ＋見出し画像2枚）。
 ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/day024-pm-manga_prompts.md` の該当ページのコードブロックの中身を、そのまま全文貼る（6枚の添付と一言はそのまま）。
 
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day024-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
 
 - 2ページ目：PM-24_genzu.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_genzu.png
-- 12ページ目：PM-24_hyou_mae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_mae.png
-- 13ページ目：PM-24_hyou_ato.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_ato.png
-- 14ページ目：PM-24_hyou_own.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_own.png
-- 15ページ目：PM-24_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_kansei.png
+- 4ページ目：PM-24_menseki.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_menseki.png
+- 13ページ目：PM-24_hyou_mae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_mae.png
+- 14ページ目：PM-24_hyou_ato.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_ato.png
+- 15ページ目：PM-24_hyou_own.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_own.png
+- 16ページ目：PM-24_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_kansei.png
 
 ---ここから---
 
@@ -22,14 +23,14 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day024-p
 - 名前・役割名は画像のどこにも書かないでください。話し手は、絵と吹き出しのしっぽで見分けます。
 - 大きさは 1024×1536（縦長）。作るのはこの1ページだけです。
 - プロンプトに「FIGURE SLOT」があるページでは、添付した図の画像を、指定の枠にそのまま置いてください。図を描き直したり、線・文字・数字を変えたりしないでください。
-- 作る前に、読み込んだプロンプトの最初の1行（「Draw page 1 of 16 …」で始まる行）をそのまま返事に書いて、正しいプロンプトを読めたことを示してから画像を作ってください。読めなかったときは、画像を作らずに「読めなかった」と答えてください。
+- 作る前に、読み込んだプロンプトの最初の1行（「Draw page 1 of 17 …」で始まる行）をそのまま返事に書いて、正しいプロンプトを読めたことを示してから画像を作ってください。読めなかったときは、画像を作らずに「読めなかった」と答えてください。
 
 ---ここまで---
 
 2ページ目以降は、同じチャットで次の1行だけを送る（○に数字）。図のあるページは、その図のPNGを添付してから送る。
 「同じファイルの『## ○ページ目：…』の見出しの下のプロンプトで、同じやり方で次の1枚を作ってください。最初の1行を書いてから作ってください。」
 
-途中のページから作り直すとき（例：4ページ目から）は、上の「ここから」〜「ここまで」の『## 1ページ目：扉：合体による登記等』をそのページの見出しに、「Draw page 1 of 16」をそのページの番号に替えて貼る。
+途中のページから作り直すとき（例：4ページ目から）は、上の「ここから」〜「ここまで」の『## 1ページ目：扉：合体による登記等』をそのページの見出しに、「Draw page 1 of 17」をそのページの番号に替えて貼る。
 
 見出し画像は、次の1行を送る（大きさはプロンプトのとおり）。
 「同じファイルの『## 見出し画像（note用 1280×670）』の見出しの下のプロンプトで、同じやり方で1枚作ってください。最初の1行を書いてから作ってください。」（Instagram用は見出しを『## 見出し画像（Instagram用 1080×1440）』に替える）
@@ -39,16 +40,17 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day024-p
 - ## 1ページ目：扉：合体による登記等
 - ## 2ページ目：図で見る：問題の土地・建物　← 図を添付：PM-24_genzu.png
 - ## 3ページ目：つまずき：課税される部分
-- ## 4ページ目：床面積：合体後の1階
+- ## 4ページ目：床面積：1階と2階　← 図を添付：PM-24_menseki.png
 - ## 5ページ目：課税価格と登録免許税
 - ## 6ページ目：登記の目的
 - ## 7ページ目：添付情報
-- ## 8ページ目：申請人（持分・住所・氏名）
-- ## 9ページ目：書き写す欄
-- ## 10ページ目：課税価格
-- ## 11ページ目：登録免許税
-- ## 12ページ目：建物の表示：合体前の行　← 図を添付：PM-24_hyou_mae.png
-- ## 13ページ目：建物の表示：合体後の行　← 図を添付：PM-24_hyou_ato.png
-- ## 14ページ目：所有権登記と存続登記　← 図を添付：PM-24_hyou_own.png
-- ## 15ページ目：答えの完成形　← 図を添付：PM-24_kansei.png
-- ## 16ページ目：まとめ：この問題のポイント
+- ## 8ページ目：添付情報の仕分け
+- ## 9ページ目：申請人（持分・住所・氏名）
+- ## 10ページ目：書き写す欄
+- ## 11ページ目：課税価格
+- ## 12ページ目：登録免許税
+- ## 13ページ目：建物の表示：合体前の行　← 図を添付：PM-24_hyou_mae.png
+- ## 14ページ目：建物の表示：合体後の行　← 図を添付：PM-24_hyou_ato.png
+- ## 15ページ目：所有権登記と存続登記　← 図を添付：PM-24_hyou_own.png
+- ## 16ページ目：答えの完成形　← 図を添付：PM-24_kansei.png
+- ## 17ページ目：まとめ：この問題のポイント
