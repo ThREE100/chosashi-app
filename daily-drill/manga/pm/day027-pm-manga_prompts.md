@@ -70,7 +70,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 ## 3. Panels
 PANEL 1 (large, top 65 percent): A clean whiteboard with short lines in dark navy; the key words are highlighted in yellow.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「7番2を敷地から外した」
-      words inside the drawing (exactly these, nothing else): 「7番1：建物が建っている土地」、「7番2：規約で敷地にした駐車場」、「令和8年9月30日：集会で規約を廃止」、「令和8年10月15日：売買契約（代金はまだ）」
+      words inside the drawing (exactly these, nothing else): 「7番1：建物が建っている土地」、「7番2：規約で敷地にした駐車場」、「令和8年9月5日：理事会で議題に」、「令和8年9月30日：集会で規約を廃止」、「令和8年10月15日：売買契約（代金はまだ）」
 PANEL 2 (wide, bottom): The student nods while taking notes; the teacher raises one wing.
       characters: student left, teacher right
       - speech bubble from the TEACHER (tail points at the teacher): 「7番2はまだ全員の共有よ」
@@ -274,7 +274,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a part of the application form) in it.
       FIGURE SLOT (critical): the attached image 「PM-27_hyou_tochi.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-27_hyou_tochi.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x364 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「注の2：登記記録のとおり」
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「名称があるので構造・床面積は空欄」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the values are highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「【符号1の行】」、「符号：1」、「所在及び地番：A市B町六丁目7番1」、「地目：宅地」、「地積（㎡）：820.45」、「【符号2の行】」、「符号：2」、「所在及び地番：A市B町六丁目7番2」、「地目：宅地」、「地積（㎡）：210.30」、「【一棟の建物の表示】」、「所在：A市B町六丁目7番地1」、「建物の名称：Fパレス」
 PANEL 3 (short strip, bottom): The student points at the highlighted row; the teacher explains.
@@ -316,8 +316,8 @@ PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the values a
       words inside the drawing (exactly these, nothing else): 「【符号1の行】」、「符号：1」、「敷地権の種類：所有権」、「敷地権の割合：10000分の412」、「【符号2の行】」、「符号：2」、「敷地権の種類：所有権」、「敷地権の割合：10000分の412」、「原因及びその日付：令和8年9月30日非敷地権」、「【区分した建物の表示】」、「家屋番号：7番1の302」、「種類：居宅」、「構造：鉄筋コンクリート造1階建」、「床面積（㎡）：3階部分　72.18」
 PANEL 3 (short strip, bottom): The student points at the highlighted row; the teacher explains.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「日付は売買契約の日？」
-      - speech bubble from the TEACHER (tail points at the teacher): 「規約を廃止した9月30日よ」
+      - speech bubble from the STUDENT (tail points at the student): 「理事会の9月5日？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「規約を廃止した集会の9月30日よ」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
