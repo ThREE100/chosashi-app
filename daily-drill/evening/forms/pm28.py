@@ -37,7 +37,8 @@ PROBLEM = {
           'area_checks': [{'row': '更正後', 'col': 3, 'fmt': '{0:.2f}', 'values': [['A', 'K1', 'K2', 'D']]}], 'tax_count': 0},
  'fig': fig_generic(P, [{'pts': ['A', 'K1', 'K2', 'D'], 'fill': '#e8f4f0', 'label': '14番'}],
                     [{'xy': [532.6, 306.0], 'text': '市道'}, {'xy': [523.0, 316.5], 'text': '15番'}], road={'a': [532.2, 296.0], 'b': [532.2, 318.0]},
-                    lines=[{'a': 'K1', 'b': 'K2', 'style': 'bold'}, {'a': 'W1', 'b': 'W2', 'style': 'dash'}]),
+                    lines=[{'a': 'K1', 'b': 'K2', 'style': 'bold'}, {'a': 'W1', 'b': 'W2', 'style': 'dash'}],
+                    offsets={'W1': (-14, 34), 'W2': (-14, -14), 'K2': (14, 34)}),
  'coords': ['A', 'K1', 'K2', 'D', 'W1', 'W2'],
  'form': {
   'title': '土 地 地 積 更 正 登 記 申 請 書',

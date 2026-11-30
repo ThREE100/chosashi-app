@@ -224,16 +224,19 @@ def svg_plan(p):
     extras_w = max((e['rect'][2] for e in pl.get('extras', [])), default=0)
     total_w = max(total_w, extras_w)
     HP = 1000
-    s = min((W - PAD - 160) / total_w, (HP - 2 * PAD - 40) / total_h)
+    LM = PAD + 70                     # 左の辺の寸法が枠の外に出ないように
+    nf = len(pl['floors'])
+    hs = total_h - gap * (nf - 1)
+    s = min((W - LM - 160) / total_w, (HP - 2 * PAD - 80 - 140 * (nf - 1)) / hs, (HP - 2 * PAD - 80) / total_h)
     parts = []
-    y_top = PAD + 40
+    y_top = PAD + 80                  # 階の名前と上の辺の寸法が重ならないように
     for fl in pl['floors']:
         ys = [y for _, y in fl['outline']]
         h = max(ys) - min(ys)
         ymax = max(ys)
 
         def tr(pt, ymax=ymax, y_top=y_top):
-            return PAD + pt[0] * s, y_top + (ymax - pt[1]) * s
+            return LM + pt[0] * s, y_top + (ymax - pt[1]) * s
         pts = [tr(q) for q in fl['outline']]
         parts.append('<polygon points="' + ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" fill="#f4f8f6" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
         # 辺の寸法
@@ -260,8 +263,8 @@ def svg_plan(p):
             dash = ' stroke-dasharray="10 7"' if e['style'] == 'dotted' else ''
             parts.append(f'<rect x="{a[0]:.1f}" y="{a[1]:.1f}" width="{b[0] - a[0]:.1f}" height="{b[1] - a[1]:.1f}" fill="{fill}" stroke="{ACC if e["style"] == "dotted" else MUTE}" stroke-width="3"{dash}/>')
             parts.append(_label(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), e['name'], dx=0, dy=8, size=24, color=ACC if e['style'] == 'dotted' else MUTE, anchor='middle', weight='500'))
-        parts.append(_label((PAD, y_top - 18 + (max(ys) - max(ys)) * s), fl['name'], dx=0, dy=-4, size=38, color=INK))
-        y_top += (h + gap) * s
+        parts.append(_label((LM, y_top - 58), fl['name'], dx=0, dy=-4, size=38, color=INK))
+        y_top += h * s + max(gap * s, 140)
     parts.append(_north(x=W - 70, y=130))
     defs = f'<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="{MUTE}" stroke-width="3"/></pattern></defs>'
     return (f'<svg class="fig" viewBox="0 0 {W} {HP}" xmlns="http://www.w3.org/2000/svg" role="img" '

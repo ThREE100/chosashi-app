@@ -61,8 +61,11 @@ def lot_rect(x0, y0, x1, y1, names):
     return {a: (x1, y0), b: (x1, y1), c: (x0, y1), d: (x0, y0)}
 
 
-def fig_generic(points, polys, texts, road=None, lines=None, hidden=()):
+def fig_generic(points, polys, texts, road=None, lines=None, hidden=(), offsets=None):
+    """offsets：{点名: (dx, dy)}。近い点どうしの名前が重なるときに、名前を出す向きを指定する。"""
     pts = {k: {'xy': list(v), 'kind': 'hidden' if k in hidden else 'ref'} for k, v in points.items()}
+    for k, (dx, dy) in (offsets or {}).items():
+        pts[k].update(dx=dx, dy=dy)
     f = {'points': pts, 'polys': polys, 'lines': lines or [], 'texts': texts}
     if road:
         f['road'] = road
