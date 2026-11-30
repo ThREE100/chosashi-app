@@ -78,8 +78,8 @@ PANEL 2 (wide, middle): A whiteboard listing the facts in short lines in dark na
       words inside the drawing (exactly these, nothing else): 「5番：宅地 165.00㎡」、「6番：宅地 132.00㎡」、「同じ抵当権（共同担保）」
 PANEL 3 (wide, bottom): The teacher points up at the figure with one wing; the student leans in.
       characters: student left, teacher right
-      - speech bubble from the TEACHER (tail points at the teacher): 「2筆とも自宅の敷地よ」
-      - speech bubble from the STUDENT (tail points at the student): 「1筆にまとめたいんですね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「抵当権は2筆とも同じ共同担保よ」
+      - speech bubble from the STUDENT (tail points at the student): 「それなら合筆できるんですね」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
