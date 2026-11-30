@@ -1,21 +1,22 @@
 # 毎日ドリル 第25日（夜）記述式 PM-25 学習まんがの画像プロンプト
 
-記事：`day025-pm-manga.md`。問題：`daily-drill/evening/problems/PM-25.json`（座標・答えはここから）。全14ページ、1ページ＝1枚（1024×1536）。
+記事：`day025-pm-manga.md`。問題：`daily-drill/evening/problems/PM-25.json`（座標・答えはここから）。全15ページ、1ページ＝1枚（1024×1536）。
 図は Claude が問題データから作った正確な図（`fig/`）。漫画の中にそのまま置かせ、画像生成AIに描き直させない。
 
 ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付する（シートはリポジトリにない）。「鳥が先生、女性が生徒です。名前は画像に書かないでください」と添えてから、1ページずつ貼る。2ページ目からは同じチャットで続ける。
 
-ファイル名：`毎晩ドリル漫画_Day025_p01.png`〜`_p14.png`、見出し画像 `毎晩ドリル漫画_Day025_見出し_note.png`／`_見出し_IG.png`。
+ファイル名：`毎晩ドリル漫画_Day025_p01.png`〜`_p15.png`、見出し画像 `毎晩ドリル漫画_Day025_見出し_note.png`／`_見出し_IG.png`。
 
 ## 差し込む図（Claudeが作った正確な図。描き直させない）
 
 | ページ | 図のファイル | 置く枠（x, y, 幅, 高さ px） | URL |
 |---|---|---|---|
 | 2 | `PM-25_genzu.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_genzu.png |
-| 10 | `PM-25_hyou_mae.png` | 40, 110, 944, 344 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_hyou_mae.png |
-| 11 | `PM-25_hyou_ato.png` | 40, 110, 944, 372 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_hyou_ato.png |
-| 12 | `PM-25_hyou_own.png` | 40, 110, 944, 219 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_hyou_own.png |
-| 13 | `PM-25_kansei.png` | 40, 110, 944, 1078 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_kansei.png |
+| 4 | `PM-25_menseki.png` | 212, 110, 600, 420 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_menseki.png |
+| 11 | `PM-25_hyou_mae.png` | 40, 110, 944, 344 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_hyou_mae.png |
+| 12 | `PM-25_hyou_ato.png` | 40, 110, 944, 372 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_hyou_ato.png |
+| 13 | `PM-25_hyou_own.png` | 40, 110, 944, 219 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_hyou_own.png |
+| 14 | `PM-25_kansei.png` | 40, 110, 944, 1078 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_kansei.png |
 
 図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。
 
@@ -24,7 +25,7 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 ねらい：問いを1枚の絵で見せ、生徒が自信満々で罠に向かう姿で興味を引く。
 
 ```
-Draw page 1 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 1 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -57,7 +58,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ねらい：問題の図（正確な図）で、何がどこにあるかをつかむ。
 
 ```
-Draw page 2 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 2 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-25_genzu.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
@@ -94,7 +95,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ねらい：生徒が誤答し、先生が止める。読者も一緒に立ち止まる。
 
 ```
-Draw page 3 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 3 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -128,10 +129,12 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 
 ## 4ページ目：床面積：合体後
 
-ねらい：3つの部分を全部足してから、最後に1回だけ切り捨てる。
+ねらい：図の3つの部分（甲建物・荷さばき場・乙建物）を足してから、最後に1回だけ切り捨てる。
 
 ```
-Draw page 4 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 4 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-25_menseki.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -141,22 +144,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large whiteboard panel filling the top 65 percent, and one wide panel at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (large, top 65 percent): A clean whiteboard with short lines in dark navy; the key words are highlighted in yellow.
+PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
+      FIGURE SLOT (critical): the attached image 「PM-25_menseki.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-25_menseki.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 600x420 pixels with its top-left corner at x=212, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「甲 ＋ 荷さばき場 ＋ 乙」
-      words inside the drawing (exactly these, nothing else): 「15.25 × 10.37 ＝ 158.1425」、「5.35 × 6.17 ＝ 33.0095」、「10.15 × 8.37 ＝ 84.9555」、「合計 276.1075 → 276.10」
-PANEL 2 (wide, bottom): The student nods while taking notes; the teacher raises one wing.
+PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the result is highlighted in yellow.
+      words inside the drawing (exactly these, nothing else): 「甲 東西15.25 × 南北10.37 ＝ 158.1425」、「荷さばき場 東西5.35 × 南北6.17 ＝ 33.0095」、「乙 東西10.15 × 南北8.37 ＝ 84.9555」、「合計 276.1075 → 276.10」
+PANEL 3 (short strip, bottom): The student points at the figure; the teacher nods.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「四捨五入で276.11？」
       - speech bubble from the TEACHER (tail points at the teacher): 「床面積は切り捨てよ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
 ## 5ページ目：電卓で床面積
@@ -164,7 +169,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ねらい：掛け算と足し算を続けて打ち、最後に1回だけ切り捨てる。
 
 ```
-Draw page 5 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 5 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -197,7 +202,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ねらい：「登記の目的」の欄に何を書くかと、その理由をつかむ。
 
 ```
-Draw page 6 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 6 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -230,7 +235,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ねらい：「添付情報」の欄に何を書くかと、その理由をつかむ。
 
 ```
-Draw page 7 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 7 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -258,12 +263,45 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 8ページ目：申請人（住所・商号・代表者）
+## 8ページ目：添付情報の仕分け
+
+ねらい：会社法人等番号を提供すると省けるものと、1つで足りるものを確かめる。
+
+```
+Draw page 8 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+
+## 1. Art style and characters
+Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
+THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
+THE STUDENT: the young woman in the attached sheets キャラクターシート_I-01, I-02, I-03. Copy her face, hairstyle, hair color, outfit, and proportions from those three sheets exactly; never use the look of any other student character. Redraw her in exactly the same art style as the bird teacher's sheets (same line weight, same flat pastel coloring, same head-to-body ratio) so both look like they come from one comic. Earnest, straightforward, and lively; she falls into the exam writer's traps and reacts big (confident, startled, sweating, realizing, relieved). Correct anatomy: one head, one torso, exactly one left arm and one right arm, two hands with five fingers each.
+Only these two characters appear. Legal parties written as full-width letters (Ａ, Ｂ, Ｃ) are NOT characters: draw them as small faceless flat pictograms in one light gray-blue, each with a small round tag holding its letter. They never speak in speech bubbles.
+NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
+
+## 2. Page layout
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large whiteboard panel filling the top 65 percent, and one wide panel at the bottom.
+
+## 3. Panels
+PANEL 1 (large, top 65 percent): A clean whiteboard with short lines in dark navy; the key words are highlighted in yellow.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「会社法人等番号で省けるもの」
+      words inside the drawing (exactly these, nothing else): 「住所証明情報：要らない」、「代表者の資格の証明：出さない」、「印鑑証明書：省略できる」、「登記識別情報：名義人が同じなので1つ」
+PANEL 2 (wide, bottom): The student nods while taking notes; the teacher raises one wing.
+      characters: student left, teacher right
+      - speech bubble from the STUDENT (tail points at the student): 「印鑑証明書も省ける？」
+      - speech bubble from the TEACHER (tail points at the teacher): 「登記官が証明書を作れるからよ」
+
+## 4. Text rules
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+
+## 5. Quality check (apply silently while drawing)
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+```
+
+## 9ページ目：申請人（住所・商号・代表者）
 
 ねらい：「申請人（住所・商号・代表者）」の欄に何を書くかと、その理由をつかむ。
 
 ```
-Draw page 8 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 9 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -291,12 +329,12 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 9ページ目：書き写す欄
+## 10ページ目：書き写す欄
 
 ねらい：問題文に書いてあるとおりに写す欄をまとめて確かめる。
 
 ```
-Draw page 9 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 10 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -324,12 +362,12 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 10ページ目：建物の表示：合体前の行
+## 11ページ目：建物の表示：合体前の行
 
 ねらい：「建物の表示」の表の行ごとの書き方をつかむ。
 
 ```
-Draw page 10 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 11 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-25_hyou_mae.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
@@ -361,12 +399,12 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
-## 11ページ目：建物の表示：合体後の行
+## 12ページ目：建物の表示：合体後の行
 
 ねらい：「建物の表示」の表の行ごとの書き方をつかむ。
 
 ```
-Draw page 11 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 12 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-25_hyou_ato.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
@@ -398,12 +436,12 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
-## 12ページ目：所有権登記の表示
+## 13ページ目：所有権登記の表示
 
 ねらい：「合体前の建物の所有権登記の表示」の表の行ごとの書き方をつかむ。
 
 ```
-Draw page 12 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 13 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-25_hyou_own.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
@@ -435,12 +473,12 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
-## 13ページ目：答えの完成形
+## 14ページ目：答えの完成形
 
 ねらい：記入を終えた申請書の全体を、正確な図で見直す。
 
 ```
-Draw page 13 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 14 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-25_kansei.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
@@ -470,12 +508,12 @@ The only text on the page is the strings in section 3, each reproduced exactly, 
 Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
-## 14ページ目：まとめ：この問題のポイント
+## 15ページ目：まとめ：この問題のポイント
 
 ねらい：結論・覚え方を1ページにまとめ、生徒が自分の言葉で言い直す。
 
 ```
-Draw page 14 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
+Draw page 15 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
