@@ -6,6 +6,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day023-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
 
 - 2ページ目：PM-23_genzu.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-23_genzu.png
+- 4ページ目：PM-23_menseki.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-23_menseki.png
 - 10ページ目：PM-23_hyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-23_hyou.png
 - 11ページ目：PM-23_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-23_kansei.png
 
@@ -37,7 +38,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day023-p
 - ## 1ページ目：扉：登記のない建物の合体
 - ## 2ページ目：図で見る：問題の土地・建物　← 図を添付：PM-23_genzu.png
 - ## 3ページ目：つまずき：合体と表題登記
-- ## 4ページ目：床面積：1階と2階
+- ## 4ページ目：床面積：1階と2階　← 図を添付：PM-23_menseki.png
 - ## 5ページ目：電卓で床面積
 - ## 6ページ目：登記の目的
 - ## 7ページ目：添付情報
