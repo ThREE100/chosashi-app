@@ -56,16 +56,22 @@ def wb(caption, aim, narr, words, talk, fig=None, top_words=None):
 
 F_HOUKOU = dict(name='PM-04_houkou', kind='sub', rect=(158, 110) + FIG_S, road=False, texts=[],
                 points=['A', 'B', 'C', 'D', 'E', 'F'], lines=[dict(a='A', b='B', style='bold'), dict(a='C', b='D', style='solid'), dict(a='E', b='F', style='solid')],
-                angles=[dict(at='A', to='B', color=BLUE, r=55, text='α（A→B）', tdx=30, tdy=110),
-                        dict(at='C', to='D', color=GREEN, r=55, text='β（C→D）', tdx=150, tdy=-30)],
-                legend=[dict(x=520, y=340, color=BLUE, text='a ＝ tanα ＋ i'), dict(x=520, y=300, color=GREEN, text='b ＝ tanβ ＋ i')])
+                angles=[dict(at='A', to='B', color=BLUE, r=55, text='α（A→B）', tdx=30, tdy=110)],
+                legend=[dict(x=520, y=340, color=BLUE, text='a ＝ tanα ＋ i')])
+# β は H を出すページ（8ページ目）で初めて出す（監査 2026-11-30：5ページ目で先に見せない）
 F_H = dict(name='PM-04_kouten_h', kind='sub', rect=(158, 110) + FIG_S, road=False, texts=[],
-           points=['A', 'B', 'C', 'D', 'H', 'I'], lines=[dict(a='A', b='B', style='solid'), dict(a='C', b='D', style='solid'), dict(a='H', b='I', style='bold')])
+           points=['A', 'B', 'C', 'D', 'H', 'I'], lines=[dict(a='A', b='B', style='solid'), dict(a='C', b='D', style='solid'), dict(a='H', b='I', style='bold')],
+           angles=[dict(at='C', to='D', color=GREEN, r=55, text='β（C→D）', tdx=260, tdy=42)],
+           legend=[dict(x=520, y=340, color=GREEN, text='b ＝ tanβ ＋ i')])
+F_H0 = dict(F_H, name='PM-04_kouten_h0', angles=[], legend=[])   # 別解用（方向角を使わない）
 F_I = dict(name='PM-04_kouten_i', kind='sub', rect=(158, 110) + FIG_S, road=False, texts=[],
            points=['A', 'B', 'E', 'F', 'H', 'I'], lines=[dict(a='A', b='B', style='solid'), dict(a='E', b='F', style='solid'), dict(a='H', b='I', style='bold')])
 F_J = dict(name='PM-04_suisen', kind='sub', rect=(158, 110) + FIG_S, road=False, texts=[],
            points=['H', 'I', 'K', 'J'], lines=[dict(a='H', b='I', style='solid'), dict(a='K', b='J', style='bold')],
            angles=[dict(at='K', to='J', color=PURPLE, r=50, text='α ＋ 90°', tdx=40, tdy=-30)])
+
+F_IG = dict(F_I, name='PM-04_kouten_ig', angles=[dict(at='E', to='F', color=GREEN, r=55, text='γ（E→F）', tdx=260, tdy=-22)],
+            legend=[dict(x=520, y=340, color=GREEN, text='c ＝ tanγ ＋ i')])
 
 GAIYOU = dict(caption='全体像：3つの点と距離を出す道すじ', aim='細かい計算の前に、何を・どの順で出すかの全体像をつかむ。',
               layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
@@ -108,7 +114,7 @@ PAGES = [
        [(S, 'YはCDの式で出さない？'), (T, '傾きが大きい線は誤差が効くの')]),
     wb('④：点I（EFの向き）', 'EFの方向角γとtanγを出す。', 'EFは23番との筆界',
        ['F − E ＝ −0.30 ＋ 33.90i', 'γ ＝ arg(F − E) ＝ 90°30′25.30″', 'tanγ ＝ 33.90 ÷ (−0.30) ＝ −113', 'c ＝ −113 ＋ i'],
-       [(S, 'Hと同じ形ですね'), (T, 'CをEに、bをcにかえるだけ')], fig=F_I),
+       [(S, 'Hと同じ形ですね'), (T, 'CをEに、bをcにかえるだけ')], fig=F_IG),
     wb('④：点Iの座標', '交点の式で I の X、A′の線の式で Y を出し、四捨五入する。', 'I ＝ A′の線とEFの交点',
        ['X ＝ Real((A′ × a − E × c) ÷ (a − c))', '＝ 508.2547…', 'Y ＝ Real((X − A′) × a) ＝ 301.3091…', 'I（508.25, 301.31）'],
        [(S, 'HIが西の筆界ですね'), (T, 'そう。次はKから下ろすの')]),
@@ -139,7 +145,7 @@ BETSUKAI = [
        ['A′ ＝ A ＋ 1.20 × (−i) × u', '＝ 530.0757… ＋ 301.7497…i'], [(S, '本文と同じ点だ！'), (T, '角度を使わない出し方よ')]),
     wb('別解③：交点を比 t で出す', '交点を「A′ から B − A の向きに t 倍進んだ点」と考え、たすき掛けの比で t を出す。', 'H ＝ A′ ＋ t × (B − A)',
        ['t ＝ (C − A′とD − Cのたすき掛け)', '　÷ (B − AとD − Cのたすき掛け)', 'たすき掛け ＝ Conjg(a) × b の i の係数'],
-       [(S, '第1日の別解と同じ形！'), (T, 'そう。平行ならたすき掛けは0よ')], fig=F_H),
+       [(S, '第1日の別解と同じ形！'), (T, 'そう。平行ならたすき掛けは0よ')], fig=F_H0),
     wb('別解④：点H', 'H の t を出し、A′ に t ×（B − A）を足す。', '分子と分母のたすき掛け',
        ['分子 46.1589…、分母 −703.208', 't ＝ −0.0656…', 'H ＝ 531.4410… ＋ 301.7773…i'], [(S, 'tがマイナス？'), (T, 'Aより北の延長にあるからよ')]),
     wb('別解⑤：点I（式の形）', 'I も同じ形で出す。C・D を E・F に替える。', 'I ＝ A′ ＋ t × (B − A)',
@@ -192,7 +198,7 @@ def dkp(caption, aim, narr, titles, name, words, talk, screen=True):
 DENTAKU = [
     tobira('電卓で交点と距離を出す', '本文と同じ式を電卓で', '式が長くて打てるかな', '記憶を使えば短いわ'),
     dkp('電卓①：点を記憶する', '複素数モードにして、7つの点を記憶する。K は Y に入れる。', '点は X ＋ Yi で記憶',
-        ['記憶A', '記憶B', '記憶C', '記憶D', '記憶E', '記憶F', '記憶K'], 'PM-04_dk_kioku', ['[MODE] [2]：複素数モード', '点K → 記憶Y'],
+        ['記憶A', '記憶B', '記憶C', '記憶D', '記憶E', '記憶F', '記憶K'], 'PM-04_dk_kioku', ['[MODE] [2]：複素数モード', '点A〜F → 記憶A〜F（同じ文字）', '点K → 記憶Y'],
         [(S, 'Xは空けておくの？'), (T, 'Xには a（tanα ＋ i）を入れるの')], screen=False),
     SH.board_page('電卓②：記憶の使い道', '記憶の文字を、計算の途中で何に使い回すかを先に決める。', '使い終わった記憶に上書きする',
                   ['X ＝ a（ABの tanα ＋ i）', 'A ＝ A′（Aに上書き）', 'B ＝ b → c → p（上書き）', 'C ＝ H、D ＝ 交点のX、E ＝ J'],

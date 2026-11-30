@@ -15,10 +15,10 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | 4 | `PM-04_gaiyou.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_gaiyou.png |
 | 5 | `PM-04_houkou.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_houkou.png |
 | 8 | `PM-04_kouten_h.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_h.png |
-| 10 | `PM-04_kouten_i.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_i.png |
+| 10 | `PM-04_kouten_ig.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_ig.png |
 | 12 | `PM-04_suisen.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_suisen.png |
 | 15 | `PM-04_kotae.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kotae.png |
-| 別解7 | `PM-04_kouten_h.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_h.png |
+| 別解7 | `PM-04_kouten_h0.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_h0.png |
 | 別解9 | `PM-04_kouten_i.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_i.png |
 | 別解11 | `PM-04_suisen.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_suisen.png |
 | 電卓版2 | `PM-04_dk_kioku.png` | 40, 110, 944, 604 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_dk_kioku.png |
@@ -359,7 +359,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 10 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-04_kouten_i.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-04_kouten_ig.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -373,7 +373,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「PM-04_kouten_i.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_i.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-04_kouten_ig.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_ig.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「EFは23番との筆界」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the result line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「F − E ＝ −0.30 ＋ 33.90i」、「γ ＝ arg(F − E) ＝ 90°30′25.30″」、「tanγ ＝ 33.90 ÷ (−0.30) ＝ −113」、「c ＝ −113 ＋ i」
@@ -671,7 +671,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 7 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-04_kouten_h.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-04_kouten_h0.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -685,7 +685,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「PM-04_kouten_h.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_h.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-04_kouten_h0.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_h0.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「H ＝ A′ ＋ t × (B − A)」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the result line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「t ＝ (C − A′とD − Cのたすき掛け)」、「　÷ (B − AとD − Cのたすき掛け)」、「たすき掛け ＝ Conjg(a) × b の i の係数」
@@ -969,7 +969,7 @@ PANEL 1 (large, top): A clean panel with only the attached exact figure (calcula
       FIGURE SLOT (critical): the attached image 「PM-04_dk_kioku.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_dk_kioku.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x604 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点は X ＋ Yi で記憶」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key value is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「[MODE] [2]：複素数モード」、「点K → 記憶Y」
+      words inside the drawing (exactly these, nothing else): 「[MODE] [2]：複素数モード」、「点A〜F → 記憶A〜F（同じ文字）」、「点K → 記憶Y」
 PANEL 3 (short strip, bottom): The student presses keys on a calculator; the teacher watches and nods.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「Xは空けておくの？」

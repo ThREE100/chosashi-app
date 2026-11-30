@@ -9,7 +9,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 - 4ページ目：PM-04_gaiyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_gaiyou.png
 - 5ページ目：PM-04_houkou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_houkou.png
 - 8ページ目：PM-04_kouten_h.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_h.png
-- 10ページ目：PM-04_kouten_i.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_i.png
+- 10ページ目：PM-04_kouten_ig.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kouten_ig.png
 - 12ページ目：PM-04_suisen.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_suisen.png
 - 15ページ目：PM-04_kotae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-04_kotae.png
 
@@ -47,7 +47,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day004-p
 - ## 7ページ目：道具：tan ＋ i で交点のX
 - ## 8ページ目：③：点H（CDの向き）　← 図を添付：PM-04_kouten_h.png
 - ## 9ページ目：③：点Hの座標
-- ## 10ページ目：④：点I（EFの向き）　← 図を添付：PM-04_kouten_i.png
+- ## 10ページ目：④：点I（EFの向き）　← 図を添付：PM-04_kouten_ig.png
 - ## 11ページ目：④：点Iの座標
 - ## 12ページ目：⑤：垂線の向き　← 図を添付：PM-04_suisen.png
 - ## 13ページ目：⑤：点Jの座標
@@ -59,7 +59,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day004-p
 
 - ## 別解 5ページ目：別解①：ABの向きの長さ1の矢印
 - ## 別解 6ページ目：別解②：点A′
-- ## 別解 7ページ目：別解③：交点を比 t で出す　← 図を添付：PM-04_kouten_h.png
+- ## 別解 7ページ目：別解③：交点を比 t で出す　← 図を添付：PM-04_kouten_h0.png
 - ## 別解 8ページ目：別解④：点H
 - ## 別解 9ページ目：別解⑤：点I（式の形）　← 図を添付：PM-04_kouten_i.png
 - ## 別解 10ページ目：別解⑥：点I
