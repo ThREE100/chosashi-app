@@ -12,10 +12,10 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | ページ | 図のファイル | 置く枠（x, y, 幅, 高さ px） | URL |
 |---|---|---|---|
 | 2 | `PM-11_genzu.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_genzu.png |
-| 9 | `PM-11_hyou_mae.png` | 40, 110, 944, 359 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_mae.png |
-| 10 | `PM-11_hyou_shu.png` | 40, 110, 944, 387 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_shu.png |
-| 11 | `PM-11_hyou_fuzoku.png` | 40, 110, 944, 387 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_fuzoku.png |
-| 12 | `PM-11_kansei.png` | 40, 110, 944, 933 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_kansei.png |
+| 9 | `PM-11_hyou_mae.png` | 40, 110, 944, 415 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_mae.png |
+| 10 | `PM-11_hyou_shu.png` | 40, 110, 944, 415 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_shu.png |
+| 11 | `PM-11_hyou_fuzoku.png` | 40, 110, 944, 444 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_fuzoku.png |
+| 12 | `PM-11_kansei.png` | 40, 110, 944, 1018 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_kansei.png |
 
 図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。
 
@@ -312,7 +312,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a part of the application form) in it.
-      FIGURE SLOT (critical): the attached image 「PM-11_hyou_mae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_mae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x359 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-11_hyou_mae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_mae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x415 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「注の2の①②：登記記録のとおり」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the values are highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「【甲建物の行】」、「所在：A市B町二丁目6番地」、「家屋番号：6番」、「種類：車庫」、「構造：木造かわらぶき平家建」、「床面積（㎡）：29.79」、「原因及びその日付：7番に合併」、「【乙建物の行】」、「所在：A市B町二丁目7番地」、「家屋番号：7番」、「種類：居宅」、「構造：木造かわらぶき2階建」、「床面積（㎡）：1階　62.93　2階　41.40」
@@ -349,7 +349,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a part of the application form) in it.
-      FIGURE SLOT (critical): the attached image 「PM-11_hyou_shu.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_shu.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x387 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-11_hyou_shu.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_shu.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x415 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「注の2の③：所在は主である建物から」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the values are highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「【合併後の主である建物の行】」、「所在：A市B町二丁目7番地、6番地」、「家屋番号：7番」、「種類：居宅」、「構造：木造かわらぶき2階建」、「床面積（㎡）：1階　62.93　2階　41.40」
@@ -386,7 +386,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a part of the application form) in it.
-      FIGURE SLOT (critical): the attached image 「PM-11_hyou_fuzoku.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_fuzoku.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x387 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-11_hyou_fuzoku.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_hyou_fuzoku.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x444 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「注の2の④：「6番を合併」」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the values are highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「【附属建物 符号1の行】」、「所在：A市B町二丁目6番地」、「種類：車庫」、「構造：木造かわらぶき平家建」、「床面積（㎡）：29.79」、「原因及びその日付：6番を合併」
@@ -423,7 +423,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (very large, top): A clean panel with only the attached exact figure (the completed application form) in it.
-      FIGURE SLOT (critical): the attached image 「PM-11_kansei.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_kansei.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x933 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-11_kansei.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-11_kansei.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x1018 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「記入し終えた申請書」
 PANEL 2 (short strip, bottom): The student holds up her finished sheet; the teacher gives a small nod.
       characters: student left, teacher right

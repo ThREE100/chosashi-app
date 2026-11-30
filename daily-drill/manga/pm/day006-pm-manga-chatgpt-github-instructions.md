@@ -6,6 +6,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day006-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
 
 - 2ページ目：PM-06_genzu.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_genzu.png
+- 9ページ目：PM-06_menseki.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_menseki.png
 - 10ページ目：PM-06_hyou_mae.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_mae.png
 - 11ページ目：PM-06_hyou_ato.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_ato.png
 - 12ページ目：PM-06_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_kansei.png
@@ -43,7 +44,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day006-p
 - ## 6ページ目：申請人（所有者）の住所・氏名
 - ## 7ページ目：書き写す欄
 - ## 8ページ目：家屋番号
-- ## 9ページ目：床面積：増築後の1階
+- ## 9ページ目：床面積：増築後の1階　← 図を添付：PM-06_menseki.png
 - ## 10ページ目：建物の表示：変更前の行　← 図を添付：PM-06_hyou_mae.png
 - ## 11ページ目：建物の表示：変更後の行　← 図を添付：PM-06_hyou_ato.png
 - ## 12ページ目：答えの完成形　← 図を添付：PM-06_kansei.png

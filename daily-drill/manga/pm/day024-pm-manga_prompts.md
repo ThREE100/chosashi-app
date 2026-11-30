@@ -15,7 +15,7 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | 12 | `PM-24_hyou_mae.png` | 40, 110, 944, 344 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_mae.png |
 | 13 | `PM-24_hyou_ato.png` | 40, 110, 944, 372 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_ato.png |
 | 14 | `PM-24_hyou_own.png` | 40, 110, 944, 374 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_hyou_own.png |
-| 15 | `PM-24_kansei.png` | 117, 110, 789, 1150 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_kansei.png |
+| 15 | `PM-24_kansei.png` | 122, 110, 780, 1150 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_kansei.png |
 
 図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。
 
@@ -522,7 +522,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (very large, top): A clean panel with only the attached exact figure (the completed application form) in it.
-      FIGURE SLOT (critical): the attached image 「PM-24_kansei.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_kansei.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 789x1150 pixels with its top-left corner at x=117, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-24_kansei.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-24_kansei.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 780x1150 pixels with its top-left corner at x=122, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「記入し終えた申請書」
 PANEL 2 (short strip, bottom): The student holds up her finished sheet; the teacher gives a small nod.
       characters: student left, teacher right

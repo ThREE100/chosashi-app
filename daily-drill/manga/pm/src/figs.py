@@ -252,7 +252,8 @@ def form_svg(P, items=None, hl=None, blank_after=False):
         bg = '#fff6b8' if hl and it['id'] in hl else '#fff'
         if it['kind'] == 'field':
             lines = _wrap(it['answer'], 24)
-            labs = _wrap(it['label'], 8)
+            lab = it['label']                 # 欄の名前は、かっこの前で切る（「申請人（住所・氏\n名）」にしない。監査 2026-11-30）
+            labs = _wrap(lab.replace('（', '\n（', 1) if _vlen(lab) > 8 else lab, 8)
             h = max(22 + 36 * len(lines), 20 + 30 * len(labs))
             out.append(f'<rect x="20" y="{y}" width="{FW - 40}" height="{h}" fill="{bg}" stroke="{figure.INK}" stroke-width="2"/>')
             out.append(f'<line x1="{20 + LW}" y1="{y}" x2="{20 + LW}" y2="{y + h}" stroke="{figure.INK}" stroke-width="2"/>')
@@ -275,7 +276,8 @@ def form_svg(P, items=None, hl=None, blank_after=False):
                 vals = [(r['name'] if rn and j == 0 else r['cells'][j - rn] if (j - rn) >= 0 else '') for r in it['rows']]
                 def unit(ln):             # 全角6字までの行（「1階　62.93」など）は切らない。長い行は語の単位で
                     return _vlen(ln) if _vlen(ln) <= 6 else max([0.0] + [_vlen(tk.rstrip()) for tk in _tokens(ln)])
-                return max([2.0] + [unit(ln) for v in vals for ln in str(v).split('\n')])
+                hd = cols[j].split('（')[0]       # 見出しのかっこの前の語（「家屋番\n号」と切らない。監査 2026-11-30）
+                return max([2.0, _vlen(hd)] + [unit(ln) for v in vals for ln in str(v).split('\n')])
             CW = 23                       # 1文字の幅（font-size 22）
             need = [clen(j) * CW + 20 for j in range(len(cols))]
             mins = [min(need[j], tlen(j) * CW + 20) for j in range(len(cols))]

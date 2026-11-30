@@ -243,6 +243,17 @@ def svg_plan(p):
         n = len(pts)
         cxm = sum(a for a, _ in pts) / n
         cym = sum(b for _, b in pts) / n
+        boxes = []                            # 置いた寸法の文字の枠（重なったら縦にずらす。2026-11-30 監査：0.91 と 2.73 が重なった）
+
+        def place(x, y, anchor, txt):
+            w = 15 * len(txt)
+            x0 = x - w / 2 if anchor == 'middle' else x if anchor == 'start' else x - w
+            for d in (0, 26, -26, 52, -52):
+                b = (x0, y + d - 22, x0 + w, y + d + 4)
+                if not any(b[0] < c[2] and c[0] < b[2] and b[1] < c[3] and c[1] < b[3] for c in boxes):
+                    boxes.append(b)
+                    return d
+            return 0
         for i in range(n):
             q0, q1 = fl['outline'][i], fl['outline'][(i + 1) % n]
             ln = abs(q1[0] - q0[0]) + abs(q1[1] - q0[1])
@@ -250,10 +261,12 @@ def svg_plan(p):
             vx, vy = m[0] - cxm, m[1] - cym
             if abs(q1[1] - q0[1]) < 1e-9:        # 横の辺：上下に出す
                 dy = -14 if vy < 0 else 34
+                dy += place(m[0], m[1] + dy, 'middle', f'{ln:.2f}')
                 parts.append(_label(m, f'{ln:.2f}', dx=0, dy=dy, size=26, color=INK, anchor='middle', weight='500'))
             else:                                 # 縦の辺：左右に出す
                 dx = -14 if vx < 0 else 14
-                parts.append(_label(m, f'{ln:.2f}', dx=dx, dy=9, size=26, color=INK, anchor='start' if vx >= 0 else 'end', weight='500'))
+                dy = 9 + place(m[0] + dx, m[1] + 9, 'start' if vx >= 0 else 'end', f'{ln:.2f}')
+                parts.append(_label(m, f'{ln:.2f}', dx=dx, dy=dy, size=26, color=INK, anchor='start' if vx >= 0 else 'end', weight='500'))
         for e in pl.get('extras', []):
             if e['floor'] != fl['name']:
                 continue
