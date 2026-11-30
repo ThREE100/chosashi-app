@@ -91,7 +91,7 @@ def table_page(P, tid, rows, s, t, figname, title=None, narr=None, show_words=Tr
         for rn in rows:
             words += ([f'【{rn}の行】'] if rn else []) + row_words(P, tid, rn)
         for x in extra:
-            words += [f'【{item(P, x)["label"]}】'] + row_words(P, x, '')
+            words += [f'【{item(P, x)["label"]}】'] + row_words(P, x, item(P, x)['rows'][0]['name'])
     words += note_words or []
     big = f['rect'][3] > 560
     panels = [dict(size='large, top', art='A clean panel with only the attached exact figure (a part of the application form) in it.',
