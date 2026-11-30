@@ -6,6 +6,9 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day010-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
 
 - 2ページ目：PM-10_genzu.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_genzu.png
+- 5ページ目：PM-10_menseki_1.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_menseki_1.png
+- 6ページ目：PM-10_menseki_2.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_menseki_2.png
+- 7ページ目：PM-10_ichi.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_ichi.png
 - 11ページ目：PM-10_kansei_zumen.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_kansei_zumen.png
 - 12ページ目：PM-10_kansei_heimen.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_kansei_heimen.png
 
@@ -38,9 +41,9 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day010-p
 - ## 2ページ目：図で見る：問題の土地・建物　← 図を添付：PM-10_genzu.png
 - ## 3ページ目：つまずき：2つの図面の違い
 - ## 4ページ目：2つの図面と縮尺
-- ## 5ページ目：床面積：1階
-- ## 6ページ目：床面積：2階
-- ## 7ページ目：建物の位置：北東の角
+- ## 5ページ目：床面積：1階　← 図を添付：PM-10_menseki_1.png
+- ## 6ページ目：床面積：2階　← 図を添付：PM-10_menseki_2.png
+- ## 7ページ目：建物の位置：北東の角　← 図を添付：PM-10_ichi.png
 - ## 8ページ目：建物の所在
 - ## 9ページ目：書くもの①：建物図面
 - ## 10ページ目：書くもの②：各階平面図

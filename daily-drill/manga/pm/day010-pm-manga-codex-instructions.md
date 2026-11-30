@@ -11,6 +11,9 @@ GitHub のリポジトリ ThREE100/chosashi-app（https://github.com/ThREE100/ch
 - 構成の型（確認用）：https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/KATA.md
 - 差し込む図（リポジトリの中の正確な図。描き直さずにそのまま使う）：
   - 2ページ目：PM-10_genzu.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_genzu.png
+  - 5ページ目：PM-10_menseki_1.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_menseki_1.png
+  - 6ページ目：PM-10_menseki_2.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_menseki_2.png
+  - 7ページ目：PM-10_ichi.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_ichi.png
   - 11ページ目：PM-10_kansei_zumen.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_kansei_zumen.png
   - 12ページ目：PM-10_kansei_heimen.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-10_kansei_heimen.png
 
