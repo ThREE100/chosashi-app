@@ -94,6 +94,9 @@ def plan_svg(pl):
     bot = max([M] + [d.get('off', 40) + 70 for d in pl.get('dims', []) if d['a'][1] == d['b'][1] and d.get('off', 40) > 0])   # 下の寸法線が切れないように
     H = round((y1 - y0) * k + M + bot)
     ox = (W - (x1 - x0) * k) / 2
+    for d in pl.get('dims', []):        # 左の寸法の文字が枠から切れないように、図を右へずらす
+        if d['a'][0] == d['b'][0] and d.get('off', 40) < 0 and d['a'][0] == x0:
+            ox = max(ox, 24 - d['off'] + 12 + _vlen(d['text']) * 30)
     X = lambda x: ox + (x - x0) * k
     Y = lambda y: M + (y1 - y) * k
     ink = figure.INK

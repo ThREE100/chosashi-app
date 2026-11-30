@@ -5,6 +5,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day022-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
 
+- 4ページ目：PM-22_menseki.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-22_menseki.png
 - 9ページ目：PM-22_hyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-22_hyou.png
 - 10ページ目：PM-22_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-22_kansei.png
 
@@ -36,7 +37,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day022-p
 - ## 1ページ目：扉：共用部分の規約の廃止
 - ## 2ページ目：問題の場面
 - ## 3ページ目：つまずき：規約の廃止
-- ## 4ページ目：床面積
+- ## 4ページ目：床面積　← 図を添付：PM-22_menseki.png
 - ## 5ページ目：登記の目的
 - ## 6ページ目：添付情報
 - ## 7ページ目：申請人（表題部所有者となる者）の住所・氏名

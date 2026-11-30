@@ -10,6 +10,7 @@ GitHub のリポジトリ ThREE100/chosashi-app（https://github.com/ThREE100/ch
 - プロンプト：https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day022-pm-manga_prompts.md
 - 構成の型（確認用）：https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/KATA.md
 - 差し込む図（リポジトリの中の正確な図。描き直さずにそのまま使う）：
+  - 4ページ目：PM-22_menseki.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-22_menseki.png
   - 9ページ目：PM-22_hyou.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-22_hyou.png
   - 10ページ目：PM-22_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-22_kansei.png
 

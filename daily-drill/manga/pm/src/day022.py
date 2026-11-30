@@ -4,6 +4,9 @@ from manga_kata import S, T, tobira, tsumazuki, matome
 import shinsei as SH
 
 P = SH.problem('PM-22')
+B = '#2f6fd6'
+PLAN = dict(rects=[dict(x=0, y=0, w=7.80, h=6.20, label='集会室（1階）', size=32), dict(x=0, y=0, w=7.80, h=6.20, fill='none', stroke=B, dash=True)],
+            dims=[dict(a=(0, 0), b=(7.80, 0), text='7.80（内法）', off=44), dict(a=(0, 0), b=(0, 6.20), text='6.20（内法）', off=-40)])
 
 MANGA = dict(
     day=22, problem='PM-22', catch='規約を廃止したら表題登記',
@@ -20,11 +23,11 @@ MANGA = dict(
         tsumazuki('表題部の変更登記！', '待ちなさい！', '甲区を見て。所有者は？', '抹消されている……',
                   ['共用部分の登記で所有者が消える', '規約を廃止したら記録し直す', '→ 表題登記'],
                   'On the card, a register sheet whose owner line is crossed out, and a new sheet with a blank owner line circled in blue.', '規約の廃止'),
-        SH.board_page('床面積', '区分建物なので内法の寸法で掛け算し、切り捨てる。', '内法 × 内法',
+        SH.plan_board_page(P, 'PM-22_menseki', PLAN, '床面積', '区分建物なので、壁の内側線（内法）の寸法で掛け算し、切り捨てる。', '内法 × 内法',
                       ['7.80 × 6.20 ＝ 48.36', '「1階部分　48.36」と書く', '規約の時から変わっていない', '電卓：7.8 [×] 6.2 [=]'],
                       [(S, '登記記録と同じ数！'), (T, '建物は変わってないもの')]),
         SH.field_page(P, 'purpose', '変更登記じゃない？', '所有者を記録し直すから表題登記'),
-        SH.field_page(P, 'attach', '建物図面も要る？', '図面は登記所にあるから要らないの'),
+        SH.field_page(P, 'attach', '建物図面も要る？', '別表二十一の項にないの。図面は登記所に'),
         SH.field_page(P, 'applicant', '区分所有者の全員？', '買った中村さんが申請するの'),
         SH.copy_page(P, ['date', 'agent'], 'ここは写すだけですね', 'そう。写し間違いだけ注意'),
         SH.table_page(P, 'bld', [''], '日付は売買の10月10日？', '規約を廃止した9月30日よ', 'PM-22_hyou',
