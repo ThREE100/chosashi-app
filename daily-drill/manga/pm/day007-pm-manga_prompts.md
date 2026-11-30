@@ -16,8 +16,8 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | 5 | `PM-07_e.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_e.png |
 | 6 | `PM-07_abe.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_abe.png |
 | 8 | `PM-07_ebf.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_ebf.png |
-| 10 | `PM-07_zahyou_ike.png` | 40, 110, 944, 481 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_ike.png |
-| 11 | `PM-07_zahyou_mae.png` | 40, 110, 944, 481 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_mae.png |
+| 10 | `PM-07_zahyou_ike.png` | 40, 110, 944, 531 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_ike.png |
+| 11 | `PM-07_zahyou_mae.png` | 40, 110, 944, 531 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_mae.png |
 | 13 | `PM-07_kotae.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_kotae.png |
 | 別解6 | `PM-07_taikaku.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_taikaku.png |
 | 電卓版2 | `PM-07_dk_kioku.png` | 40, 110, 944, 355 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_dk_kioku.png |
@@ -373,7 +373,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a calculation table) in it.
-      FIGURE SLOT (critical): the attached image 「PM-07_zahyou_ike.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_ike.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x481 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-07_zahyou_ike.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_ike.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x531 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「⑤ 求めたE・Fで検算」
 PANEL 2 (wide, middle): A whiteboard with three short lines in dark navy; the last line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「倍面積 560.0064」、「÷ 2 ＝ 280.0032」、「（イ） ＝ 280.00 ㎡」
@@ -410,7 +410,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a calculation table) in it.
-      FIGURE SLOT (critical): the attached image 「PM-07_zahyou_mae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_mae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x481 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-07_zahyou_mae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-07_zahyou_mae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x531 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点を順に回って、X ×（次のY − 前のY）」
 PANEL 2 (wide, middle): A whiteboard with three short lines in dark navy; the last line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「倍面積 1248.6900」、「÷ 2 ＝ 624.3450」、「分筆前 ＝ 624.34 ㎡」

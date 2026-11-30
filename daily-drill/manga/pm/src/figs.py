@@ -70,12 +70,75 @@ def make_svg(spec, P):
     if kind == 'genzu':
         return genzu_svg(P)
     if kind == 'form':
-        return form_svg(P, spec.get('items'), spec.get('hl'))
+        return form_svg(P, spec.get('items'), spec.get('hl'), spec.get('blank_after', False))
     if kind == 'zahyou':
         return zahyou_svg(P, spec['pts'], spec.get('title', ''), spec.get('rule', 'floor2'))
     if kind == 'draw':
         return draw_svg(P, spec.get('part', 0))
+    if kind == 'quad':
+        return quad_svg(P, spec)
     raise ValueError(kind)
+
+
+QUAD_FILLS = ['#e8f3ef', '#fdf2e3', '#eef0fb', '#f7ecf3']
+
+
+def quad_svg(P, spec):
+    """区画と矢印の図（監査 2026-11-30 で追加）。座標は問題データから。
+    spec：polys＝[{pts, label}]（描く区画）、arrows＝[{a, b, color, text}]（対角線などの矢印。色は青＝u、緑＝v）、
+    order＝[点の名前…]（座標法で回る順。辺の途中に向きの矢じりと、①②…の番号を置く）。"""
+    import math
+    from common import points
+    z = points(P)
+    names = []
+    for pg in spec['polys']:
+        for n in pg['pts']:
+            if n not in names:
+                names.append(n)
+    sub = dict(points={n: dict(xy=tuple(z[n]), kind='given', **spec.get('label_pos', {}).get(n, {})) for n in names},
+               polys=[dict(pts=pg['pts'], fill=QUAD_FILLS[k % 4],
+                          label='' if any(set([a['a'], a['b']]) <= set(pg['pts']) for a in spec.get('arrows', [])) else pg.get('label', ''))
+                     for k, pg in enumerate(spec['polys'])],
+               lines=[], texts=[])
+    svg = figure.svg_generic(sub, reveal=True, vh=VH)
+    h0 = figure.H
+    figure.H = VH
+    try:
+        f = figure.Fig([tuple(z[n]) for n in names])
+        out = []
+
+        def head(x, y, ang, c, size=22):
+            a1, a2 = ang + math.radians(150), ang - math.radians(150)
+            return (f'<polygon points="{x:.1f},{y:.1f} {x + size * math.cos(a1):.1f},{y + size * math.sin(a1):.1f} '
+                    f'{x + size * math.cos(a2):.1f},{y + size * math.sin(a2):.1f}" fill="{c}"/>')
+        for ar in spec.get('arrows', []):
+            (x0, y0), (x1, y1) = f.xy(z[ar['a']]), f.xy(z[ar['b']])
+            ang = math.atan2(y1 - y0, x1 - x0)
+            L = math.hypot(x1 - x0, y1 - y0)
+            sx, sy = x0 + 16 * math.cos(ang), y0 + 16 * math.sin(ang)
+            ex, ey = x0 + (L - 34) * math.cos(ang), y0 + (L - 34) * math.sin(ang)
+            out.append(f'<line x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{ar["color"]}" stroke-width="6" stroke-linecap="round"/>')
+            out.append(head(x0 + (L - 20) * math.cos(ang), y0 + (L - 20) * math.sin(ang), ang, ar["color"], 26))
+            t = ar.get('t', 0.35)
+            mx, my = x0 + L * t * math.cos(ang), y0 + L * t * math.sin(ang)
+            nx, ny = -math.sin(ang), math.cos(ang)
+            d = ar.get('side', 1) * 34
+            out.append(f'<text x="{mx + nx * d:.1f}" y="{my + ny * d + 9:.1f}" font-size="30" fill="{ar["color"]}" font-weight="700" '
+                       f'text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke">{E(ar["text"])}</text>')
+        od = spec.get('order')
+        if od:
+            c = '#c0392b'
+            for k in range(len(od)):
+                (x0, y0), (x1, y1) = f.xy(z[od[k]]), f.xy(z[od[(k + 1) % len(od)]])
+                ang = math.atan2(y1 - y0, x1 - x0)
+                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                out.append(head(mx + 12 * math.cos(ang), my + 12 * math.sin(ang), ang, c, 26))
+            x0, y0 = f.xy(z[od[0]])
+            out.append(f'<text x="{x0:.1f}" y="{y0 + 52:.1f}" font-size="26" fill="{c}" font-weight="700" text-anchor="middle" '
+                       f'stroke="#fff" stroke-width="7" paint-order="stroke">スタート</text>')
+        return svg.replace('</svg>', ''.join(out) + '</svg>')
+    finally:
+        figure.H = h0
 
 
 def genzu_svg(P):
@@ -174,8 +237,9 @@ def _wrap(t, n):
     return out
 
 
-def form_svg(P, items=None, hl=None):
-    """申請書の記入例の図（答えは問題データの form から。手で書かない）。items：描く欄の id（None で全部）、hl：黄色で強調する欄の id。"""
+def form_svg(P, items=None, hl=None, blank_after=False):
+    """申請書の記入例の図（答えは問題データの form から。手で書かない）。items：描く欄の id（None で全部）、hl：黄色で強調する欄の id。
+    blank_after：表の強調した行より後ろの行を空欄で描く（まだ説明していない行の答えを先に見せない。監査 2026-11-30）。"""
     f = P['form']
     its = [it for it in f['items'] if items is None or it['id'] in items]
     out, y = [], 20
@@ -237,8 +301,12 @@ def form_svg(P, items=None, hl=None):
                     out.append(f'<text x="{x + ws[j] / 2:.1f}" y="{y + 30 + 26 * k}" font-size="20" font-weight="700" fill="{figure.INK}" text-anchor="middle">{E(ln)}</text>')
                 x += ws[j]
             y += hh
-            for r in it['rows']:
+            hls = [tuple(x) if isinstance(x, (list, tuple)) else (x, None) for x in (hl or [])]
+            last = max([k for k, r in enumerate(it['rows']) if (it['id'], r['name']) in hls], default=None)
+            for ri, r in enumerate(it['rows']):
                 vals = ([r['name']] if rn else []) + r['cells']
+                if blank_after and last is not None and ri > last:
+                    vals = ([r['name']] if rn else []) + ['' for _ in r['cells']]
                 wl = [_wrap(v, cap[j]) for j, v in enumerate(vals)]
                 h = 16 + 30 * max(len(w) for w in wl)
                 rbg = '#fff6b8' if hl and (it['id'], r['name']) in [tuple(x) if isinstance(x, (list, tuple)) else (x, None) for x in hl] else bg
@@ -296,7 +364,8 @@ def zahyou_svg(P, names, title='', rule='floor2'):
                        f'<text x="{x + w - 16 if v != nm else x + w / 2}" y="{y + 34}" font-size="26" fill="{figure.INK}" text-anchor="{"end" if v != nm else "middle"}">{E(v)}</text>')
             x += w
         y += 50
-    lines = [('倍面積（合計）', n(tot, 4)), ('面積（÷ 2）', n(area, 6).rstrip('0').rstrip('.')),
+    dsum = round(sum(r[3] for r in rows), 6) + 0.0
+    lines = [('次のY − 前のY の合計（0なら表の写し間違いなし）', n(abs(dsum), 2)), ('倍面積（合計）', n(tot, 4)), ('面積（÷ 2）', n(area, 6).rstrip('0').rstrip('.')),
              ('地積（' + ('小数第2位未満を切り捨て' if rule == 'floor2' else '1㎡未満を切り捨て') + '）', (f'{fin:.2f}' if rule == 'floor2' else f'{fin}') + ' ㎡')]
     for lab, v in lines:
         out.append(f'<rect x="20" y="{y}" width="960" height="52" fill="{"#fff6b8" if lab.startswith("地積") else "#fff"}" stroke="{figure.INK}" stroke-width="2"/>'

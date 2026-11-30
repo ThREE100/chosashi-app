@@ -12,7 +12,7 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | ページ | 図のファイル | 置く枠（x, y, 幅, 高さ px） | URL |
 |---|---|---|---|
 | 2 | `PM-06_genzu.png` | 62, 110, 900, 900 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_genzu.png |
-| 10 | `PM-06_hyou_mae.png` | 40, 110, 944, 300 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_mae.png |
+| 10 | `PM-06_hyou_mae.png` | 40, 110, 944, 272 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_mae.png |
 | 11 | `PM-06_hyou_ato.png` | 40, 110, 944, 300 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_ato.png |
 | 12 | `PM-06_kansei.png` | 40, 110, 944, 818 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_kansei.png |
 
@@ -342,7 +342,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a part of the application form) in it.
-      FIGURE SLOT (critical): the attached image 「PM-06_hyou_mae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_mae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x300 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-06_hyou_mae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-06_hyou_mae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x272 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「注の3の①：登記記録のとおり」
 PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the values are highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「【変更前の行】」、「所在：A市B町二丁目15番地3」、「種類：居宅」、「構造：木造かわらぶき2階建」、「床面積（㎡）：1階　57.96　2階　41.40」

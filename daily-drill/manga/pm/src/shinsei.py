@@ -64,8 +64,8 @@ def copy_page(P, ids, s, t, title='書き写す欄'):
                              chars='student left, teacher right', talk=[(S, s), (T, t)])])
 
 
-def table_fig(P, tid, name, hl_rows=(), y=110, extra=()):
-    spec = dict(name=name, kind='form', items=[tid, *extra], hl=[[t, r] for t in [tid, *extra] for r in hl_rows])
+def table_fig(P, tid, name, hl_rows=(), y=110, extra=(), blank_after=True):
+    spec = dict(name=name, kind='form', items=[tid, *extra], hl=[[t, r] for t in [tid, *extra] for r in hl_rows], blank_after=blank_after)
     spec['rect'] = FG.fig_rect(P, spec, x=40, y=y, w=FIG_W)
     return spec
 
@@ -196,7 +196,54 @@ def zahyou_page(P, pts, figname, label, s, t, narr=None, rule='floor2'):
                              talk=[(S, s), (T, t)])])
 
 
-def diag_page(P, pts, label, s, t, rule='floor2'):
+def quad_fig(P, name, polys, arrows=(), order=None, y=110, max_h=560, label_pos=None):
+    """区画と矢印の正確な図（figs.quad_svg）。高さが max_h を超えるときは横幅を縮めて中央に置く。"""
+    spec = dict(name=name, kind='quad', polys=[dict(pts=list(p_), label=l_) for l_, p_ in polys], arrows=list(arrows), order=order,
+                label_pos=label_pos or {})
+    spec['rect'] = FG.fig_rect(P, spec, x=40, y=y, w=FIG_W)
+    if spec['rect'][3] > max_h:
+        w = round(FIG_W * max_h / spec['rect'][3])
+        spec['rect'] = FG.fig_rect(P, spec, x=(1024 - w) // 2, y=y, w=w)
+    return spec
+
+
+def diag_arrows(pts):
+    A, B, C, D = pts
+    return [dict(a=A, b=C, color='#2f6fd6', text='u'), dict(a=B, b=D, color='#2e9a4e', text='v', side=-1)]
+
+
+def zahyou_intro_page(P, areas, figname, s, t, rule='floor2'):
+    """座標法の全体像（表の前に置く）：回る順番の図と、表の4つの段。監査 2026-11-30（第1日の「全体像」「回る順番」の知見）。"""
+    lab, pts = areas[0]
+    f = quad_fig(P, figname, areas, order=list(pts))
+    words = [f'① 点を順に回る：{"→".join(pts)}→{pts[0]}', '② 次のY − 前のY（合計0で検算）', '③ X に掛けて足す ＝ 倍面積',
+             '④ ÷ 2 して' + ('小数第2位未満を切り捨て' if rule == 'floor2' else '1㎡未満を切り捨て')]
+    return dict(caption='座標法の全体像', aim='表の計算に入る前に、回る順番と4つの段（Yの差→Xに掛けて合計→÷2→切り捨て）を図で見通す。',
+                layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
+                panels=[dict(size='large, top', art='A clean panel with only the attached exact figure (the parcels, with red arrowheads showing the order to go around) in it.',
+                             narration=f'{lab}を赤い矢じりの順に1周', fig=f),
+                        dict(size='wide, middle', art='A whiteboard with four short numbered lines in dark navy; the first line is highlighted in yellow.', words=words),
+                        dict(size='short strip, bottom', art='The student traces the arrows with her finger; the teacher nods.', chars='student left, teacher right',
+                             talk=[(S, s), (T, t)])])
+
+
+def diag_intro_page(P, areas, figname, s, t, rule='floor2'):
+    """別解の全体像（座標法の全体像のページと差し替える）：対角線2本の矢印 u・v の図と、4つの段。"""
+    lab, pts = areas[0]
+    f = quad_fig(P, figname, areas, arrows=diag_arrows(pts))
+    A, B, C, D = pts
+    words = [f'① 向かい合う点を結ぶ：{A}と{C}、{B}と{D}', f'② 矢印にする：u ＝ {C} − {A}、v ＝ {D} − {B}', '③ u の X × v の Y − u の Y × v の X ＝ 倍面積',
+             '④ ÷ 2 して' + ('小数第2位未満を切り捨て' if rule == 'floor2' else '1㎡未満を切り捨て')]
+    return dict(caption='別解の全体像：対角線のたすき掛け', aim='四角形の面積を、対角線2本の矢印（u・v）のたすき掛けで出す道すじを、図で見通す。',
+                layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
+                panels=[dict(size='large, top', art='A clean panel with only the attached exact figure (the parcels, with a blue arrow u and a green arrow v on the diagonals) in it.',
+                             narration=f'{lab}の対角線を青と緑の矢印に', fig=f),
+                        dict(size='wide, middle', art='A whiteboard with four short numbered lines in dark navy; u is written in blue and v in green.', words=words),
+                        dict(size='short strip, bottom', art='The student traces the two arrows; the teacher nods.', chars='student left, teacher right',
+                             talk=[(S, s), (T, t)])])
+
+
+def diag_page(P, pts, label, s, t, rule='floor2', figname=None):
     """別解：四角形の対角線2本のたすき掛け（Conjg(対角線1) × 対角線2 の i の係数）÷ 2"""
     z = points(P)
     a, b, c, d = [complex(*z[n]) for n in pts]
@@ -208,10 +255,12 @@ def diag_page(P, pts, label, s, t, rule='floor2'):
     words = [f'u ＝ {C} − {A} ＝ {_cx(u)}', f'v ＝ {D} − {B} ＝ {_cx(v)}',
              f'{_num(u.real)} × {_paren(v.imag)} − {_paren(u.imag)} × {_paren(v.real)}', f'＝ {_num(cr, 4)}',
              f'÷ 2 → {label} ' + (f'{fin:.2f}' if rule == 'floor2' else f'{fin}') + ' ㎡']
+    f = quad_fig(P, figname or f'{P["id"]}_diag_{"".join(pts)}', [(label, pts)], arrows=diag_arrows(pts), max_h=500)
     return dict(caption=f'別解：{label}を対角線で出す', aim='四角形の面積を、対角線2本の矢印のたすき掛け（平行四辺形の面積）の半分で出す。座標法と同じ数になることを確かめる。',
-                layout='Two panels: one large whiteboard panel filling the top 70 percent, and a short strip at the bottom.',
-                panels=[dict(size='large, top 70 percent', art='A whiteboard: a quadrilateral with its two diagonals drawn as arrows u and v, and the calculation lines in dark navy; the last line is highlighted in yellow.',
-                             narration='四角形は、対角線2本のたすき掛け÷2', words=words),
+                layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
+                panels=[dict(size='large, top', art='A clean panel with only the attached exact figure (the parcel with its two diagonals as a blue arrow u and a green arrow v) in it.',
+                             narration='四角形は、対角線2本のたすき掛け÷2', fig=f),
+                        dict(size='wide, middle', art='A whiteboard with the calculation lines in dark navy; u is written in blue, v in green, and the last line is highlighted in yellow.', words=words),
                         dict(size='short strip, bottom', art='The student compares with the table answer; the teacher nods.', chars='student left, teacher right',
                              talk=[(S, s), (T, t)])])
 
@@ -294,7 +343,12 @@ def dk_area_pages(P, prefix, areas, intro_talk, end_talk, title='電卓版：座
         for n in pts:
             if n not in names:
                 names.append(n)
+    if order is None and all(n in MEM[:6] for n in names):
+        names = sorted(names)          # 点Aを記憶A…と同じ文字にそろえる（監査 2026-11-30：取り違えを防ぐ）
     mem, m = dk_mem_steps(P, names)
+    same = all(m[n] == n for n in names)
+    if any('同じ' in x[1] for x in intro_talk) and not same:
+        raise ValueError('記憶の文字が点の名前と違うのに、会話が「同じ」と言っている')
     steps = list(mem)
     for lab, pts in areas:
         steps.append(dk_area_step(m, pts, f'倍面積{lab}'))
@@ -315,10 +369,19 @@ def dk_area_pages(P, prefix, areas, intro_talk, end_talk, title='電卓版：座
         a2 = abs(r['value'].imag)
         ans = floor2(a2 / 2)
         A, B, C, D = pts
-        pages.append(dk_page(f'電卓版{"②③④⑤⑥"[k]}：{lab}の倍面積', f'{lab}の倍面積を、対角線2本の Conjg の積の i の係数で出し、2で割って地積にする。',
-                             f'対角線 {C} − {A} と {D} − {B}', dk_fig(f'{prefix}_dk_{k + 1}', run, [f'倍面積{lab}']),
-                             [f'i の係数 {_num(r["value"].imag, 4)}', f'÷ 2 ＝ {_num(a2 / 2, 4)}', f'{lab} {ans:.2f} ㎡（切り捨て）'],
-                             [(S, '実数の部分は使わない？'), (T, 'そう。i の係数だけを見るの')] if k == 0 else [(S, 'マイナスなら？'), (T, '向きの違いだけ。大きさを使うの')]))
+        qf = quad_fig(P, f'{prefix}_dk_diag_{k + 1}', [(lab, pts)], arrows=diag_arrows(pts), max_h=400)
+        kf = dk_fig(f'{prefix}_dk_{k + 1}', run, [f'倍面積{lab}'], y=qf['rect'][1] + qf['rect'][3] + 24)
+        talk = ([(S, '実数の部分は使わない？'), (T, 'そう。i の係数だけを見るの')] if k == 0 else
+                [(S, f'記憶の文字で打つんですね'), (T, f'u は {C} − {A}、記憶{m[C]}と記憶{m[A]}よ')] if m[C] != C else
+                [(S, '対角線は向かい合う点どうし？'), (T, f'そう。{A}と{C}、{B}と{D}よ')])
+        pages.append(dict(caption=f'電卓版{"②③④⑤⑥"[k]}：{lab}の倍面積', aim=f'{lab}の倍面積を、対角線2本の Conjg の積の i の係数で出し、2で割って地積にする。',
+                          layout='Four panels: a panel on top holding an exact figure of the parcel, a panel holding an exact figure of the calculator keys, a wide whiteboard panel, and a short strip at the bottom.',
+                          panels=[dict(size='top', art='A clean panel with only the attached exact figure (the parcel with a blue arrow u and a green arrow v on its diagonals) in it.',
+                                       narration=f'u ＝ {C} − {A}、v ＝ {D} − {B}', fig=qf),
+                                  dict(size='middle', art='A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.', fig=kf),
+                                  dict(size='wide, lower middle', art='A whiteboard with short lines in dark navy; the key value is highlighted in yellow.',
+                                       words=[f'i の係数 {_num(r["value"].imag, 4)}', f'÷ 2 ＝ {_num(a2 / 2, 4)}', f'{lab} {ans:.2f} ㎡（切り捨て）']),
+                                  dict(size='short strip, bottom', art='The student presses keys on a calculator; the teacher watches and nods.', chars='student left, teacher right', talk=talk)]))
         checks.append((f'倍面積{lab}', 'floor2(abs(v.imag) / 2)', f'{ans:.2f}'))
         calc += [(f'cross({C} - {A}, {D} - {B})', _num(r['value'].imag, 4)), (f'abs(cross({C} - {A}, {D} - {B})) / 2', _num(a2 / 2, 4))]
     pages.append(matome('電卓で地積を出す順', ['[MODE] [2] で複素数モード', '点を X ＋ Yi で A〜F に記憶', 'Conjg(対角線) × 対角線', 'i の係数 ÷ 2、端数は切り捨て'],

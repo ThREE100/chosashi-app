@@ -16,11 +16,13 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 | 5 | `PM-08_houshaku.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_houshaku.png |
 | 6 | `PM-08_kouten_d.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_kouten_d.png |
 | 8 | `PM-08_ef.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_ef.png |
-| 9 | `PM-08_zahyou_i.png` | 40, 110, 944, 481 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_i.png |
-| 10 | `PM-08_zahyou_ro.png` | 40, 110, 944, 481 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_ro.png |
+| 9 | `PM-08_zahyou_i.png` | 40, 110, 944, 531 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_i.png |
+| 10 | `PM-08_zahyou_ro.png` | 40, 110, 944, 531 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_ro.png |
 | 13 | `PM-08_kotae.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_kotae.png |
 | 別解7 | `PM-08_kouten_d.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_kouten_d.png |
 | 別解8 | `PM-08_ef.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_ef.png |
+| 別解10 | `PM-08_diag_AEFD.png` | 155, 110, 714, 500 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_diag_AEFD.png |
+| 別解11 | `PM-08_diag_EBCF.png` | 155, 110, 714, 500 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_diag_EBCF.png |
 | 電卓版3 | `PM-08_dk_c.png` | 40, 110, 944, 863 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_dk_c.png |
 | 電卓版4 | `PM-08_dk_ab.png` | 40, 110, 944, 1120 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_dk_ab.png |
 | 電卓版5 | `PM-08_dk_d.png` | 40, 110, 944, 793 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_dk_d.png |
@@ -340,7 +342,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a calculation table) in it.
-      FIGURE SLOT (critical): the attached image 「PM-08_zahyou_i.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_i.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x481 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-08_zahyou_i.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_i.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x531 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点を順に回って、X ×（次のY − 前のY）」
 PANEL 2 (wide, middle): A whiteboard with three short lines in dark navy; the last line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「倍面積 290.1516」、「÷ 2 ＝ 145.0758」、「（イ） ＝ 145.07 ㎡」
@@ -377,7 +379,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top): A clean panel with only the attached exact figure (a calculation table) in it.
-      FIGURE SLOT (critical): the attached image 「PM-08_zahyou_ro.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_ro.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x481 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      FIGURE SLOT (critical): the attached image 「PM-08_zahyou_ro.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_zahyou_ro.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x531 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点を順に回って、X ×（次のY − 前のY）」
 PANEL 2 (wide, middle): A whiteboard with three short lines in dark navy; the last line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「倍面積 404.3490」、「÷ 2 ＝ 202.1745」、「（ロ） ＝ 202.17 ㎡」
@@ -646,6 +648,8 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 10 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-08_diag_AEFD.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -654,22 +658,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large whiteboard panel filling the top 70 percent, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (large, top 70 percent): A whiteboard: a quadrilateral with its two diagonals drawn as arrows u and v, and the calculation lines in dark navy; the last line is highlighted in yellow.
+PANEL 1 (large, top): A clean panel with only the attached exact figure (the parcel with its two diagonals as a blue arrow u and a green arrow v) in it.
+      FIGURE SLOT (critical): the attached image 「PM-08_diag_AEFD.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_diag_AEFD.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 714x500 pixels with its top-left corner at x=155, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「四角形は、対角線2本のたすき掛け÷2」
+PANEL 2 (wide, middle): A whiteboard with the calculation lines in dark navy; u is written in blue, v in green, and the last line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「u ＝ F − A ＝ −19.65 ＋ 7.04i」、「v ＝ D − E ＝ −19.89 − 7.64i」、「−19.65 × (−7.64) − 7.04 × (−19.89)」、「＝ 290.1516」、「÷ 2 → （イ） 145.07 ㎡」
-PANEL 2 (short strip, bottom): The student compares with the table answer; the teacher nods.
+PANEL 3 (short strip, bottom): The student compares with the table answer; the teacher nods.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「座標法と同じ145.07！」
       - speech bubble from the TEACHER (tail points at the teacher): 「対角線は AF と ED よ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
 ## 別解 11ページ目：別解：（ロ）を対角線で出す
@@ -679,6 +685,8 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 11 of 14 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+ATTACHED FIGURE(S) FOR THIS PAGE: 「PM-08_diag_EBCF.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -687,22 +695,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large whiteboard panel filling the top 70 percent, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (large, top 70 percent): A whiteboard: a quadrilateral with its two diagonals drawn as arrows u and v, and the calculation lines in dark navy; the last line is highlighted in yellow.
+PANEL 1 (large, top): A clean panel with only the attached exact figure (the parcel with its two diagonals as a blue arrow u and a green arrow v) in it.
+      FIGURE SLOT (critical): the attached image 「PM-08_diag_EBCF.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-08_diag_EBCF.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 714x500 pixels with its top-left corner at x=155, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「四角形は、対角線2本のたすき掛け÷2」
+PANEL 2 (wide, middle): A whiteboard with the calculation lines in dark navy; u is written in blue, v in green, and the last line is highlighted in yellow.
       words inside the drawing (exactly these, nothing else): 「u ＝ C − E ＝ −18.65 ＋ 10.30i」、「v ＝ F − B ＝ −19.05 − 11.16i」、「−18.65 × (−11.16) − 10.30 × (−19.05)」、「＝ 404.3490」、「÷ 2 → （ロ） 202.17 ㎡」
-PANEL 2 (short strip, bottom): The student compares with the table answer; the teacher nods.
+PANEL 3 (short strip, bottom): The student compares with the table answer; the teacher nods.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「こっちも202.17！」
       - speech bubble from the TEACHER (tail points at the teacher): 「向かい合う点どうしね」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
 ```
 
 # 電卓版：点C・D・E・Fと地積を電卓（F-789SG）で出す
