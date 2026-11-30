@@ -258,9 +258,10 @@ def _label_lines(lab, n):
     parts = [p for p in re.split(r'(?=（)|(?<=）)', lab) if p]
     out = []
     for p in parts:
-        while _vlen(p) > n:
-            k = max([i + 1 for i, ch in enumerate(p[:n]) if ch in 'の・、'] or [n])
-            out.append(p[:k]); p = p[k:]
+        while _vlen(p) > n + 1e-9:
+            m = max(1, max([i for i in range(1, len(p) + 1) if _vlen(p[:i]) <= n + 1e-9] or [1]))   # n の幅に入る文字数
+            k = max([i + 1 for i, ch in enumerate(p[:m]) if ch in 'の・、 　' and i + 1 < len(p)] or [m])
+            out.append(p[:k].rstrip()); p = p[k:].lstrip()
         if p:
             out.append(p)
     return out
@@ -304,6 +305,8 @@ def form_svg(P, items=None, hl=None, blank_after=False):
             def tlen(j):                  # 切れない語のいちばん長いもの（列をこれより狭くしない）
                 vals = [(r['name'] if rn and j == 0 else r['cells'][j - rn] if (j - rn) >= 0 else '') for r in it['rows']]
                 def unit(ln):             # 全角6字までの行（「1階　62.93」など）は切らない。長い行は語の単位で
+                    if rn and j == 0:     # 行の名前（「符号1の附属建物（変更前）」）は、かっこ・「の」の後ろで切ってよい（監査 第16日）
+                        return max(_vlen(x) for x in _label_lines(ln, 6))
                     return _vlen(ln) if _vlen(ln) <= 6 else max([0.0] + [_vlen(tk.rstrip()) for tk in _tokens(ln)])
                 hd = cols[j].split('（')[0]       # 見出しのかっこの前の語（「家屋番\n号」と切らない。監査 2026-11-30）
                 return max([2.0, _vlen(hd)] + [unit(ln) for v in vals for ln in str(v).split('\n')])
@@ -319,7 +322,7 @@ def form_svg(P, items=None, hl=None, blank_after=False):
             sc = min(1.0, 960 / sum(need))  # 語を切らずに収まらないときは、表の文字を小さくする
             extra = 960 - sum(need)
             ws = [w + extra * w / sum(need) for w in need]
-            cap = [max(2.0, (w - 16) / (CW * sc)) for w in ws]
+            cap = [max(2.0, (w - 16) / (CW * sc), tlen(j) if sc < 1 else 0) for j, w in enumerate(ws)]   # 字を小さくしたときは、切れない語の幅までは1行に
             tfs = 22 * sc
             def head(c, n):               # 見出しは列の幅で折り返す（かっこの前で切る）
                 return _wrap(c.replace('（', '\n（') if _vlen(c) > n else c, n)
@@ -344,7 +347,7 @@ def form_svg(P, items=None, hl=None, blank_after=False):
                 vals = ([r['name']] if rn else []) + r['cells']
                 if blank_after and last is not None and ri > last:
                     vals = ([r['name']] if rn else []) + ['' for _ in r['cells']]
-                wl = [_wrap(v, cap[j]) for j, v in enumerate(vals)]
+                wl = [([x for ln in str(v).split('\n') for x in _label_lines(ln, cap[j])] if rn and j == 0 else _wrap(v, cap[j])) for j, v in enumerate(vals)]
                 h = 16 + 30 * max(len(w) for w in wl)
                 rbg = '#fff6b8' if hl and (it['id'], r['name']) in [tuple(x) if isinstance(x, (list, tuple)) else (x, None) for x in hl] else bg
                 x = 20
