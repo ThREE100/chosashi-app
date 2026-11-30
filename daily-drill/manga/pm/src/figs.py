@@ -91,7 +91,8 @@ def plan_svg(pl):
     y0 = min(r['y'] for r in rs); y1 = max(r['y'] + r['h'] for r in rs)
     W, M = 1000, 130
     k = min((W - 2 * M) / (x1 - x0), 460 / (y1 - y0))
-    H = round((y1 - y0) * k + 2 * M)
+    bot = max([M] + [d.get('off', 40) + 70 for d in pl.get('dims', []) if d['a'][1] == d['b'][1] and d.get('off', 40) > 0])   # 下の寸法線が切れないように
+    H = round((y1 - y0) * k + M + bot)
     ox = (W - (x1 - x0) * k) / 2
     X = lambda x: ox + (x - x0) * k
     Y = lambda y: M + (y1 - y) * k
@@ -99,11 +100,15 @@ def plan_svg(pl):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" {FONT}>',
            f'<rect x="2" y="2" width="{W - 4}" height="{H - 4}" rx="14" fill="#fff" stroke="#cfd8d4" stroke-width="3"/>']
     for r in rs:
+        dash = ' stroke-dasharray="12 8"' if r.get('dash') else ''
         out.append(f'<rect x="{X(r["x"]):.1f}" y="{Y(r["y"] + r["h"]):.1f}" width="{r["w"] * k:.1f}" height="{r["h"] * k:.1f}" '
-                   f'fill="{r.get("fill", "#e8f3ef")}" stroke="{ink}" stroke-width="{r.get("sw", 3)}"/>')
+                   f'fill="{r.get("fill", "#e8f3ef")}" stroke="{r.get("stroke", ink)}" stroke-width="{r.get("sw", 3)}"{dash}/>')
         if r.get('label'):
-            out.append(f'<text x="{X(r["x"] + r["w"] / 2):.1f}" y="{Y(r["y"] + r["h"] / 2) + 12:.1f}" font-size="{r.get("size", 36)}" '
-                       f'font-weight="700" fill="{ink}" text-anchor="middle">{E(r["label"])}</text>')
+            ls = r['label'].split('\n'); fs = r.get('size', 36)
+            for i, ln in enumerate(ls):
+                yy = Y(r['y'] + r['h'] / 2) + 12 + (i - (len(ls) - 1) / 2) * fs * 1.25
+                out.append(f'<text x="{X(r["x"] + r["w"] / 2):.1f}" y="{yy:.1f}" font-size="{fs}" '
+                           f'font-weight="700" fill="{r.get("color", ink)}" text-anchor="middle">{E(ln)}</text>')
     for d in pl.get('dims', []):
         (ax, ay), (bx, by) = d['a'], d['b']
         off = d.get('off', 40)
