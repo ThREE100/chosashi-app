@@ -5,6 +5,7 @@ ChatGPTがリポジトリを読めなかったときは、`daily-drill/manga/pm/
 
 **図のあるページ**（下の一覧）は、そのページの図のPNGを、上のURLから保存して一緒に添付する（ChatGPTに図を描かせない。添付した図をそのまま置かせる）。生成された画像で図が崩れていたら、手元で `python3 tools/gakushu_manga/paste_fig.py <生成した画像> daily-drill/manga/pm/day026-pm-manga_prompts.md <ページ番号>` を実行すると、正確な図が枠に貼り直される。
 
+- 4ページ目：PM-26_menseki.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-26_menseki.png
 - 11ページ目：PM-26_hyou_toh.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-26_hyou_toh.png
 - 12ページ目：PM-26_hyou_bld.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-26_hyou_bld.png
 - 13ページ目：PM-26_kansei.png　https://raw.githubusercontent.com/ThREE100/chosashi-app/main/daily-drill/manga/pm/fig/PM-26_kansei.png
@@ -37,7 +38,7 @@ https://github.com/ThREE100/chosashi-app/blob/main/daily-drill/manga/pm/day026-p
 - ## 1ページ目：扉：代わって申請する
 - ## 2ページ目：問題の場面
 - ## 3ページ目：つまずき：代わって申請する根拠
-- ## 4ページ目：床面積：（ロ）の専有部分
+- ## 4ページ目：床面積：（ロ）の専有部分　← 図を添付：PM-26_menseki.png
 - ## 5ページ目：登記の目的
 - ## 6ページ目：添付情報
 - ## 7ページ目：申請人（代位者）の住所・氏名
