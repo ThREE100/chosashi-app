@@ -95,12 +95,21 @@ def quad_svg(P, spec):
         for n in pg['pts']:
             if n not in names:
                 names.append(n)
-    sub = dict(points={n: dict(xy=tuple(z[n]), kind='given', **spec.get('label_pos', {}).get(n, {})) for n in names},
+    unk = spec.get('unknown', [])          # まだ求めていない点（赤の白抜き）
+    sub = dict(points={n: dict(xy=tuple(z[n]), kind='unknown' if n in unk else 'given', **spec.get('label_pos', {}).get(n, {})) for n in names},
                polys=[dict(pts=pg['pts'], fill=QUAD_FILLS[k % 4],
                           label='' if any(set([a['a'], a['b']]) <= set(pg['pts']) for a in spec.get('arrows', [])) else pg.get('label', ''))
                      for k, pg in enumerate(spec['polys'])],
                lines=[], texts=[])
-    svg = figure.svg_generic(sub, reveal=True, vh=VH)
+    # 矢印の端の点の名前は、矢印の外側（始点は矢印の逆向き、終点は矢印の向き）に置いて、矢じりと重ねない
+    for ar in spec.get('arrows', []):
+        (xa, ya), (xb, yb) = z[ar['a']], z[ar['b']]
+        ang = math.atan2(-(xb - xa), (yb - ya))          # 画面の向き（右＝東、下＝南）
+        for n, a_ in ((ar['b'], ang), (ar['a'], ang + math.pi)):
+            if n not in spec.get('label_pos', {}):
+                sub['points'][n]['dx'] = round(32 * math.cos(a_)) + (0 if math.cos(a_) >= 0 else -4)
+                sub['points'][n]['dy'] = round(32 * math.sin(a_)) + 12
+    svg = figure.svg_generic(sub, reveal=not unk, vh=VH)
     h0 = figure.H
     figure.H = VH
     try:

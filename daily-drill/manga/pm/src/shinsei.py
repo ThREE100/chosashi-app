@@ -210,10 +210,10 @@ def zahyou_page(P, pts, figname, label, s, t, narr=None, rule='floor2'):
                              talk=[(S, s), (T, t)])])
 
 
-def quad_fig(P, name, polys, arrows=(), order=None, y=110, max_h=560, label_pos=None):
+def quad_fig(P, name, polys, arrows=(), order=None, y=110, max_h=560, label_pos=None, unknown=()):
     """区画と矢印の正確な図（figs.quad_svg）。高さが max_h を超えるときは横幅を縮めて中央に置く。"""
     spec = dict(name=name, kind='quad', polys=[dict(pts=list(p_), label=l_) for l_, p_ in polys], arrows=list(arrows), order=order,
-                label_pos=label_pos or {})
+                label_pos=label_pos or {}, unknown=list(unknown))
     spec['rect'] = FG.fig_rect(P, spec, x=40, y=y, w=FIG_W)
     if spec['rect'][3] > max_h:
         w = round(FIG_W * max_h / spec['rect'][3])
