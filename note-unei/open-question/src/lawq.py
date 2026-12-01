@@ -7,9 +7,10 @@ FILES = {"法": ["fudousan-touki-hou.md"], "調査士法": ["chousashi-hou.md"],
          "民法": ["minpou-1-soukyoku-bukken.md", "minpou-2-saiken.md", "minpou-3-shinzoku-souzoku.md"],
          "令": ["fudousan-touki-rei.md"],
          "別表": ["fudousan-touki-rei-betsuhyou.md"],
+         "調査士規則": ["chousashi-hou-sekourule.md"],
          "規則": ["fudousan-touki-kisoku-1.md", "fudousan-touki-kisoku-2.md", "fudousan-touki-kisoku-3.md"]}
 KANJI_HEAD = {"規則"}  # 見出しが「第百五条」のように漢数字の法令
-NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令", "規則": "不動産登記規則", "別表": "不動産登記令別表"}
+NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令", "規則": "不動産登記規則", "別表": "不動産登記令別表", "調査士規則": "土地家屋調査士法施行規則"}
 KAN = "一二三四五六七八九十"
 ZEN = "０１２３４５６７８９"
 _cache = {}
