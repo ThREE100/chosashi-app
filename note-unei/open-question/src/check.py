@@ -40,6 +40,11 @@ def check(slug):
     d = os.path.join(HERE, slug)
     art = open(os.path.join(d, "article.md"), encoding="utf-8").read()
     body = body_of(art)
+    hold_t = open(os.path.join(ROOT, "tools/drill/REVIEW_HOLD.md"), encoding="utf-8").read()
+    HOLD = set()
+    for row in re.findall(r"^\| *(D[^|]*)\|", hold_t, re.M):  # 表の1列目だけ（説明文の ID は数えない）
+        for a, b in re.findall(r"D(\d{4})(?:〜D(\d{4}))?", row):
+            HOLD |= {f"D{n:04d}" for n in range(int(a), int(b or a) + 1)}
     bank = {x["id"]: x for x in json.load(open(os.path.join(ROOT, "tools/drill/data/items.json"), encoding="utf-8"))["items"]}
 
     # 1. 過去問の肢
@@ -61,6 +66,8 @@ def check(slug):
             ng.append(f"{iid}：図のない肢（バンクの figure_missing）は使わない")
         if x.get("status") != "verified":
             ng.append(f"{iid}：バンクの status が verified でない")
+        if iid in HOLD:
+            ng.append(f"{iid}：REVIEW_HOLD.md で保留中の肢は使わない")
 
     # 2. 条文の引用
     lawtxt = "".join(norm(open(os.path.join(ROOT, "note-articles/laws", f), encoding="utf-8").read()) for f in k["laws"])
@@ -128,6 +135,14 @@ def check(slug):
             m = re.search(r"全(\d+)", h)
             if m and int(m.group(1)) != len(items) and not re.search(r"と(例外|の?違い|付け足し)", h):
                 ng.append(f"目次の見出し「{h}」の全{m.group(1)}と項目の数{len(items)}が合わない")
+
+    # 10. 過去問の位置「N-(k)」が目次にある（N番目のまとまりに k 個以上の項目がある。kai の回だけ）
+    if "_used" in k:
+        for p in k["past"]:
+            for a, b in re.findall(r"(\d+)-\((\d+)\)", p[4]):
+                a, b = int(a), int(b)
+                if a > len(k["mokuji"]) or b > len(k["mokuji"][a - 1][1]):
+                    ng.append(f"{p[0]}：目次の位置 {a}-({b}) が目次にない")
 
     # 8. ★の回は、tsumazuki.py の肢をすべて過去問に入れている（題材にした肢を落とさない）
     from tsumazuki import TSUMAZUKI
