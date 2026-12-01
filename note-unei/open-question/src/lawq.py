@@ -38,8 +38,9 @@ def body(law, n):
         m = re.search(r"^#+ " + head + r"(?![0-9])[^\n]*\n(.*?)(?=^#+ |\Z)", _text(f), re.S | re.M)
         if m:
             lines = [l.rstrip() for l in m.group(1).splitlines() if l.strip()]
-            while lines and re.fullmatch(r"（[^）]*）", lines[0].strip()): lines.pop(0)
-            while lines and re.fullmatch(r"（[^）]*）", lines[-1].strip()): lines.pop()
+            cap = r"（(?:[^（）]|（[^（）]*）)*）"  # 見出しのかっこ（「（心裡（り）留保）」のように中にかっこがあってもよい）
+            while lines and re.fullmatch(cap, lines[0].strip()): lines.pop(0)
+            while lines and re.fullmatch(cap, lines[-1].strip()): lines.pop()
             return lines
     raise KeyError(f"{law}第{n}条が原文にない")
 

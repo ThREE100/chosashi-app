@@ -76,6 +76,8 @@ def check(slug):
             q = norm(line[2:].lstrip("-"))
             if q not in lawtxt:
                 ng.append(f"引用が原文にない：{line[:40]}")
+            if re.fullmatch(r"（.*）", line[2:].strip()):
+                ng.append(f"引用が条の見出しだけになっている：{line[:40]}")
 
     # 3. 書かない語
     for w in NG_WORDS:
