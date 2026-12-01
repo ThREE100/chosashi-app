@@ -145,6 +145,13 @@ def check(slug):
                 a, b = int(a), int(b)
                 if a > len(k["mokuji"]) or b > len(k["mokuji"][a - 1][1]):
                     ng.append(f"{p[0]}：目次の位置 {a}-({b}) が目次にない")
+                else:
+                    name = k["mokuji"][a - 1][1][b - 1][0]
+                    m2 = re.search(r"%d-\(%d\)\s*(\S+)" % (a, b), p[4])
+                    others = [it[0] for i, it in enumerate(k["mokuji"][a - 1][1]) if i != b - 1]
+                    if m2 and m2.group(1) != name and m2.group(1) in others:
+                        # 名前は同じまとまりの別の項目のもの＝番号がずれている（目次の項目を足したときに起きる）
+                        ng.append(f"{p[0]}：目次の位置 {a}-({b}) の名前「{m2.group(1)}」は同じまとまりの別の項目の名前（番号がずれている）")
 
     # 8. ★の回は、tsumazuki.py の肢をすべて過去問に入れている（題材にした肢を落とさない）
     from tsumazuki import TSUMAZUKI
