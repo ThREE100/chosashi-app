@@ -17,7 +17,13 @@ def nendo(q):
 
 PH = re.compile(r"<<([^:>]+):([0-9の]+)(?::(\d+))?(?::(\d+))?(:w)?>>")
 
+PH2 = re.compile(r"<<別表:([0-9の]+):(登記|申請情報|添付情報)(?::([イロハニホヘトチリヌルヲ]))?(:w)?>>")
+
 def expand(s, used):
+    def r2(m):
+        used.add("別表")
+        return lawq.betsu_block(m.group(1), m.group(2), m.group(3), bool(m.group(4)))
+    s = PH2.sub(r2, s)
     def r(m):
         law, n, kou, gou, w = m.group(1), m.group(2), int(m.group(3) or 1), m.group(4), bool(m.group(5))
         used.add(law)

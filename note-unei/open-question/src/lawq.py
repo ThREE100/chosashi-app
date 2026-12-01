@@ -6,9 +6,10 @@ LAWS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../note-a
 FILES = {"法": ["fudousan-touki-hou.md"], "調査士法": ["chousashi-hou.md"], "区分所有法": ["kubunshoyuu-hou.md"],
          "民法": ["minpou-1-soukyoku-bukken.md", "minpou-2-saiken.md", "minpou-3-shinzoku-souzoku.md"],
          "令": ["fudousan-touki-rei.md"],
+         "別表": ["fudousan-touki-rei-betsuhyou.md"],
          "規則": ["fudousan-touki-kisoku-1.md", "fudousan-touki-kisoku-2.md", "fudousan-touki-kisoku-3.md"]}
 KANJI_HEAD = {"規則"}  # 見出しが「第百五条」のように漢数字の法令
-NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令", "規則": "不動産登記規則"}
+NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令", "規則": "不動産登記規則", "別表": "不動産登記令別表"}
 KAN = "一二三四五六七八九十"
 ZEN = "０１２３４５６７８９"
 _cache = {}
@@ -84,4 +85,28 @@ def cite(law, n, kou=1, gou=None):
     return s
 
 def block(law, n, kou=1, gou=None, whole=False):
-    return "\n\n".join("> " + l.strip().lstrip("-").strip() for l in q(law, n, kou, gou, whole))
+    ls = [l.strip().lstrip("-").strip() for l in q(law, n, kou, gou, whole)]
+    if kou == 1 and ls and re.match(r"^1 ", ls[0]): ls[0] = ls[0][2:]  # 規則の第1項の頭の「1 」は付けない
+    return "\n\n".join("> " + l for l in ls)
+
+
+def betsu(n, ran, item=None, whole=False):
+    """不動産登記令別表の n の項の欄（登記・申請情報・添付情報）。item はイ・ロ…。whole で（１）（２）の細目まで。"""
+    t = _text("fudousan-touki-rei-betsuhyou.md")
+    m = re.search(r"^#### %s\n(.*?)(?=^#### |^### |\Z)" % kan(n), t, re.S | re.M)
+    if not m: raise KeyError(f"別表{n}の項がない")
+    blk = m.group(1)
+    m2 = re.search(r"^- \*\*%s\*\*: ?(.*?)(?=^- \*\*|\Z)" % ran, blk, re.S | re.M)
+    if not m2: raise KeyError(f"別表{n}の項に{ran}欄がない")
+    lines = [l.strip() for l in m2.group(1).splitlines() if l.strip()]
+    lines = [l[2:] if l.startswith("- ") else l for l in lines]
+    if item is None: return lines
+    out = []; on = False
+    for l in lines:
+        if re.match(r"^[イロハニホヘトチリヌルヲ]　", l): on = l.startswith(item + "　")
+        if on and (not out or whole or not l.startswith("（")): out.append(l)
+    if not out: raise KeyError(f"別表{n}の項{ran}欄{item}がない")
+    return out if whole else out[:1]
+
+def betsu_block(n, ran, item=None, whole=False):
+    return "\n\n".join("> " + l for l in betsu(n, ran, item, whole))
