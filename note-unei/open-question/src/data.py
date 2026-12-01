@@ -57,3 +57,19 @@ KAI = {
         ],
     },
 }
+
+# 2回目以降は src/kai/*.py の台本から作る（build.py と同じ台本）。past と laws をここで data.py の形にそろえる。
+import json as _json, os as _os, re as _re, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import lawq as _lawq
+from kai import load_all as _load_all
+_BANK = {x["id"]: x for x in _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../../../tools/drill/data/items.json"), encoding="utf-8"))["items"]}
+_PH = _re.compile(r"<<([^:>]+):")
+for _slug, _k in _load_all().items():
+    _used = set(_PH.findall(repr(_k))) | set(_k.get("laws_extra", []))
+    _k["_used"] = sorted(_used)
+    _k["laws"] = sorted(set(sum((_lawq.FILES[u] for u in _used), [])))
+    _k["_past_raw"] = _k["past"]
+    _k["past"] = [(i, _BANK[i]["sources"][0]["q"], _BANK[i]["sources"][0]["label"], "○" if _BANK[i]["truth"] else "×", pos)
+                  for i, pos, _ in _k["past"]]
+    KAI[_slug] = _k

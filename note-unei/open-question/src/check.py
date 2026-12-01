@@ -50,12 +50,15 @@ def check(slug):
         x = bank.get(iid)
         if not x: ng.append(f"{iid} がバンクにない"); continue
         src = x["sources"][0]
-        if (q, lab) != (pq, plab) or (src["q"], src["label"]) != (pq, plab):
+        plab = re.sub(r"[正誤]$", "", plab)
+        if (q, lab) != (pq, plab) or (src["q"], re.sub(r"[正誤]$", "", src["label"])) != (pq, plab):
             ng.append(f"{iid}：出典の記号が違う（本文 {q} {lab}／data {pq} {plab}／バンク {src['q']} {src['label']}）")
         if norm(stmt) != norm(strip_head(x["statement"])):
             ng.append(f"{iid}（{q} {lab}）：肢の文がバンクと違う")
         if ans != pans or (ans == "○") != bool(x["truth"]):
             ng.append(f"{iid}（{q} {lab}）：答え {ans} がバンクの正誤（{'○' if x['truth'] else '×'}）と違う")
+        if x.get("figure_missing"):
+            ng.append(f"{iid}：図のない肢（バンクの figure_missing）は使わない")
         if x.get("status") != "verified":
             ng.append(f"{iid}：バンクの status が verified でない")
 
@@ -101,11 +104,30 @@ def check(slug):
         for s in k["header"]:
             if re.search(r"[0-9０-９A-Za-zＡ-Ｚａ-ｚ]", s): ng.append(f"画像の文字に数字・英字：{s}")
 
-    # 7. 条文の見出し
-    law = open(os.path.join(ROOT, "note-articles/laws/fudousan-touki-hou.md"), encoding="utf-8").read()
-    heads = set(int(a) for a in re.findall(r"^##### 第(\d+)条", law, re.M))
-    for a in set(int(a) for a in re.findall(r"第(\d+)条", body)):
-        if a not in heads: ng.append(f"第{a}条が不動産登記法の見出しにない")
+    # 7. 本文の「第N条」が、その法令の原文にある（規則・準則・登録免許税法・令別表は原文の形が違うので対象外。法令名のない条は、この回で使う法令か分野の法令で探す）
+    import lawq
+    PRE = {"不動産登記法": "法", "法": "法", "民法": "民法", "土地家屋調査士法": "調査士法", "調査士法": "調査士法",
+           "区分所有法": "区分所有法", "不動産登記令": "令", "令": "令"}
+    FIELD = {"民法": "民法", "調査士法": "調査士法", "土地家屋調査士法": "調査士法", "不動産登記法": "法"}
+    cand = [FIELD.get(k.get("field", "不動産登記法"), "法")] + list(k.get("_used", []))
+    for m in re.finditer(r"(不動産登記法|土地家屋調査士法|調査士法|区分所有法|不動産登記令|規則|準則|登録免許税法|民法|同法|令|法)?第(\d+)条(?:の(\d+))?", body):
+        pre, a, e = m.group(1), m.group(2), m.group(3)
+        n = a + ("の" + e if e else "")
+        if pre in ("規則", "準則", "登録免許税法", "同法"): continue
+        if body[max(0, m.start() - 2):m.start()].endswith("別表"): continue
+        laws = [PRE[pre]] if pre else cand
+        ok = False
+        for law in laws:
+            try: lawq.body(law, n); ok = True; break
+            except KeyError: pass
+        if not ok: ng.append(f"{pre or ''}第{n}条が原文の見出しにない")
+
+    # 8. ★の回は、tsumazuki.py の肢をすべて過去問に入れている（題材にした肢を落とさない）
+    from tsumazuki import TSUMAZUKI
+    key = f"{k.get('field', '不動産登記法')}:{k.get('no', '')}"
+    used_ids = {p[0] for p in k["past"]}
+    for iid in TSUMAZUKI.get(key, []):
+        if iid not in used_ids: ng.append(f"★の題材の肢 {iid} が過去問にない")
 
     return ng
 

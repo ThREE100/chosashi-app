@@ -1,0 +1,74 @@
+"""条文の原文から引用の行を取り出す（記事の「> 」の行は手で打たず、ここから作る）。
+q("法", 132, gou=6) → 第132条第1項第6号の行。q("民法", 177) → 第1項の本文。kou=2 で第2項。
+whole=True で項の本文＋号をすべて。"""
+import os, re
+LAWS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../note-articles/laws")
+FILES = {"法": ["fudousan-touki-hou.md"], "調査士法": ["chousashi-hou.md"], "区分所有法": ["kubunshoyuu-hou.md"],
+         "民法": ["minpou-1-soukyoku-bukken.md", "minpou-2-saiken.md", "minpou-3-shinzoku-souzoku.md"],
+         "令": ["fudousan-touki-rei.md"]}
+NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令"}
+KAN = "一二三四五六七八九十"
+ZEN = "０１２３４５６７８９"
+_cache = {}
+
+def _text(f):
+    if f not in _cache:
+        _cache[f] = open(os.path.join(LAWS, f), encoding="utf-8").read()
+    return _cache[f]
+
+def body(law, n):
+    base, _, eda = str(n).partition("の")
+    head = "第%s条" % base + ("の%s" % eda if eda else "(?![の0-9])")
+    for f in FILES[law]:
+        m = re.search(r"^#+ " + head + r"(?![0-9])[^\n]*\n(.*?)(?=^#+ |\Z)", _text(f), re.S | re.M)
+        if m:
+            lines = [l.rstrip() for l in m.group(1).splitlines() if l.strip()]
+            while lines and re.fullmatch(r"（[^）]*）", lines[0].strip()): lines.pop(0)
+            while lines and re.fullmatch(r"（[^）]*）", lines[-1].strip()): lines.pop()
+            return lines
+    raise KeyError(f"{law}第{n}条が原文にない")
+
+def _kou_no(line):
+    s = line.strip()
+    m = re.match(r"^(\d+)\.\s", s)
+    if m: return int(m.group(1))
+    m = re.match(r"^([%s]+)　" % ZEN, s)
+    if m: return int("".join(str(ZEN.index(c)) for c in m.group(1)))
+    return None
+
+def _gou_no(line):
+    s = line.strip().lstrip("-").strip()
+    m = re.match(r"^([%s]+)　" % KAN, s)
+    if not m or line.startswith("    "): return None
+    k = m.group(1); v = 0
+    if k == "十": return 10
+    if k.startswith("十"): return 10 + KAN.index(k[1]) + 1
+    if "十" in k: a, _, b = k.partition("十"); return (KAN.index(a) + 1) * 10 + (KAN.index(b) + 1 if b else 0)
+    return KAN.index(k) + 1
+
+def q(law, n, kou=1, gou=None, whole=False):
+    lines = body(law, n); paras = {1: []}; cur = 1
+    for l in lines:
+        k = _kou_no(l)
+        if k and k == cur + 1: cur = k; paras[cur] = []
+        paras[cur].append(l)
+    p = paras[kou]
+    if gou is None:
+        return p if whole else [p[0]]
+    out = []; on = False
+    for l in p:
+        g = _gou_no(l)
+        if g is not None: on = (g == gou)
+        if on: out.append(l)
+    if not out: raise KeyError(f"{law}第{n}条第{kou}項第{gou}号がない")
+    return out[:1] if not whole else out
+
+def cite(law, n, kou=1, gou=None):
+    s = f"{NAME[law]}第{n}条".replace("第", "第", 1)
+    if "の" in str(n): b, _, e = str(n).partition("の"); s = f"{NAME[law]}第{b}条の{e}"
+    if kou != 1 or gou: s += f"第{kou}項"
+    if gou: s += f"第{gou}号"
+    return s
+
+def block(law, n, kou=1, gou=None, whole=False):
+    return "\n\n".join("> " + l.strip().lstrip("-").strip() for l in q(law, n, kou, gou, whole))
