@@ -5,8 +5,10 @@ import os, re
 LAWS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../note-articles/laws")
 FILES = {"法": ["fudousan-touki-hou.md"], "調査士法": ["chousashi-hou.md"], "区分所有法": ["kubunshoyuu-hou.md"],
          "民法": ["minpou-1-soukyoku-bukken.md", "minpou-2-saiken.md", "minpou-3-shinzoku-souzoku.md"],
-         "令": ["fudousan-touki-rei.md"]}
-NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令"}
+         "令": ["fudousan-touki-rei.md"],
+         "規則": ["fudousan-touki-kisoku-1.md", "fudousan-touki-kisoku-2.md", "fudousan-touki-kisoku-3.md"]}
+KANJI_HEAD = {"規則"}  # 見出しが「第百五条」のように漢数字の法令
+NAME = {"法": "不動産登記法", "調査士法": "土地家屋調査士法", "区分所有法": "区分所有法", "民法": "民法", "令": "不動産登記令", "規則": "不動産登記規則"}
 KAN = "一二三四五六七八九十"
 ZEN = "０１２３４５６７８９"
 _cache = {}
@@ -16,9 +18,20 @@ def _text(f):
         _cache[f] = open(os.path.join(LAWS, f), encoding="utf-8").read()
     return _cache[f]
 
+def kan(n):
+    n = int(n); d = "〇一二三四五六七八九"; out = ""
+    for v, u in ((100, "百"), (10, "十")):
+        q, n = divmod(n, v)
+        if q: out += ("" if q == 1 else d[q]) + u
+    return out + (d[n] if n else "")
+
 def body(law, n):
     base, _, eda = str(n).partition("の")
-    head = "第%s条" % base + ("の%s" % eda if eda else "(?![の0-9])")
+    if law in KANJI_HEAD:
+        base = kan(base); eda = kan(eda) if eda else eda
+        head = "第%s条" % base + ("の%s" % eda if eda else "(?![の〇一二三四五六七八九十百])")
+    else:
+        head = "第%s条" % base + ("の%s" % eda if eda else "(?![の0-9])")
     for f in FILES[law]:
         m = re.search(r"^#+ " + head + r"(?![0-9])[^\n]*\n(.*?)(?=^#+ |\Z)", _text(f), re.S | re.M)
         if m:
@@ -30,7 +43,7 @@ def body(law, n):
 
 def _kou_no(line):
     s = line.strip()
-    m = re.match(r"^(\d+)\.\s", s)
+    m = re.match(r"^(\d+)(?:\.\s|\s)", s)
     if m: return int(m.group(1))
     m = re.match(r"^([%s]+)　" % ZEN, s)
     if m: return int("".join(str(ZEN.index(c)) for c in m.group(1)))
@@ -38,7 +51,7 @@ def _kou_no(line):
 
 def _gou_no(line):
     s = line.strip().lstrip("-").strip()
-    m = re.match(r"^([%s]+)　" % KAN, s)
+    m = re.match(r"^([%s]+)[　 ]" % KAN, s)
     if not m or line.startswith("    "): return None
     k = m.group(1); v = 0
     if k == "十": return 10

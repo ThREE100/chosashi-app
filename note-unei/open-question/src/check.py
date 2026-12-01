@@ -9,7 +9,7 @@
  4. 図のPNGがあり、Instagram用は 1080×1440
  5. 投稿メモの「【要確認】の付いたNか所」と本文の【要確認】の数が一致する（残っていれば警告）
  6. 見出し画像のプロンプトが2つ（note用・Instagram用）あり、data.py の header の3行（タイトル2行・副題）がどちらにも入り、数字・英字がない
- 7. 本文の「第N条」が不動産登記法の原文の見出しにある
+ 7. 本文の「第N条」（法令名つきは その法令、規則も含む）が原文の見出しにある
 """
 import sys, os, re, json
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -107,13 +107,13 @@ def check(slug):
     # 7. 本文の「第N条」が、その法令の原文にある（規則・準則・登録免許税法・令別表は原文の形が違うので対象外。法令名のない条は、この回で使う法令か分野の法令で探す）
     import lawq
     PRE = {"不動産登記法": "法", "法": "法", "民法": "民法", "土地家屋調査士法": "調査士法", "調査士法": "調査士法",
-           "区分所有法": "区分所有法", "不動産登記令": "令", "令": "令"}
+           "区分所有法": "区分所有法", "不動産登記令": "令", "令": "令", "規則": "規則", "不動産登記規則": "規則"}
     FIELD = {"民法": "民法", "調査士法": "調査士法", "土地家屋調査士法": "調査士法", "不動産登記法": "法"}
     cand = [FIELD.get(k.get("field", "不動産登記法"), "法")] + list(k.get("_used", []))
-    for m in re.finditer(r"(不動産登記法|土地家屋調査士法|調査士法|区分所有法|不動産登記令|規則|準則|登録免許税法|民法|同法|令|法)?第(\d+)条(?:の(\d+))?", body):
+    for m in re.finditer(r"(不動産登記法|土地家屋調査士法|調査士法|区分所有法|不動産登記令|不動産登記規則|規則|準則|登録免許税法|民法|同法|令|法)?第(\d+)条(?:の(\d+)(?![つ本か件人]))?", body):
         pre, a, e = m.group(1), m.group(2), m.group(3)
         n = a + ("の" + e if e else "")
-        if pre in ("規則", "準則", "登録免許税法", "同法"): continue
+        if pre in ("準則", "登録免許税法", "同法"): continue
         if body[max(0, m.start() - 2):m.start()].endswith("別表"): continue
         laws = [PRE[pre]] if pre else cand
         ok = False
@@ -121,6 +121,13 @@ def check(slug):
             try: lawq.body(law, n); ok = True; break
             except KeyError: pass
         if not ok: ng.append(f"{pre or ''}第{n}条が原文の見出しにない")
+
+    # 9. 目次の見出しの「全N」と、その中の項目の数が合う（例外・違いを入れるときは見出しに「と例外」「との違い」などと書く。kai の回だけ）
+    if "_used" in k:
+        for h, items in k["mokuji"]:
+            m = re.search(r"全(\d+)", h)
+            if m and int(m.group(1)) != len(items) and not re.search(r"と(例外|の?違い|付け足し)", h):
+                ng.append(f"目次の見出し「{h}」の全{m.group(1)}と項目の数{len(items)}が合わない")
 
     # 8. ★の回は、tsumazuki.py の肢をすべて過去問に入れている（題材にした肢を落とさない）
     from tsumazuki import TSUMAZUKI
