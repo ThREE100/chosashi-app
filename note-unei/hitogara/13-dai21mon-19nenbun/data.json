@@ -1,0 +1,467 @@
+{
+ "years": 19,
+ "rows": [
+  {
+   "year": "H20",
+   "nendo": "平成20年度",
+   "mokuteki": [
+    "土地分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": true,
+   "subtitle": "買主が相続人3人に代位して分筆"
+  },
+  {
+   "year": "H21",
+   "nendo": "平成21年度",
+   "mokuteki": [
+    "土地地目変更登記",
+    "土地分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "交換後の乙土地は元の面積のまま"
+  },
+  {
+   "year": "H22",
+   "nendo": "平成22年度",
+   "mokuteki": [
+    "土地分筆登記"
+   ],
+   "kyoukai": true,
+   "souzoku": true,
+   "subtitle": "東の境は道路管理図の線じゃない"
+  },
+  {
+   "year": "H23",
+   "nendo": "平成23年度",
+   "mokuteki": [
+    "土地表題登記"
+   ],
+   "kyoukai": true,
+   "souzoku": false,
+   "subtitle": "C点はブロック塀の10.05mで置かない"
+  },
+  {
+   "year": "H24",
+   "nendo": "平成24年度",
+   "mokuteki": [
+    "土地合筆登記"
+   ],
+   "kyoukai": true,
+   "souzoku": false,
+   "subtitle": "筆界は地積更正では動かない"
+  },
+  {
+   "year": "H25",
+   "nendo": "平成25年度",
+   "mokuteki": [
+    "土地一部地目変更・分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "ブロック塀の西だけ宅地、一部地目変更・分筆"
+  },
+  {
+   "year": "H26",
+   "nendo": "平成26年度",
+   "mokuteki": [
+    "土地分合筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "地役権付きの分合筆、100番5は254㎡"
+  },
+  {
+   "year": "H27",
+   "nendo": "平成27年度",
+   "mokuteki": [
+    "土地一部地目変更・分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "水路になっても土地は登記の対象"
+  },
+  {
+   "year": "H28",
+   "nendo": "平成28年度",
+   "mokuteki": [
+    "土地分合筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "取得原因は違っても登記原因は同じ"
+  },
+  {
+   "year": "H29",
+   "nendo": "平成29年度",
+   "mokuteki": [
+    "土地地積更正・分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": true,
+   "subtitle": "1.00mは直角に、公差は合筆後の297.52で"
+  },
+  {
+   "year": "H30",
+   "nendo": "平成30年度",
+   "mokuteki": [
+    "土地一部地目変更・分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "真南に見えるI点は延長線の交点"
+  },
+  {
+   "year": "R1",
+   "nendo": "令和元年度",
+   "mokuteki": [
+    "土地地積更正・分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "家庭菜園は畑じゃない、地積更正は要る"
+  },
+  {
+   "year": "R2",
+   "nendo": "令和2年度",
+   "mokuteki": [
+    "土地分合筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": true,
+   "subtitle": "合筆後の32番4は156.53じゃない"
+  },
+  {
+   "year": "R3",
+   "nendo": "令和3年度",
+   "mokuteki": [
+    "土地分筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": true,
+   "subtitle": "二郎が一郎と三郎に代位して分筆"
+  },
+  {
+   "year": "R4",
+   "nendo": "令和4年度",
+   "mokuteki": [
+    "土地一部地目変更・分筆登記"
+   ],
+   "kyoukai": true,
+   "souzoku": false,
+   "subtitle": "AB線は筆界じゃなくて所有権界"
+  },
+  {
+   "year": "R5",
+   "nendo": "令和5年度",
+   "mokuteki": [
+    "土地地目変更・分合筆登記"
+   ],
+   "kyoukai": true,
+   "souzoku": false,
+   "subtitle": "筆界点は金属標のGとIじゃない"
+  },
+  {
+   "year": "R6",
+   "nendo": "令和6年度",
+   "mokuteki": [
+    "土地分筆登記"
+   ],
+   "kyoukai": true,
+   "souzoku": false,
+   "subtitle": "ブロック塀も残地の図も筆界じゃない"
+  },
+  {
+   "year": "R7",
+   "nendo": "令和7年度",
+   "mokuteki": [
+    "土地分筆登記"
+   ],
+   "kyoukai": true,
+   "souzoku": true,
+   "subtitle": "筆界はCとEの直線じゃない"
+  },
+  {
+   "year": "R8",
+   "nendo": "令和8年度",
+   "mokuteki": [
+    "土地分合筆登記"
+   ],
+   "kyoukai": false,
+   "souzoku": false,
+   "subtitle": "離れた2つの三角形は別々の筆"
+  }
+ ],
+ "kinds": [
+  [
+   "土地分筆登記",
+   6
+  ],
+  [
+   "土地一部地目変更・分筆登記",
+   4
+  ],
+  [
+   "土地分合筆登記",
+   4
+  ],
+  [
+   "土地地積更正・分筆登記",
+   2
+  ],
+  [
+   "土地地目変更登記",
+   1
+  ],
+  [
+   "土地表題登記",
+   1
+  ],
+  [
+   "土地合筆登記",
+   1
+  ],
+  [
+   "土地地目変更・分合筆登記",
+   1
+  ]
+ ],
+ "bunpitsu_years": [
+  "H20",
+  "H21",
+  "H22",
+  "H25",
+  "H26",
+  "H27",
+  "H28",
+  "H29",
+  "H30",
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8"
+ ],
+ "gouhitsu_years": [
+  "H24",
+  "H26",
+  "H28",
+  "R2",
+  "R5",
+  "R8"
+ ],
+ "matome_years": [
+  "H25",
+  "H27",
+  "H29",
+  "H30",
+  "R1",
+  "R4",
+  "R5"
+ ],
+ "chimoku_years": [
+  "H21",
+  "H25",
+  "H27",
+  "H30",
+  "R4",
+  "R5"
+ ],
+ "chiseki_years": [
+  "H29",
+  "R1"
+ ],
+ "multi_years": [
+  "H21"
+ ],
+ "kyoukai_years": [
+  "H22",
+  "H23",
+  "H24",
+  "R4",
+  "R5",
+  "R6",
+  "R7"
+ ],
+ "souzoku_years": [
+  "H20",
+  "H22",
+  "H29",
+  "R2",
+  "R3",
+  "R7"
+ ],
+ "nai_years": [
+  "H22",
+  "H23",
+  "H24",
+  "R1",
+  "R2",
+  "R4",
+  "R5",
+  "R6",
+  "R7"
+ ],
+ "sources": [
+  {
+   "file": "note-articles-Kijyutsu/H20/Q21/note_H20_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H20/Q21/note_H20_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "買主が相続人3人に代位して分筆"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H21/Q21/note_H21_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地地目変更登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H21/Q21/note_H21_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H21/Q21/note_H21_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "交換後の乙土地は元の面積のまま"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H22/Q21/note_H22_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H22/Q21/note_H22_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "東の境は道路管理図の線じゃない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H23/Q21/note_H23_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地表題登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H23/Q21/note_H23_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "C点はブロック塀の10.05mで置かない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H24/Q21/note_H24_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地合筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H24/Q21/note_H24_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "筆界は地積更正では動かない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H25/Q21/note_H25_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地一部地目変更・分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H25/Q21/note_H25_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "ブロック塀の西だけ宅地、一部地目変更・分筆"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H26/Q21/note_H26_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分合筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H26/Q21/note_H26_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "地役権付きの分合筆、100番5は254㎡"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H27/Q21/note_H27_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地一部地目変更・分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H27/Q21/note_H27_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "水路になっても土地は登記の対象"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H28/Q21/note_H28_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分合筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H28/Q21/note_H28_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "取得原因は違っても登記原因は同じ"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H29/Q21/note_H29_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地地積更正・分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H29/Q21/note_H29_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "1.00mは直角に、公差は合筆後の297.52で"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H30/Q21/note_H30_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地一部地目変更・分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/H30/Q21/note_H30_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "真南に見えるI点は延長線の交点"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R1/Q21/note_R1_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地地積更正・分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R1/Q21/note_R1_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "家庭菜園は畑じゃない、地積更正は要る"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R2/Q21/note_R2_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分合筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R2/Q21/note_R2_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "合筆後の32番4は156.53じゃない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R3/Q21/note_R3_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R3/Q21/note_R3_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "二郎が一郎と三郎に代位して分筆"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R4/Q21/note_R4_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地一部地目変更・分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R4/Q21/note_R4_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "AB線は筆界じゃなくて所有権界"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R5/Q21/note_R5_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地地目変更・分合筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R5/Q21/note_R5_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "筆界点は金属標のGとIじゃない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R6/Q21/note_R6_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R6/Q21/note_R6_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "ブロック塀も残地の図も筆界じゃない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R7/Q21/note_R7_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R7/Q21/note_R7_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "筆界はCとEの直線じゃない"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R8/Q21/note_R8_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "登記の目的**：土地分合筆登記"
+  },
+  {
+   "file": "note-articles-Kijyutsu/R8/Q21/note_R8_dai21mon_tochi_kaiwa_kaisetsu.md",
+   "text": "離れた2つの三角形は別々の筆"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""第4回〜第12回の見出し画像で、回ごとに変わる所。make_headers.py が第3回のプロンプトにはめ込む。
+"""第4回〜第13回の見出し画像で、回ごとに変わる所。make_headers.py が第3回のプロンプトにはめ込む。
 画像の文字（line1・line2・sub）には数字・英字を入れない（README の方針）。hl は line2 の中で赤橙にする語（なければ ""）。
 left・right・pose は英語で、物に文字・数字を書かせない。
 """
@@ -58,4 +58,10 @@ SPECS = [
       right=f"an open law book with only soft wavy gray lines for text and a rolled-up blank map tied with a string on the reading desk {NOTEXT}.",
       pose="she rests one hand on the tripod of the surveying instrument and holds an open law book against her side with the other, looking forward with a hopeful, encouraging smile.",
       scene_note="三脚に載った測量機（窓辺）、開いた法令集と巻いた白地図", figs=["zu01_joubun_note.png", "zu01_joubun_ig.png"]),
+ dict(no=13, dir="13-dai21mon-19nenbun", title="記述式の第21問（土地）を19年度分並べてわかった、毎年問われる3つの判断",
+      line1="土地の記述式を", line2="年度順に並べてみた", hl="並べて", sub="筆界と申請の三つの判断",
+      left=f"a large old cadastral-style map spread on a long wooden table, showing only plain land parcels outlined with thin lines and a few small boundary stakes placed on its corners, {NOTEXT}.",
+      right=f"a pair of scissors and a small roll of tape beside two blank parcel-shaped paper cutouts on the reading desk, suggesting land being divided and joined, {NOTEXT}.",
+      pose="she leans over the map on the table, pointing at one corner of a parcel with her index finger while holding a small wooden stake in her other hand, with a thoughtful, slightly mischievous expression, as if spotting a trap.",
+      scene_note="区画の線だけを描いた古い地図と境界杭、はさみと区画の形の紙（分筆・合筆）", figs=["zu01_nenbetsu_note.png", "zu01_nenbetsu_ig.png", "zu02_mokuteki_note.png", "zu02_mokuteki_ig.png"]),
 ]

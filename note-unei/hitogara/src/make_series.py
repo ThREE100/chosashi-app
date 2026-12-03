@@ -1,4 +1,4 @@
-"""第4回〜第12回の数字（data.json）と本文の図を作る。数えた結果はすべてここに残す（手で数えない）。
+"""第4回〜第13回の数字（data.json）と本文の図を作る。数えた結果はすべてここに残す（手で数えない）。
 使い方：python3 note-unei/hitogara/src/make_series.py [番号 ...]（省くと全部）。--nofig で図を作らない。
 各回の data.json の "sources" は、本文の事実の出どころ（ファイルと、そこにあるはずの文字列）。check.py がその文字列が本当にあるかを確かめる。
 """
@@ -329,6 +329,55 @@ def d12():
     figs(table_fig, d, "zu01_joubun", "測量の知識がつながる、最初に読む6つの条文",
          "第1回・第2回の条文ランキング（択一式440問の解説で根拠に引いた年度の数）から、測量・図面・床面積の条文を選んだ",
          ["条文", "中身", "順位", "年度の数（22年度中）"], trs, foot="順位は第1回の数え方（法令名つきの引用だけ）による。", fs=21, fs_ig=24)
+    return data
+# ---------- 第13回：第21問（土地）19年度（第4回の土地版） ----------
+Q21 = [  # 年度, 答案に書く登記の目的（記事の「登記の目的**：」の行の語）, 筆界の位置が論点（副題・本文）, 申請人・添付書類に相続が関わる
+ ("H20", ["土地分筆登記"], False, True), ("H21", ["土地地目変更登記", "土地分筆登記"], False, False),
+ ("H22", ["土地分筆登記"], True, True), ("H23", ["土地表題登記"], True, False),
+ ("H24", ["土地合筆登記"], True, False), ("H25", ["土地一部地目変更・分筆登記"], False, False),
+ ("H26", ["土地分合筆登記"], False, False), ("H27", ["土地一部地目変更・分筆登記"], False, False),
+ ("H28", ["土地分合筆登記"], False, False), ("H29", ["土地地積更正・分筆登記"], False, True),
+ ("H30", ["土地一部地目変更・分筆登記"], False, False), ("R1", ["土地地積更正・分筆登記"], False, False),
+ ("R2", ["土地分合筆登記"], False, True), ("R3", ["土地分筆登記"], False, True),
+ ("R4", ["土地一部地目変更・分筆登記"], True, False), ("R5", ["土地地目変更・分合筆登記"], True, False),
+ ("R6", ["土地分筆登記"], True, False), ("R7", ["土地分筆登記"], True, True), ("R8", ["土地分合筆登記"], False, False)]
+def q21path(y): return f"note-articles-Kijyutsu/{y}/Q21/note_{y}_dai21mon_tochi_kaiwa_kaisetsu.md"
+def d13():
+    d = "13-dai21mon-19nenbun"; rows = []; src = []
+    for y, moku, kyoukai, souzoku in Q21:
+        t = rd(q21path(y)); title = re.search(r"^# (.*)$", t, re.M).group(1)
+        sub = re.search(r"〜(.*)〜", title).group(1)
+        for m in moku:
+            line = f"登記の目的**：{m}"
+            assert line in t, (y, m); src.append({"file": q21path(y), "text": line})
+        if kyoukai: assert "筆界" in t, y
+        if souzoku: assert "相続" in t, y
+        for w in ("地積測量図", "登録免許税", "申請人"): assert w in t, (y, w)
+        src.append({"file": q21path(y), "text": sub})
+        rows.append({"year": y, "nendo": jp_year(y), "mokuteki": moku, "kyoukai": kyoukai, "souzoku": souzoku, "subtitle": sub})
+    kinds = collections.Counter(m for r in rows for m in r["mokuteki"])
+    data = {"years": len(rows), "rows": rows, "kinds": kinds.most_common(),
+            "bunpitsu_years": [r["year"] for r in rows if any("分筆" in m or "分合筆" in m for m in r["mokuteki"])],
+            "gouhitsu_years": [r["year"] for r in rows if any("合筆" in m for m in r["mokuteki"])],
+            "matome_years": [r["year"] for r in rows if any("・" in m for m in r["mokuteki"])],
+            "chimoku_years": [r["year"] for r in rows if any("地目変更" in m for m in r["mokuteki"])],
+            "chiseki_years": [r["year"] for r in rows if any("地積更正" in m for m in r["mokuteki"])],
+            "multi_years": [r["year"] for r in rows if len(r["mokuteki"]) >= 2],
+            "kyoukai_years": [r["year"] for r in rows if r["kyoukai"]],
+            "souzoku_years": [r["year"] for r in rows if r["souzoku"]],
+            "nai_years": [r["year"] for r in rows if re.search(r"ない|じゃなく", r["subtitle"])], "sources": src}
+    save(d, data)
+    from hlib import table_fig, bar_fig
+    trs = [[f"<b>{r['nendo']}</b>", "<br>".join(E(m) for m in r["mokuteki"]), "○" if r["kyoukai"] else "", "○" if r["souzoku"] else "", E(r["subtitle"])] for r in rows]
+    figs(table_fig, d, "zu01_nenbetsu", "第21問（土地）は、毎年何の登記を書かせてきたか",
+         f"このnoteの記述式の解説（平成20年度〜令和8年度の{len(rows)}年度）から、答案に書く登記の目的を並べた",
+         ["年度", "登記の目的", "筆界", "相続", "記事の副題（そこで問われた判断）"], trs,
+         foot=f"筆界の○＝どの線・どの点が筆界かが論点になった年度（{len(data['kyoukai_years'])}年度）。相続の○＝申請人・添付書類の判断に相続が関わった年度（{len(data['souzoku_years'])}年度）。",
+         hl=[i for i, r in enumerate(rows) if any("・" in m for m in r["mokuteki"])], fs=17, fs_ig=19)
+    figs(bar_fig, d, "zu02_mokuteki", "登記の目的ごとの年度の数",
+         f"{len(rows)}年度で、同じ登記の目的が何年度に出てきたか（平成21年度は2件を書かせたので、それぞれ数えた）",
+         [(k, "", v, "#e8a05c" if "・" in k else "#3b78c2") for k, v in kinds.most_common()], max(kinds.values()), "年度",
+         foot="青＝1つの登記、橙＝2つの登記を一の申請情報でまとめた目的（地目変更・地積更正と、分筆・分合筆）。", nmw=420)
     return data
 if __name__ == "__main__":
     want = [a for a in sys.argv[1:] if not a.startswith("--")]
