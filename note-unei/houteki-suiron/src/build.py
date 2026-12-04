@@ -47,7 +47,7 @@ def check(c, by):
     verdict = not any(r['kind'] in RED for r in c['rows'])
     if verdict != it['truth']:
         ng.append(f"枠から出した正誤 {verdict} とバンクの正誤 {it['truth']} が違う")
-    traps = {TRAP_BY_SLOT.get((r['kind'], None if r['kind'] == 'added' else r['slot']))
+    traps = {r.get('trap') or TRAP_BY_SLOT.get((r['kind'], None if r['kind'] == 'added' else r['slot']))
              for r in c['rows'] if r['kind'] in RED}
     traps.discard(None)
     want = {c['trap']} if c['trap'] else set()
@@ -63,12 +63,13 @@ def card_html(c, verdict):
         red = r['kind'] in RED
         mark = '×' if red else '○'
         law = e(r['law']) if r['law'] else '<span class="none">（期限の定めはない）</span>' if r['slot'] == 'いつまでに' else '<span class="none">（書かれていない）</span>'
+        shi = e(r['shi']) if r['shi'] else '<span class="none">（書かれていない）</span>'
         note = f'<div class="note">{e(r["note"])}</div>' if r.get('note') else ''
         rows.append(f'''<div class="row {'ng' if red else 'ok'}">
   <div class="slot">{e(r['slot'])}</div>
   <div class="cell law">{law}</div>
   <div class="mark">{mark}</div>
-  <div class="cell shi">{e(r['shi'])}{note}</div>
+  <div class="cell shi">{shi}{note}</div>
 </div>''')
     reds = [r['slot'] for r in c['rows'] if r['kind'] in RED]
     if verdict:
