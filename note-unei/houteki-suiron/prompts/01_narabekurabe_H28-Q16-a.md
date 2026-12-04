@@ -74,13 +74,13 @@ CRITICAL TEXT REQUIREMENT: All text must be rendered in standard Japanese only �
 (regular Japanese) kanji. Do NOT use Simplified Chinese characters or Traditional Chinese characters under any
 circumstances, even if a character looks similar; every glyph must match the standard Japanese Jōyō form
 stroke-for-stroke. Do NOT render Korean Hangul or any stray or decorative glyphs. Reproduce the exact text strings
-given in 「」 below verbatim — do not paraphrase, translate, summarize, shorten, or substitute any characters, and do
-not add any text that is not given below. Pay special attention to the kanji 誤・訂・錯・記・登・継・権・義・務・却・該,
+given in 「」 in this prompt verbatim — do not paraphrase, translate, summarize, shorten, or substitute any characters, and do
+not add any text that is not given in this prompt. Pay special attention to the kanji 誤・訂・錯・記・登・継・権・義・務・却・該,
 which have visually similar Simplified Chinese counterparts — always draw the standard Japanese form.
 
 DIAGRAM TEXT RULE (critical): the only text allowed inside the diagram is the specified words (絵の中に入れる文字は、
 指定した語だけ). This is an instruction, never text to draw. Inside boxes, diamonds, arrows, papers and icons, render
-ONLY the words written in 「」 below, each one large, clear and exactly as written. Do not invent labels.
+ONLY the words written in 「」 in this prompt, each one large, clear and exactly as written. Do not invent labels.
 
 BACKGROUND REQUIREMENT: the whole canvas has an opaque, plain cream background (#F7F3EE). No transparency, no
 checkerboard, no photo or textured background.
@@ -162,13 +162,13 @@ CRITICAL TEXT REQUIREMENT: All text must be rendered in standard Japanese only �
 (regular Japanese) kanji. Do NOT use Simplified Chinese characters or Traditional Chinese characters under any
 circumstances, even if a character looks similar; every glyph must match the standard Japanese Jōyō form
 stroke-for-stroke. Do NOT render Korean Hangul or any stray or decorative glyphs. Reproduce the exact text strings
-given in 「」 below verbatim — do not paraphrase, translate, summarize, shorten, or substitute any characters, and do
-not add any text that is not given below. Pay special attention to the kanji 誤・訂・錯・記・登・継・権・義・務・却・該,
+given in 「」 in this prompt verbatim — do not paraphrase, translate, summarize, shorten, or substitute any characters, and do
+not add any text that is not given in this prompt. Pay special attention to the kanji 誤・訂・錯・記・登・継・権・義・務・却・該,
 which have visually similar Simplified Chinese counterparts — always draw the standard Japanese form.
 
 DIAGRAM TEXT RULE (critical): the only text allowed inside the diagram is the specified words (絵の中に入れる文字は、
 指定した語だけ). This is an instruction, never text to draw. Inside boxes, diamonds, arrows, papers and icons, render
-ONLY the words written in 「」 below, each one large, clear and exactly as written. Do not invent labels.
+ONLY the words written in 「」 in this prompt, each one large, clear and exactly as written. Do not invent labels.
 
 BACKGROUND REQUIREMENT: the whole canvas has an opaque, plain cream background (#F7F3EE). No transparency, no
 checkerboard, no photo or textured background.
