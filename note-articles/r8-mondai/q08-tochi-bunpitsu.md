@@ -449,7 +449,7 @@ characters):
 
 --- FOOTER ---
 Small footnote text (bottom of panel, small font, verbatim):
-不動産登記法21条・30条・39条・40条、不動産登記規則16条・104条
+不動産登記法21条・30条・39条・40条、不動産登記規則16条・104条、民法251条・252条
 
 Final check before rendering: scan every kanji glyph and confirm it is
 standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional
