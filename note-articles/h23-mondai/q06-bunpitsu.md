@@ -261,8 +261,8 @@ quick-reference conclusion poster.
 DIAGRAM-GUIDE REQUIREMENT (critical): Each panel's purpose is to show the
 reader exactly what diagram they should draw on scratch paper while
 reading this type of problem, AND the order in which they should check
-conditions to get there — a fraction icon 2/3 crossed out over a
-condominium building for the nonexistent-rule trap in ア, a deeming-
+conditions to get there — a head-count 2/3 crossed out next to a
+持分の価格の過半数 pie chart over a condominium site for ア, a deeming-
 effect gold arrow turning a split-off plot into 規約敷地 without any
 attached document for イ, a split land plot showing 職権分筆 on one
 side and a separate 地目変更 filing with a 1か月 calendar on the other
@@ -436,8 +436,9 @@ characters):
 
 --- FOOTER ---
 Small footnote text (bottom of panel, small font, verbatim):
-不動産登記法37条1項・39条1項・2項、建物の区分所有等に関する法律5条2
-項・22条1項、不動産登記事務取扱手続準則72条1項に基づく整理です。
+不動産登記法37条1項・39条1項・2項、民法251条1項・252条1項、建物の区分
+所有等に関する法律5条2項・22条1項、不動産登記事務取扱手続準則72条1項に基
+づく整理です。
 
 Final check before rendering: scan every kanji glyph and confirm it is
 standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional
