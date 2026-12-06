@@ -178,14 +178,15 @@ Subtitle (smaller, centered, 1行):
 --- CARD 1 ---
 Badge: a filled green circle containing the number 1.
 Heading (bold, ONE line, ~20 characters or fewer):
-3分の2以上で分筆できる規定なし
+敷地の分筆は持分の価格の過半数
 Illustration: A condominium building icon with several resident
-characters, a fraction icon 2/3 floating above with a red X stamp over
-it, next to a small land plot icon labeled 敷地権付き土地 (do NOT draw a
-padlock icon, and do NOT add any other fraction, vote count, or majority
-label).
+characters standing on a small land plot icon labeled 敷地権付き土地. On the
+left, a fraction icon 2/3 next to a head-count of people, with a red X stamp
+over it. On the right, a pie chart of land shares where more than half is
+shaded, with a green checkmark and the label 持分の価格の過半数 (do NOT draw
+a padlock icon, and do NOT add any other fraction or number).
 Conclusion tag (green banner below the illustration, 5-15 characters):
-そんな規定はない
+人数の3分の2ではない
 
 --- CARD 2 ---
 Badge: a filled green circle containing the number 2.
@@ -333,19 +334,21 @@ Subtitle (smaller, centered, 1行):
 --- PANEL 1（ア） ---
 Badge: a filled circle in green containing the number 1.
 Heading (bold, ONE line):
-3分の2以上で分筆できる規定はない
-Diagram: A condominium building icon with several resident characters, a
-fraction icon 2/3 floating above with a red ✕ stamp over it, next to a
-land plot icon labeled 敷地権付き土地 (no padlock icon, and no other
-fraction, vote count, or majority label), showing that no rule decides
-the split by a share of the unit owners.
+敷地の分筆は持分の価格の過半数で申請
+Diagram: A condominium building icon with several resident characters on a
+land plot icon labeled 敷地権付き土地. Left: a fraction icon 2/3 next to a
+head-count of people, with a red ✕ stamp over it (label: 人数の3分の2).
+Right: a pie chart of land shares where more than half is shaded, with a
+green checkmark (label: 持分の価格の過半数), and an application form whose
+applicant box shows only the owners in the shaded part (no padlock icon,
+and no other fraction or number).
 着眼点 callout (1-2 sentences, verbatim, must state the checking order):
-まず、この肢が挙げる「区分建物の所有権の登記名義人の3分の2以上の者の申
-請」という基準が、実際に条文や規則に定められているかどうかを確認しま
-す。そのような基準を定めた規定は存在しないと判断します。
+まず、肢の「3分の2以上の者の申請」という基準が条文や規則にあるかを確認
+し、次に共有の土地の分筆の決まり（持分の価格の過半数）と比べます。人数の
+3分の2で決める規定はありません。
 Conclusion tag (a short colored banner/pill, green, 5-15 Japanese
 characters):
-そんな規定はない
+人数の3分の2ではない
 
 --- PANEL 2（イ） ---
 Badge: a filled circle in green containing the number 2.

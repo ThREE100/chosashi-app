@@ -271,7 +271,7 @@ H25,Q09,河川管理者は本人に代わり分筆できる,5,1,プロンプト�
 H25,Q10,仮換地上の建物は底地の地番で登記,5,1,プロンプト作成済み,,note-articles/h25-mondai/q10-tatemono-shozai.md
 H25,Q11,家屋番号の更正登記という制度はない,5,1,プロンプト作成済み,,note-articles/h25-mondai/q11-kaokubangou.md
 H25,Q12,「多目的ビル」という種類は存在しない,5,1,プロンプト作成済み,,note-articles/h25-mondai/q12-tatemono-shurui-kouzou.md
-H25,Q13,吹抜け部分はどの階の床面積にもならない,5,1,プロンプト作成済み,,note-articles/h25-mondai/q13-yukamenseki.md
+H25,Q13,吹抜け部分は上階の床面積にならない,5,1,プロンプト作成済み,,note-articles/h25-mondai/q13-yukamenseki.md
 H25,Q14,法定代理人の戸籍謄本も「3か月以内」が必要,5,1,プロンプト作成済み,,note-articles/h25-mondai/q14-tenpu-jouhou.md
 H25,Q15,遺産分割協議書だけは原本還付の簡略化対象外,5,1,プロンプト作成済み,,note-articles/h25-mondai/q15-souzoku-hyouji-touki.md
 H25,Q16,一人が申請すれば他の区分所有者は不要,5,1,プロンプト作成済み,,note-articles/h25-mondai/q16-kubun-tatemono-henkou.md
