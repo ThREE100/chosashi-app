@@ -2,7 +2,7 @@
 
 各ファイルに、noteタイトルと、ChatGPTに貼る見出し画像のプロンプト（女性のMC1人だけ・左上に番号バッジ）が入っている。本文は `out/` のHTML（または画像にしたもの）を貼る。キャラクターシート MC-01〜MC-04 の4枚を添付して使う。
 
-noteに投稿済みの分（第1日〜第37日）は `posted/` に移してある。
+noteに投稿済みの分（第1日〜第40日）は `posted/` に移してある。
 
 | 番号 | noteタイトル | ファイル | 本文の元 |
 |---|---|---|---|
@@ -80,12 +80,12 @@ noteに投稿済みの分（第1日〜第37日）は `posted/` に移してあ�
 | Day036-PM | 【土地家屋調査士試験】Day036-PM_毎日これだけ ｜記述式演習 | `posted/day036-pm.md` | `out/day036-pm.html`・`-ans.html` |
 | Day037-AM | 【土地家屋調査士試験】Day037-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `posted/day037-am.md` | `out/day037-am.html`・`-ans.html` |
 | Day037-PM | 【土地家屋調査士試験】Day037-PM_毎日これだけ ｜記述式演習 | `posted/day037-pm.md` | `out/day037-pm.html`・`-ans.html` |
-| Day038-AM | 【土地家屋調査士試験】Day038-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `day038-am.md` | `out/day038-am.html`・`-ans.html` |
-| Day038-PM | 【土地家屋調査士試験】Day038-PM_毎日これだけ ｜記述式演習 | `day038-pm.md` | `out/day038-pm.html`・`-ans.html` |
-| Day039-AM | 【土地家屋調査士試験】Day039-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `day039-am.md` | `out/day039-am.html`・`-ans.html` |
-| Day039-PM | 【土地家屋調査士試験】Day039-PM_毎日これだけ ｜記述式演習 | `day039-pm.md` | `out/day039-pm.html`・`-ans.html` |
-| Day040-AM | 【土地家屋調査士試験】Day040-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `day040-am.md` | `out/day040-am.html`・`-ans.html` |
-| Day040-PM | 【土地家屋調査士試験】Day040-PM_毎日これだけ ｜記述式演習 | `day040-pm.md` | `out/day040-pm.html`・`-ans.html` |
+| Day038-AM | 【土地家屋調査士試験】Day038-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `posted/day038-am.md` | `out/day038-am.html`・`-ans.html` |
+| Day038-PM | 【土地家屋調査士試験】Day038-PM_毎日これだけ ｜記述式演習 | `posted/day038-pm.md` | `out/day038-pm.html`・`-ans.html` |
+| Day039-AM | 【土地家屋調査士試験】Day039-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `posted/day039-am.md` | `out/day039-am.html`・`-ans.html` |
+| Day039-PM | 【土地家屋調査士試験】Day039-PM_毎日これだけ ｜記述式演習 | `posted/day039-pm.md` | `out/day039-pm.html`・`-ans.html` |
+| Day040-AM | 【土地家屋調査士試験】Day040-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `posted/day040-am.md` | `out/day040-am.html`・`-ans.html` |
+| Day040-PM | 【土地家屋調査士試験】Day040-PM_毎日これだけ ｜記述式演習 | `posted/day040-pm.md` | `out/day040-pm.html`・`-ans.html` |
 | Day041-AM | 【土地家屋調査士試験】Day041-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `day041-am.md` | `out/day041-am.html`・`-ans.html` |
 | Day041-PM | 【土地家屋調査士試験】Day041-PM_毎日これだけ ｜記述式演習 | `day041-pm.md` | `out/day041-pm.html`・`-ans.html` |
 | Day042-AM | 【土地家屋調査士試験】Day042-AM_毎朝10分ドリル ｜択一＋条文の空欄補充 | `day042-am.md` | `out/day042-am.html`・`-ans.html` |

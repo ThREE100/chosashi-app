@@ -163,7 +163,7 @@ def index():
     """note/README.md（タイトル・ファイルの一覧）を作り直す。"""
     rows = ['# note投稿の一覧（タイトルと見出し画像プロンプト）', '',
             '各ファイルに、noteタイトルと、ChatGPTに貼る見出し画像のプロンプト（女性のMC1人だけ・左上に番号バッジ）が入っている。本文は `out/` のHTML（または画像にしたもの）を貼る。キャラクターシート MC-01〜MC-04 の4枚を添付して使う。', '',
-            'noteに投稿済みの分（第1日〜第37日）は `posted/` に移してある。', '',
+            'noteに投稿済みの分（第1日〜第40日）は `posted/` に移してある。', '',
             '| 番号 | noteタイトル | ファイル | 本文の元 |', '|---|---|---|---|']
     files = glob.glob(os.path.join(OUT, 'day*.md')) + glob.glob(os.path.join(OUT, 'posted', 'day*.md'))
     for f in sorted(files, key=os.path.basename):
