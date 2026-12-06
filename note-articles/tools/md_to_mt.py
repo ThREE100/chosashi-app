@@ -235,7 +235,9 @@ def parse_article(md_text):
     if headline_match:
         body_parts.append("<h3>見出し画像用フレーズ</h3>")
         items = []
-        for l in headline_match.group(1).strip().splitlines():
+        # 次の「## 」の節（見出し画像プロンプトなど）で止める。止めないと、後ろの節の「- 」の行まで拾ってしまう
+        headline_body = re.split(r"^##\s", headline_match.group(1), maxsplit=1, flags=re.M)[0]
+        for l in headline_body.strip().splitlines():
             l = l.strip()
             if l.startswith("- "):
                 items.append(f"<li>{inline_md_to_html(l[2:].strip())}</li>")

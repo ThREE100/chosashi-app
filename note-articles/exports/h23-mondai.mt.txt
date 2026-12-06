@@ -1245,11 +1245,6 @@ BODY:
 <li>自分が関わった事件は、法人を辞めても相手方を受けられない</li>
 <li>正式に受任してなくても、相談に乗った事件は制限の対象なんです</li>
 <li>使用人が関わってる事件は、法人も同意があっても受けられないんです</li>
-<li>ROOT diamond (top center): 新たに受任しようとしている者は個人の調査士</li>
-<li>LEFT side, second diamond: その個人は法人の業務範囲に属する仕事を自己</li>
-<li>LEFT side, third diamond: 受任しようとする事件は自らが関与した事件そ</li>
-<li>RIGHT side, second diamond: 法人側は、相手方のAから先に何を受けている</li>
-<li>The five leaves, each a rounded box carrying a filled circle badge with</li>
 </ul>
 -----
 --------

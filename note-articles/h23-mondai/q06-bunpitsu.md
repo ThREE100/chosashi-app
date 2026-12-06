@@ -109,70 +109,74 @@
 
 ## 見出し画像プロンプト
 
-見出し画像は、年度別の解説記事と同じく女性のMCキャラクター1人だけを使います（トリ先生・藍子は入れません）。ChatGPTに基準画像（キャラクターシート_MC-01〜MC-04の4枚）を添付し、下のコードブロックを貼ります。タイトルの文字は結論を書かず、問いかけにしています（2026-12-07追加。画像は生成していません）。
+見出し画像は、これまでの平成23年度の見出し画像と同じ画風・構成（左に結論のタイトル、その下に左から右へ3つの場面、最下部に結論の帯、右にMCが座る）で、要点を描写します。女性のMCキャラクター1人だけを使います（トリ先生・藍子は入れません）。ChatGPTに、基準画像（キャラクターシート_MC-01〜MC-04の4枚）と、画風の見本として以前の見出し画像 `header/H23_Q06_header_kyuu.png` を添付し、下のコードブロックを貼ります。以前の見出し画像にあった「原則として制限」は、法令で確かめられず本文から削った内容なので、新しい見出しには入れません（2026-12-07、ユーザー指示で作り直し。画像は生成していません）。
 
 ### note用（1280×670）
 
 ```text
-Create a note.com article header image (eyecatch thumbnail), 1280x670px
-(1.91:1 landscape aspect ratio).
+Create a note.com article header image (eyecatch thumbnail), EXACTLY 1280x670 pixels (1.91:1 landscape).
 
-STYLE: soft Japanese watercolor-like illustration with a bright pastel sky (light blue, cream, and pale yellow), gentle clouds, clean outlines, consistent with the note.com explainer-column header images of the same series. Keep exactly the same overall layout: the title block at the top center, the single character at the bottom center, and topic scenes fading softly into the left and right edges.
-Fill the whole canvas with the pastel sky and soft clouds.
+STYLE (critical): keep exactly the same art style and composition as the attached reference header image (the previous version of this header for 平成23年度 第6問): a plain warm cream background, clean flat isometric infographic icons on the left two thirds, a semi-realistic anime-style MC character on the right third, navy (#1F3A7A), red (#C8432F) and green (#2E7D32) as the only accent colors, rounded label boxes, bold Japanese gothic lettering. Only the words and the panel contents change; follow the layout below.
 
-CHARACTERS (critical): this header image features ONE character only: the main character (MC) shown in the attached character-specification images (キャラクターシート_MC-01, MC-02, MC-03, MC-04). Do NOT draw トリ先生 (the bird teacher), 藍子, or any other character, person, or animal besides this one MC character. Follow the attached MC character sheets exactly and do not redesign her: copy her face, hairstyle, hair color, outfit, and proportions from the sheets, and do not invent or change any of them. Place her at the bottom center. POSE IS NOT FIXED: do not copy any pose from the attached images or from earlier header images; let her take a free, natural pose of your own choosing that fits the topic and suits her (for example standing, sitting, leaning, gesturing, or holding a small prop), and choose a different pose each time this image is generated. Keep her fully visible, with her face clear of the title text, and keep her hairstyle exactly as in the attached images. Keep her human anatomy strictly correct: exactly one head, one torso, two arms (one left, one right) and two hands in total, each hand with exactly five fingers; never draw extra arms, hands, or fingers, floating or duplicated hands, arms not growing from the shoulders, or fused hands; check that every shoulder, elbow, and wrist connects naturally.
+LAYOUT (critical):
+- Left two thirds of the canvas: the title block, a thin navy horizontal rule under it, three panels in a row, and one bottom banner.
+- Right third: the MC character, seated, from head to knees, slightly overlapping the right edge of the panels but never covering any text.
+- Margins: keep every text at least 40 px from the canvas edges.
 
-CRITICAL TEXT REQUIREMENT: All text must be rendered in standard Japanese only, using hiragana, katakana, Jōyō (regular Japanese) kanji, and no Latin letters anywhere in the image. The only digits allowed are the half-width Arabic digits that appear inside the subtitle string (the year and the question number), written exactly as given; no other digit anywhere. Do NOT use Simplified Chinese characters or Traditional Chinese characters; every glyph must match the standard Japanese Jōyō form exactly. Do NOT render any other non-Japanese script, and no stray or decorative glyphs of any kind, even as small background or texture elements. Reproduce the exact text strings given below verbatim; do not paraphrase, translate, summarize, or substitute any characters. Within this English prompt text, use half-width parentheses ( ) consistently.
+TITLE (top left, two lines, very large heavy rounded Japanese gothic, navy, left-aligned, no box behind it):
+Line 1: 「敷地の分筆は」
+Line 2: 「持分の価格の過半数」
+Under the title, a thin navy horizontal rule spanning the left two thirds.
 
-BACKGROUND REQUIREMENT (critical): The entire canvas must be fully opaque from edge to edge. Do NOT generate a transparent or alpha-channel background under any circumstances, even if the output file format supports transparency. Fill the full canvas, including every corner and margin, with the opaque background described above. There must be no checkerboard pattern, no partially transparent area, and no unpainted canvas edge anywhere in the final image.
+PANELS (left to right, joined by a thin dotted arrow from each panel to the next; each panel has a small rounded label box on top with white bold text):
+  Panel 1 — label box in navy: 「マンション敷地」. Illustration: an isometric mid-rise condominium building with a few trees standing on a land plot outlined in navy, and a red dashed split line crossing the plot (the split itself is fine: NO red cross on this panel).
+  Panel 2 — label box in red: 「人数の3分の2」. Illustration: three round person icons in a row (two blue, one grey), and below them a red rubber-stamp style box with the text 「基準ではない」.
+  Panel 3 — label box in green: 「持分の価格の過半数」. Illustration: a simple pie chart of land shares in which a little more than half is shaded green, with a large green check mark beside it, and below it a green downward arrow pointing to a green rounded box with the text 「申請できる」.
 
-TEXT (reproduce verbatim, nothing else): a large, bold, rounded Japanese title in two lines at the top center, over a soft white cloud-shaped glow so it reads clearly. Line 1 is dark navy with a pale yellow marker stroke behind it:
-マンションの敷地の分筆、
-Line 2 is larger and red-orange:
-人数で決まる？
-Below the title, a light blue rounded pill-shaped subtitle band with navy text:
-平成23年度　第6問　分筆
-Do not write any other text anywhere in the image: no captions, no labels, no signs with letters, no watermark, no panel numbers.
+BOTTOM BANNER: a full-width rounded rectangle with a thin navy outline under the panels, with a navy circle check-mark icon on the left and the text in bold navy: 「人数ではなく、持分で数える」.
 
-TOPIC SCENES (illustration only, no text on any object; keep them soft and slightly faded so they never compete with the title or the character):
-Left side: a small condominium building standing on a land plot that is being split into two by a dotted line, no text
-Right side: a simple pie chart of land shares with a little more than half softly shaded, next to a small group of figures, no text
+CHARACTER (critical): ONE character only: the main character (MC) shown in the attached character sheets (キャラクターシート_MC-01, MC-02, MC-03, MC-04). Do NOT draw トリ先生, 藍子, or any other person or animal; the small person icons in the middle panel are simple flat pictograms, not characters. Copy her face, long wavy dark-brown hair, light blue striped blouse, navy skirt and proportions exactly from the sheets; do not redesign her. Draw her in the same semi-realistic anime illustration style as the attached reference header image (the previous version of this header), seated on a simple wooden stool, holding a site-plan sheet (a condominium on a plot with a dashed split line, no text on the sheet) on her lap with one hand, and raising the other hand with an open palm toward the panels as if presenting them; a gentle smile. Keep her human anatomy strictly correct: exactly one head, two arms, two hands, five fingers on each hand, no extra or floating hands.
 
-LAYOUT: keep a clear, uncluttered zone behind the title and subtitle. Keep the character and the title away from the extreme edges so the image survives center cropping. Do not draw any flowchart, diamond, arrow between boxes, or check mark or cross mark.
+CRITICAL TEXT REQUIREMENT: All text must be rendered in standard Japanese only, using hiragana, katakana and Jōyō (regular Japanese) kanji, and no Latin letters anywhere in the image. The only digits allowed are the half-width digits 3 and 2 inside the label 「人数の3分の2」, written exactly as given; no other digit anywhere. Do NOT use Simplified Chinese characters or Traditional Chinese characters; every glyph must match the standard Japanese Jōyō form exactly. Do NOT render any other non-Japanese script, and no stray or decorative glyphs of any kind, even as small background or texture elements. Reproduce the exact text strings given in 「」 verbatim; do not paraphrase, translate, summarize, shorten or substitute any characters, and do not add any text that is not given in this prompt.
 
-Final check before rendering: confirm the image is exactly 1280x670 landscape; confirm the only text in the whole image is the two title lines and the subtitle, reproduced exactly as written (cartoon expression marks such as ！ and ？ beside the characters' faces are decoration, are allowed, and are not extra text); scan every kanji glyph and confirm it is the standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional Chinese, paying special attention to the kanji 敷、地、分、筆、人、数、決、平、成、年、度、第、問; if any character renders as a Chinese variant, redraw it in the correct Japanese form; confirm the MC character is the only character in the image (no トリ先生, no 藍子), that she matches the attached MC character sheets, and that she keeps the same hairstyle; and confirm the entire canvas, edge to edge, is filled with a fully opaque background with no transparency or alpha channel anywhere. Never delete, redo, or regenerate anything because of an expression mark or a symbol beside a character; deliver the first image as it is.
+BACKGROUND REQUIREMENT (critical): The entire canvas must be fully opaque from edge to edge, filled with the plain warm cream background. No transparency, no alpha channel, no checkerboard pattern and no unpainted canvas edge.
+
+Final check before rendering: confirm the image is exactly 1280x670; confirm the only text in the whole image is the two title lines, the three panel labels 「マンション敷地」「人数の3分の2」「持分の価格の過半数」, 「基準ではない」, 「申請できる」 and the banner 「人数ではなく、持分で数える」, reproduced exactly; confirm there is no other text such as 「原則として制限」 or 「根拠なし」 or any year or question number; scan every kanji (敷、地、分、筆、持、価、格、過、半、数、人、基、準、申、請、数) and confirm the standard Japanese form; confirm the MC is the only character and matches the attached sheets; confirm the canvas is fully opaque.
 ```
 
 ### Instagram用（3:4・1080×1440）
 
 ```text
 Create an Instagram feed header image, EXACTLY 1080x1440 pixels, portrait 3:4 (NOT 9:16, NOT landscape).
-INSTAGRAM FORMAT (critical): keep the title, the subtitle and the character inside a safe margin of 54 px on the left and right and 72 px at the top and bottom. Put the title block in the upper part, the character in the lower middle, and the topic scenes softly at the left and right below the title. Do NOT draw any account name, URL, hashtag, logo, watermark or call-to-action text such as noteへ.
 
-STYLE: soft Japanese watercolor-like illustration with a bright pastel sky (light blue, cream, and pale yellow), gentle clouds, clean outlines, consistent with the note.com explainer-column header images of the same series. Keep exactly the same overall layout: the title block at the top center, the single character at the bottom center, and topic scenes fading softly into the left and right edges.
-Fill the whole canvas with the pastel sky and soft clouds.
+STYLE (critical): keep exactly the same art style as the attached reference header image (the previous note header for 平成23年度 第6問): a plain warm cream background, clean flat isometric infographic icons, a semi-realistic anime-style MC character, navy (#1F3A7A), red (#C8432F) and green (#2E7D32) as the only accent colors, rounded label boxes, bold Japanese gothic lettering. Only the layout is rearranged for the 3:4 canvas as described below.
 
-CHARACTERS (critical): this header image features ONE character only: the main character (MC) shown in the attached character-specification images (キャラクターシート_MC-01, MC-02, MC-03, MC-04). Do NOT draw トリ先生 (the bird teacher), 藍子, or any other character, person, or animal besides this one MC character. Follow the attached MC character sheets exactly and do not redesign her: copy her face, hairstyle, hair color, outfit, and proportions from the sheets, and do not invent or change any of them. Place her at the bottom center. POSE IS NOT FIXED: do not copy any pose from the attached images or from earlier header images; let her take a free, natural pose of your own choosing that fits the topic and suits her (for example standing, sitting, leaning, gesturing, or holding a small prop), and choose a different pose each time this image is generated. Keep her fully visible, with her face clear of the title text, and keep her hairstyle exactly as in the attached images. Keep her human anatomy strictly correct: exactly one head, one torso, two arms (one left, one right) and two hands in total, each hand with exactly five fingers; never draw extra arms, hands, or fingers, floating or duplicated hands, arms not growing from the shoulders, or fused hands; check that every shoulder, elbow, and wrist connects naturally.
+LAYOUT (critical, 3:4):
+- Safe area: keep every text and the character inside a margin of 54 px on the left and right and 72 px at the top and bottom.
+- Top: the title block (two lines, centred), a thin navy horizontal rule under it.
+- Middle: the three panels in one row across the full width (each about one third of the width).
+- Below the panels: the bottom banner, full width.
+- Bottom: the MC character, seated, from head to knees, centred in the lower part, never covering any text.
+- Do NOT draw any account name, URL, hashtag, logo, watermark or call-to-action text such as 「noteへ」.
 
-CRITICAL TEXT REQUIREMENT: All text must be rendered in standard Japanese only, using hiragana, katakana, Jōyō (regular Japanese) kanji, and no Latin letters anywhere in the image. The only digits allowed are the half-width Arabic digits that appear inside the subtitle string (the year and the question number), written exactly as given; no other digit anywhere. Do NOT use Simplified Chinese characters or Traditional Chinese characters; every glyph must match the standard Japanese Jōyō form exactly. Do NOT render any other non-Japanese script, and no stray or decorative glyphs of any kind, even as small background or texture elements. Reproduce the exact text strings given below verbatim; do not paraphrase, translate, summarize, or substitute any characters. Within this English prompt text, use half-width parentheses ( ) consistently.
+TITLE (two lines, very large heavy rounded Japanese gothic, navy, centred, no box behind it):
+Line 1: 「敷地の分筆は」
+Line 2: 「持分の価格の過半数」
 
-BACKGROUND REQUIREMENT (critical): The entire canvas must be fully opaque from edge to edge. Do NOT generate a transparent or alpha-channel background under any circumstances, even if the output file format supports transparency. Fill the full canvas, including every corner and margin, with the opaque background described above. There must be no checkerboard pattern, no partially transparent area, and no unpainted canvas edge anywhere in the final image.
+PANELS (left to right, joined by a thin dotted arrow from each panel to the next; each panel has a small rounded label box on top with white bold text):
+  Panel 1 — label box in navy: 「マンション敷地」. Illustration: an isometric mid-rise condominium building with a few trees standing on a land plot outlined in navy, and a red dashed split line crossing the plot (the split itself is fine: NO red cross on this panel).
+  Panel 2 — label box in red: 「人数の3分の2」. Illustration: three round person icons in a row (two blue, one grey), and below them a red rubber-stamp style box with the text 「基準ではない」.
+  Panel 3 — label box in green: 「持分の価格の過半数」. Illustration: a simple pie chart of land shares in which a little more than half is shaded green, with a large green check mark beside it, and below it a green downward arrow pointing to a green rounded box with the text 「申請できる」.
 
-TEXT (reproduce verbatim, nothing else): a large, bold, rounded Japanese title in two lines at the top center, over a soft white cloud-shaped glow so it reads clearly. Line 1 is dark navy with a pale yellow marker stroke behind it:
-マンションの敷地の分筆、
-Line 2 is larger and red-orange:
-人数で決まる？
-Below the title, a light blue rounded pill-shaped subtitle band with navy text:
-平成23年度　第6問　分筆
-Do not write any other text anywhere in the image: no captions, no labels, no signs with letters, no watermark, no panel numbers.
+BOTTOM BANNER: a full-width rounded rectangle with a thin navy outline under the panels, with a navy circle check-mark icon on the left and the text in bold navy: 「人数ではなく、持分で数える」.
 
-TOPIC SCENES (illustration only, no text on any object; keep them soft and slightly faded so they never compete with the title or the character):
-Left side: a small condominium building standing on a land plot that is being split into two by a dotted line, no text
-Right side: a simple pie chart of land shares with a little more than half softly shaded, next to a small group of figures, no text
+CHARACTER (critical): ONE character only: the main character (MC) shown in the attached character sheets (キャラクターシート_MC-01, MC-02, MC-03, MC-04). Do NOT draw トリ先生, 藍子, or any other person or animal; the small person icons in the middle panel are simple flat pictograms, not characters. Copy her face, long wavy dark-brown hair, light blue striped blouse, navy skirt and proportions exactly from the sheets; do not redesign her. Draw her in the same semi-realistic anime illustration style as the attached reference header image (the previous version of this header), seated on a simple wooden stool, holding a site-plan sheet (a condominium on a plot with a dashed split line, no text on the sheet) on her lap with one hand, and raising the other hand with an open palm toward the panels as if presenting them; a gentle smile. Keep her human anatomy strictly correct: exactly one head, two arms, two hands, five fingers on each hand, no extra or floating hands.
 
-LAYOUT: keep a clear, uncluttered zone behind the title and subtitle. Keep the character and the title away from the edges so the image survives the 3:4 grid thumbnail. Do not draw any flowchart, diamond, arrow between boxes, or check mark or cross mark.
+CRITICAL TEXT REQUIREMENT: All text must be rendered in standard Japanese only, using hiragana, katakana and Jōyō (regular Japanese) kanji, and no Latin letters anywhere in the image. The only digits allowed are the half-width digits 3 and 2 inside the label 「人数の3分の2」, written exactly as given; no other digit anywhere. Do NOT use Simplified Chinese characters or Traditional Chinese characters; every glyph must match the standard Japanese Jōyō form exactly. Do NOT render any other non-Japanese script, and no stray or decorative glyphs of any kind, even as small background or texture elements. Reproduce the exact text strings given in 「」 verbatim; do not paraphrase, translate, summarize, shorten or substitute any characters, and do not add any text that is not given in this prompt.
 
-Final check before rendering: confirm the image is exactly 1080x1440 portrait (3:4), with everything important inside the 54 px / 72 px safe margins; confirm the only text in the whole image is the two title lines and the subtitle, reproduced exactly as written (cartoon expression marks such as ！ and ？ beside the characters' faces are decoration, are allowed, and are not extra text); scan every kanji glyph and confirm it is the standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional Chinese, paying special attention to the kanji 敷、地、分、筆、人、数、決、平、成、年、度、第、問; if any character renders as a Chinese variant, redraw it in the correct Japanese form; confirm the MC character is the only character in the image (no トリ先生, no 藍子), that she matches the attached MC character sheets, and that she keeps the same hairstyle; and confirm the entire canvas, edge to edge, is filled with a fully opaque background with no transparency or alpha channel anywhere. Never delete, redo, or regenerate anything because of an expression mark or a symbol beside a character; deliver the first image as it is.
+BACKGROUND REQUIREMENT (critical): The entire canvas must be fully opaque from edge to edge, filled with the plain warm cream background. No transparency, no alpha channel, no checkerboard pattern and no unpainted canvas edge.
+
+Final check before rendering: confirm the image is exactly 1080x1440 (3:4) with everything inside the 54 px / 72 px safe margins; confirm the only text in the whole image is the two title lines, the three panel labels 「マンション敷地」「人数の3分の2」「持分の価格の過半数」, 「基準ではない」, 「申請できる」 and the banner 「人数ではなく、持分で数える」, reproduced exactly; confirm there is no other text such as 「原則として制限」 or 「根拠なし」 or any year or question number, and no account name or hashtag; scan every kanji (敷、地、分、筆、持、価、格、過、半、数、人、基、準、申、請、数) and confirm the standard Japanese form; confirm the MC is the only character and matches the attached sheets; confirm the canvas is fully opaque.
 ```
 
 ---
