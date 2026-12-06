@@ -148,6 +148,9 @@ def build(day):
 元：{body}
 """
         fn = os.path.join(OUT, f'day{day:03d}-{ampm.lower()}.md')   # ファイル名は小文字のまま
+        posted = os.path.join(OUT, 'posted', os.path.basename(fn))
+        if os.path.exists(posted):   # 投稿済みの分は note/posted/ に移してある
+            fn = posted
         open(fn, 'w', encoding='utf-8').write(md)
         items.append(fn)
         # 簡易チェック：番号のバッジ以外に英数字が画像の文字に入っていない
@@ -160,13 +163,15 @@ def index():
     """note/README.md（タイトル・ファイルの一覧）を作り直す。"""
     rows = ['# note投稿の一覧（タイトルと見出し画像プロンプト）', '',
             '各ファイルに、noteタイトルと、ChatGPTに貼る見出し画像のプロンプト（女性のMC1人だけ・左上に番号バッジ）が入っている。本文は `out/` のHTML（または画像にしたもの）を貼る。キャラクターシート MC-01〜MC-04 の4枚を添付して使う。', '',
+            'noteに投稿済みの分（第1日〜第37日）は `posted/` に移してある。', '',
             '| 番号 | noteタイトル | ファイル | 本文の元 |', '|---|---|---|---|']
-    for f in sorted(glob.glob(os.path.join(OUT, 'day*.md'))):
+    files = glob.glob(os.path.join(OUT, 'day*.md')) + glob.glob(os.path.join(OUT, 'posted', 'day*.md'))
+    for f in sorted(files, key=os.path.basename):
         t = open(f, encoding='utf-8').read().split('\n')
         title = t[4]
         m = re.search(r'Day(\d{3})-(AM|PM)', title)
         n = int(m.group(1))
-        rows.append(f"| Day{m.group(1)}-{m.group(2)} | {title} | `{os.path.basename(f)}` | `out/day{n:03d}-{m.group(2).lower()}.html`・`-ans.html` |")
+        rows.append(f"| Day{m.group(1)}-{m.group(2)} | {title} | `{os.path.relpath(f, OUT)}` | `out/day{n:03d}-{m.group(2).lower()}.html`・`-ans.html` |")
     open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
 
 
