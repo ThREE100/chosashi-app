@@ -90,6 +90,8 @@ def build(n):
         for i, nb in enumerate(d['notebooks'], 1):
             o += [f"### 画像{i}：{nb['name']}", '', '```text', tpl.notebook(**nb['args']), '```', '']
     out_dir = HERE
+    if os.path.exists(os.path.join(HERE, 'posted', f'day{n:03d}-am-kaisetsu.md')):
+        out_dir = os.path.join(HERE, 'posted')   # noteに投稿済みの分は posted/ に移してある
     open(os.path.join(out_dir, f'day{n:03d}-am-kaisetsu.md'), 'w', encoding='utf-8').write(tables_to_bullets('\n'.join(o)).rstrip('\n') + '\n')
     print('wrote', n)
 

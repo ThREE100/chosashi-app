@@ -6,7 +6,7 @@
 
 ## 置き方
 
-- 記事：`day{NNN}-am-kaisetsu.md`（例：`day004-am-kaisetsu.md`）。
+- 記事：`day{NNN}-am-kaisetsu.md`（例：`day004-am-kaisetsu.md`）。noteに投稿済みの分（第1日〜第34日）は `posted/` に移してある（`build_kaisetsu.py` は、すでに `posted/` にある日をそこへ書き直す）。
 - 出題行は「**出題：毎日ドリル　第N日（朝）　択一**」。ドリルはオリジナル問題なので、年度・午前午後の部は書かない。noteの引用の出典欄は空欄にする。
 - 画像の生成はユーザーが行う。ここに置くのはプロンプトまで。
 

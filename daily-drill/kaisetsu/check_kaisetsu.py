@@ -14,7 +14,7 @@ def bad(f, m):
     print(f'NG {os.path.basename(f)}: {m}')
 
 
-for f in sorted(glob.glob(os.path.join(HERE, 'day*-kaisetsu.md'))):
+for f in sorted(glob.glob(os.path.join(HERE, 'day*-kaisetsu.md')) + glob.glob(os.path.join(HERE, 'posted', 'day*-kaisetsu.md')), key=os.path.basename):
     s = open(f, encoding='utf-8').read()
     lines = s.split('\n')
     t = lines[0]

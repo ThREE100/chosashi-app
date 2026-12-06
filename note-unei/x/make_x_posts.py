@@ -50,6 +50,8 @@ def answer_of(prob):
 
 def kaisetsu_info(day):
     path = os.path.join(KAI, f'day{day:03d}-am-kaisetsu.md')
+    if not os.path.exists(path):   # noteに投稿済みの分は posted/ に移してある
+        path = os.path.join(KAI, 'posted', f'day{day:03d}-am-kaisetsu.md')
     if not os.path.exists(path):
         return None, None
     text = open(path, encoding='utf-8').read()

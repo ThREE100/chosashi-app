@@ -1,5 +1,5 @@
 """毎日ドリル 第5日（朝）択一（AM-005：分筆・合筆の申請人と職権、分筆に伴う権利の消滅）の学習まんがの台本。
-肢の文・正誤・根拠は morning/problems/AM-005.json から（ここに書き写さない）。解説は kaisetsu/day005-am-kaisetsu.md と同じ結論。"""
+肢の文・正誤・根拠は morning/problems/AM-005.json から（ここに書き写さない）。解説は kaisetsu/posted/day005-am-kaisetsu.md と同じ結論。"""
 from manga_kata import S, T, tobira, tsumazuki, zukai, quiz
 from common import kotae
 

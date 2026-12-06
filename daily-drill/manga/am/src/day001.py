@@ -1,5 +1,5 @@
 """毎日ドリル 第1日（朝）択一（AM-001：地図・建物所在図・地図に準ずる図面〈法第14条〉）の学習まんがの台本。
-肢の文・正誤・根拠は morning/problems/AM-001.json から（ここに書き写さない）。解説は kaisetsu/day001-am-kaisetsu.md と同じ結論。"""
+肢の文・正誤・根拠は morning/problems/AM-001.json から（ここに書き写さない）。解説は kaisetsu/posted/day001-am-kaisetsu.md と同じ結論。"""
 from manga_kata import S, T, tobira, tsumazuki, zukai, quiz
 from common import kotae
 
