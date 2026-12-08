@@ -184,6 +184,10 @@ def shi_cell(r):
     return r['shi'] or '（書かれていない）'
 
 
+SUFFIX = ''
+CONCL_MODE = 'A'   # 誤りの肢の結論の箱。A＝ひっかけの型だけ1行、B＝ずれた枠・型・「この肢は誤り」の3行（比較中）
+
+
 def conclusion(c):
     """結論の箱の行。正しい肢は出さない（[]）。誤りの肢は、表から読めない「ひっかけの型」だけを1行で出す
     （2026-12-08。ずれた枠と「誤り」は赤の行と×で分かる。ユーザーの確認待ちの推奨案）。"""
@@ -195,6 +199,8 @@ def conclusion(c):
         nm = TRAP_NAME[r['trap']]
         if nm not in names:
             names.append(nm)
+    if CONCL_MODE == 'B':
+        return ['ずれた枠：' + '・'.join(r['slot'] for r in reds), 'ひっかけの型：' + '・'.join(names), 'この肢は誤り']
     return ['ひっかけの型：' + '・'.join(names)]
 
 
@@ -219,8 +225,8 @@ def prompt_body(y, c):
     if cl:
         bottom = (f'''
 
-At the bottom, one conclusion box with a thick red ({RED_C}) outline, centred text in {len(cl)} line:
-{chr(10).join('  ' + q(x) for x in cl)}
+At the bottom, one conclusion box with a thick red ({RED_C}) outline, centred text in {len(cl)} line{'s' if len(cl) > 1 else ''}:
+{chr(10).join('  ' + q(x) + (' (the word 誤り in red)' if x.endswith('誤り') else '') for x in cl)}
 The rows end just above this box.''')
         fill = 'down to the conclusion box'
     else:
@@ -268,7 +274,8 @@ def card_html(y, c, height=1440):
 <div class="cell law">{lawc}</div><div class="mark">{'×' if red else '○'}</div>
 <div class="cell shi">{shic}{note}</div></div>''')
     cl = conclusion(c)
-    concl = f'<div class="concl">{"<br>".join(e(x) for x in cl)}</div>' if cl else ''
+    concl = (f'<div class="concl">{"<br>".join(e(x).replace("誤り", '<b class="f">誤り</b>') for x in cl)}</div>'
+             if cl else '')
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>
 :root{{--blue:#2f6fb5;--red:#c8432f;--red-bg:#fcebe7;--ink:#1a1a1a;--sub:#5d6b78;--bg:#f7f3ee;--line:#d9d2c4}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -287,6 +294,7 @@ body{{width:1080px;background:var(--bg);font-family:'Noto Sans CJK JP',sans-seri
 .ng .mark{{color:var(--red)}} .ng .shi{{color:var(--red);font-weight:700}}
 .none{{color:var(--sub)}}
 .note{{font-size:20px;color:var(--sub);font-weight:400;margin-top:4px}}
+.f{{color:var(--red)}}
 .concl{{margin-top:14px;background:#fff;border-radius:18px;border:4px solid var(--red);padding:14px 20px;font-size:30px;line-height:1.45;text-align:center;font-weight:700}}
 </style></head><body>
 <div class="h3">{e(src_label(y, c))}</div><div class="h2">{e(topic_text(c))}</div>
@@ -311,7 +319,7 @@ def doc(y, c):
     out = [f'# 並べ比べ図　{src_label(y, c)}', '',
            f'{b}と肢を「どんなとき／誰が／何を／いつまでに／義務か」の5つの枠に並べ、ずれた枠を赤で示す。'
            f'正誤は枠の判定から機械で出し、正解と一致することを確かめた（`src/gen_nendo.py`）。'
-           f'レイアウトの見本として `out/{y}/{fname(y, c)}.png`（HTMLで描いたもの）をChatGPTに一緒に渡すと、配置が安定する。'
+           f'レイアウトの見本として `out/{y}/{fname(y, c)}{SUFFIX}.png`（HTMLで描いたもの）をChatGPTに一緒に渡すと、配置が安定する。'
            + note, '']
     body = prompt_body(y, c)
     for size in ('note', 'ig'):
@@ -333,7 +341,7 @@ def index(y, cards):
     return '\n'.join(L) + '\n'
 
 
-def render(y, cards):
+def render(y, cards, suffix=''):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -347,7 +355,7 @@ def render(y, cards):
         b = p.chromium.launch(executable_path=exe[-1]) if exe else p.chromium.launch()
         pg = b.new_page(viewport={'width': 1080, 'height': 1440})
         for c in cards:
-            fn = os.path.join(outd, fname(y, c))
+            fn = os.path.join(outd, fname(y, c) + suffix)
             open(fn + '.html', 'w', encoding='utf-8').write(card_html(y, c))
             pg.goto('file://' + os.path.abspath(fn + '.html'))
             h = pg.evaluate('document.documentElement.scrollHeight')
@@ -364,11 +372,16 @@ def render(y, cards):
 def main():
     y = sys.argv[1] if len(sys.argv) > 1 else 'R08'
     only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None
+    global CONCL_MODE, SUFFIX
+    suffix = ''
+    if '--concl' in sys.argv:   # 比較用：--concl A / B で、ファイル名の末尾に _A・_B を付けて書き出す
+        CONCL_MODE = sys.argv[sys.argv.index('--concl') + 1]
+        suffix = SUFFIX = '_' + CONCL_MODE
     cards = load_cards(y)
     texts, truth = load_questions(y)
     ng = check(y, cards, texts, truth)
     if not ng:
-        warn = render(y, [c for c in cards if not only or fname(y, c) == only])
+        warn = render(y, [c for c in cards if not only or fname(y, c) == only], suffix)
         ng += [w for w in warn if 'はみ出す' in w]
         for w in warn:
             if 'はみ出す' not in w:
@@ -389,9 +402,9 @@ def main():
                 print('NG 禁止語', key(c), bad); sys.exit(1)
         if re.search(r'「図\d', t):
             print('NG 図番', key(c)); sys.exit(1)
-        open(os.path.join(od, fname(y, c) + '.md'), 'w', encoding='utf-8').write(t)
+        open(os.path.join(od, fname(y, c) + suffix + '.md'), 'w', encoding='utf-8').write(t)
     if only:
-        print(f'書き出し prompts/{y}/{only}.md だけ（ほかは前の形のまま）')
+        print(f'書き出し prompts/{y}/{only}{suffix}.md だけ（ほかは前の形のまま）')
         return
     open(os.path.join(od, 'README.md'), 'w', encoding='utf-8').write(index(y, cards))
     print(f'書き出し prompts/{y}/ に {len(cards)} ファイル＋README.md')
