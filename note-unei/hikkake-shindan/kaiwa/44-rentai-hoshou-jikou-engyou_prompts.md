@@ -184,9 +184,9 @@ NO JUDGEMENT MARKS ON THIS PAGE (critical): do not draw any circle mark ○, cro
 Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; no ○, ×, check mark, cross mark, or stamp anywhere on the page; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
 ```
 
-## 6ページ目：似た場面：昔の条文ではどうだった？
+## 6ページ目：似た場面：物上保証人なら？
 
-ねらい：出題当時は判例で保証人も援用権者とし、今は条文に明記されたことを並べる。
+ねらい：自分の土地に抵当権を設定した物上保証人も、同じ第145条で主債務の消滅時効を援用できることと並べる。
 
 ```
 Draw page 6 of 8 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
@@ -202,14 +202,14 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide panel on top, a wide panel in the middle, and a short strip at the bottom.
 
 ## 3. Panels
-PANEL 1 (wide, top): An old book with 判例 on the cover and the guarantor inside.
-      words inside the drawing (exactly these, nothing else): 「出題当時」、「判例で保証人も援用できる」
-PANEL 2 (wide, middle): A new law book with 第145条 and the word 保証人 printed.
-      words inside the drawing (exactly these, nothing else): 「今の条文」、「保証人と明記」、「第145条」
+PANEL 1 (wide, top): A guarantor holding a shield in front of the main debt box.
+      words inside the drawing (exactly these, nothing else): 「保証人」、「援用できる」
+PANEL 2 (wide, middle): A landowner whose land carries a mortgage for someone else's debt, also holding a shield.
+      words inside the drawing (exactly these, nothing else): 「物上保証人」、「援用できる」
 PANEL 3 (short strip, bottom): The student counts on her fingers; the teacher nods.
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「結論は昔も今も同じ」
-      - speech bubble from the TEACHER (tail points at the teacher): 「そう。条文に書かれただけよ」
+      - speech bubble from the STUDENT (tail points at the student): 「土地を担保に出した人も同じ」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。どちらも第145条よ」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order.
