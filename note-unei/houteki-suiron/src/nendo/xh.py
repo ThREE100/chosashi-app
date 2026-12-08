@@ -27,11 +27,11 @@ def _row(slot, v, src):
     return R(slot, disp, shi, kind, **kw)
 
 
-def X(q, label, title, topic, s1, s2, s3, s4, s5, files=(), src='先例', trap=None):
+def X(q, label, title, topic, s1, s2, s3, s4, s5, files=(), src='先例', trap=None, kai=(), hosoku=None):
     rows = [_row(n, v, src) for n, v in zip(SLOTS, (s1, s2, s3, s4, s5))]
     if trap is None:
         for v in (s1, s2, s3, s4, s5):
             if v and len(v) > 3 and v[3]:
                 trap = v[3]
                 break
-    return C(q, label, title, topic, list(files), rows, trap=trap)
+    return C(q, label, title, topic, list(files), rows, trap=trap, kai=kai, hosoku=hosoku)

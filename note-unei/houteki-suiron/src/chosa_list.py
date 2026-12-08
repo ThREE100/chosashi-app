@@ -50,7 +50,7 @@ def main():
                    'truth': truth.get((n, c['label'])), 'title': c['title'], 'topic': c['topic'],
                    'text': texts.get(n, {}).get(c['label'], ''), 'concl': conclusion(c),
                    'src': '・'.join(sorted(srcs))}
-            if '判例' in srcs:
+            if any(x.startswith('判例') for x in srcs):
                 tiers['A'].append(row)
             elif '実務' in srcs or not STATUTE.search(c['topic']):
                 tiers['B'].append(row)
