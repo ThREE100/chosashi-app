@@ -146,7 +146,9 @@ BACKGROUND REQUIREMENT: the whole canvas has an opaque, plain cream background (
 checkerboard, no photo or textured background.'''
 
 
-def frame(size, body, final_extra):
+def frame(size, body, final_extra, header=None, final_sentence=None):
+    header = header or HEADER_LOCK_PARA
+    final_sentence = final_sentence or FINAL_SENTENCE
     name, canvas, margin = SIZES[size]
     return f'''Create a Japanese-language infographic, {canvas}, clean flat-design style with soft pastel
 colors, rounded boxes, thin dark outlines, generous white space, and large legible text.
@@ -155,7 +157,7 @@ FORMAT ({name}): the canvas is {canvas.split(',')[0]}. Keep every text and every
 fill the margin with the opaque background only. The layout must fit the canvas height: shrink the
 illustrations and the gaps, never the text, and never let any text run outside its box.
 
-{HEADER_LOCK_PARA}
+{header}
 
 {body}
 
@@ -163,7 +165,7 @@ illustrations and the gaps, never the text, and never let any text run outside i
 
 Final check: before finishing, confirm that every Japanese string matches the 「」 text exactly character by
 character, that no Simplified or Traditional Chinese glyph appears, that blue means match/はい and red means
-mismatch/いいえ everywhere, that there is no figure number and no footer. {FINAL_SENTENCE} {final_extra}'''
+mismatch/いいえ everywhere, that there is no figure number and no footer. {final_sentence} {final_extra}'''
 
 
 def q(s):
