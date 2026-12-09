@@ -60,6 +60,7 @@ TATE_CSS = '''
 .head,.row{grid-template-columns:72px 408px 76px 408px}
 .slot{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:4px;justify-content:center;align-items:center}
 .row>.slot{flex-direction:row}
+.slot{border-right:4px solid var(--blue)} .ng .slot{border-right-color:var(--red)}
 .cell{padding:10px 12px}
 '''
 TATE = '--tate' in sys.argv
