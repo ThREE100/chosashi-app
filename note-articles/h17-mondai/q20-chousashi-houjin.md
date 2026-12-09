@@ -78,11 +78,23 @@
 
 ---
 
-※本記事は改題です。出題当時の問題は、１から５までの各記述のうち誤っているものを選ぶ単一選択で、肢３（本記事のウ）は「…事件簿を調製し、その閉鎖後５年間保存しなければならない。」でした（出題当時は正しい記述で、誤りは肢５だけ。正解は肢５）。令和2年8月1日施行の改正で事件簿の保存期間が「閉鎖後７年間」になり、現行法では肢３も誤りとなって正解が一つに定まらなくなるため、各記述をアからオに改め、設問を「誤っているものの組合せは、後記１から５までのうち、どれか」、選択肢を「１　アエ　２　アオ　３　イウ　４　ウオ　５　エオ」に改めました。ウの文言は出題当時の「閉鎖後５年間」のまま変えておらず、現行法では誤りとなるため、誤りの組合せはウとオで、正解は４番（ウオ）です。
+※法令の変更に合わせて、問題文の問い方と選択肢を変え、正誤は現行の法令で判断しています。
 
 ---
 
 **このまま使える点／使う前に確認したい点**
+
+- **出題当時との違いの記録（2026-12-08、noteには出さない）**：解説は最新の法令だけで書く方針（2026-12-08 ユーザー指示）なので、noteに出す部分から出題当時の記述を外してここへ移した。正誤・解説の結論は変えていない。移した本文：
+
+  ※本記事は改題です。出題当時の問題は、１から５までの各記述のうち誤っているものを選ぶ単一選択で、肢３（本記事のウ）は「…事件簿を調製し、その閉鎖後５年間保存しなければならない。」でした（出題当時は正しい記述で、誤りは肢５だけ。正解は肢５）。令和2年8月1日施行の改正で事件簿の保存期間が「閉鎖後７年間」になり、現行法では肢３も誤りとなって正解が一つに定まらなくなるため、各記述をアからオに改め、設問を「誤っているものの組合せは、後記１から５までのうち、どれか」、選択肢を「１　アエ　２　アオ　３　イウ　４　ウオ　５　エオ」に改めました。ウの文言は出題当時の「閉鎖後５年間」のまま変えておらず、現行法では誤りとなるため、誤りの組合せはウとオで、正解は４番（ウオ）です。
+
+  日」. LEFT side (出題当時の期間、うすいグレーの縁取り): a torn-paper label
+
+  reading「5年間（出題当時）」. RIGHT side (現行法、太い縁取りで強調): a
+
+  保存すべき期間が閉鎖後7年間であることを確認します（出題当時は
+
+  two year badges（5年間（出題当時）・7年間
 
 - **問題文の差し替えと誤記の訂正（2026-10-02）**：問題文は提供された原文テキスト（出典サイトの表記）に置き換えました。ただし、明らかな誤記は次のとおり訂正しています：「事件簿を調整し」→「事件簿を調製し」。
 - 文章としてはこのままnoteに貼り付けて投稿できる内容です。
@@ -444,14 +456,14 @@ Heading (bold, ONE line):
 事件簿の保存期間は現行法では7年
 Diagram: A 正誤対比型 diagram. A closed file-folder icon labeled「事件簿」
 with a small lock icon, sitting on a shelf beside a marker labeled「閉鎖
-日」. LEFT side (出題当時の期間、うすいグレーの縁取り): a torn-paper label
-reading「5年間（出題当時）」. RIGHT side (現行法、太い縁取りで強調): a
+日」. LEFT side (問題文の期間、うすいグレーの縁取り): a torn-paper label
+reading「5年間（問題文）」. RIGHT side (現行法、太い縁取りで強調): a
 calendar icon showing pages flipping forward, ending at a badge reading
 「7年間（現行法）」in full color.
 着眼点 callout (1-2 sentences, verbatim, must state the checking order):
 まず、事件簿を閉鎖した日がいつであるかを確認します。次に、現行法を基準に
-すると、保存すべき期間が閉鎖後7年間であることを確認します（出題当時は
-5年間でした）。
+すると、保存すべき期間が閉鎖後7年間であることを確認します（問題文の
+5年間は誤りです）。
 Conclusion tag (a short colored banner/pill, red, 5-15 Japanese
 characters):
 現行法では7年間保存
@@ -495,8 +507,7 @@ characters):
 
 --- FOOTER ---
 Small footnote text (bottom of panel, small font, verbatim):
-土地家屋調査士法13条1項・29条1号・36条／同法施行規則21条・28条（令和2年
-8月1日施行の改正で7年間に延長）
+土地家屋調査士法13条1項・29条1号・36条／同法施行規則21条・28条
 
 Final check before rendering: scan every kanji glyph and confirm it is
 standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional
@@ -511,7 +522,7 @@ count equals 5 exactly, badge numbers run 1-5 continuously, there is no
 intro illustration or paragraph block between the header and the panels,
 that the multi-condition 肢 (panel 5) is drawn as an actual flowchart
 with branch nodes (not a bare illustration with no visible decision
-structure), that Panel 3's two year badges（5年間（出題当時）・7年間
+structure), that Panel 3's two year badges（5年間（問題文）・7年間
 （現行法））are visually distinguishable and not identical, that each
 着眼点 callout states a checking order rather than only a conclusion and
 keeps every required element from the source article distinct (no merged

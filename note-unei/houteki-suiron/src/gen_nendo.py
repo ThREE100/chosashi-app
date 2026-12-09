@@ -128,7 +128,19 @@ def check(y, cards, texts, truth):
         if [r['slot'] for r in c['rows']] != SLOTS:
             ng.append(f'{k}: 枠の並びが違う')
         law = ''.join(law_text(f) for f in c['files'])
-        shi = norm(texts.get(n, {}).get(c['label'], ''))
+        raw = texts.get(n, {}).get(c['label'], '')
+        for a, b in c.get('kai', []):
+            if a not in raw:
+                ng.append(f'{k}: 置き換える言葉「{a}」が問題文にない')
+            raw = raw.replace(a, b)
+        if c.get('kai') and not c.get('hosoku'):
+            ng.append(f'{k}: 問題文を置き換えたのに補足表示がない')
+        if c.get('hosoku'):
+            if not c['hosoku'].startswith('※法令の変更'):
+                ng.append(f'{k}: 補足表示は「※法令の変更…」の形にする')
+            if re.search(r'(昭和|平成|令和|大正)\d+年\d+月\d+日|出題当時', c['hosoku']):
+                ng.append(f'{k}: 補足表示に判決日・出題当時の話を書かない')
+        shi = norm(raw)
         if not shi:
             ng.append(f'{k}: 問題文が見つからない')
         if len(c['title']) > TITLE_MAX:
@@ -221,6 +233,8 @@ def prompt_body(y, c):
     left cell ({col_label(c)}): {q(law_cell(r))}
     centre mark: a large {q(mk)} in {'red' if red else 'blue'}
     right cell (肢の言葉): {q(shi_cell(r))}{note}''')
+    hos = (f'\n\nDirectly under the table (or the conclusion box), one small grey footnote line (about 22 px), left-aligned: {q(c["hosoku"])}'
+           if c.get('hosoku') else '')
     cl = conclusion(c)
     if cl:
         bottom = (f'''
@@ -248,7 +262,7 @@ Each row has 4 parts from left to right: the frame name in bold (about 150 px wi
 a large mark ○ or × in the middle, and the 肢 text (right cell). Text in the cells is about 26 px (note version
 may be 30 px); the frame name about 28 px bold. A long cell text wraps inside its cell; never shrink it below 22 px.
 Centre the text of each cell vertically in its row.
-{chr(10).join(rows)}{bottom}
+{chr(10).join(rows)}{bottom}{hos}
 
 No people or characters. Small flat icons are allowed only next to the two column labels (a law book next to {col_label(c)},
 a question sheet next to 肢の言葉) and must not contain any letters.'''
@@ -274,6 +288,7 @@ def card_html(y, c, height=1440):
 <div class="cell law">{lawc}</div><div class="mark">{'×' if red else '○'}</div>
 <div class="cell shi">{shic}{note}</div></div>''')
     cl = conclusion(c)
+    hos = f'<div class="hosoku">{e(c["hosoku"])}</div>' if c.get('hosoku') else ''
     concl = (f'<div class="concl">{"<br>".join(e(x).replace("誤り", '<b class="f">誤り</b>') for x in cl)}</div>'
              if cl else '')
     return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>
@@ -295,12 +310,13 @@ body{{width:1080px;background:var(--bg);font-family:'Noto Sans CJK JP',sans-seri
 .none{{color:var(--sub)}}
 .note{{font-size:20px;color:var(--sub);font-weight:400;margin-top:4px}}
 .f{{color:var(--red)}}
+.hosoku{{margin-top:10px;font-size:22px;color:var(--sub)}}
 .concl{{margin-top:14px;background:#fff;border-radius:18px;border:4px solid var(--red);padding:14px 20px;font-size:30px;line-height:1.45;text-align:center;font-weight:700}}
 </style></head><body>
 <div class="h3">{e(src_label(y, c))}</div><div class="h2">{e(topic_text(c))}</div>
 <div class="head"><div></div><div>{e(col_label(c))}</div><div></div><div>肢の言葉</div></div>
 <div class="rows">{''.join(rows)}</div>
-{concl}
+{concl}{hos}
 <script>{{const e=document.querySelector('.h2');let f=45;while(e.scrollWidth>990&&f>36){{f--;e.style.fontSize=f+'px';}}}}</script>
 </body></html>'''
 
@@ -335,6 +351,8 @@ def doc(y, c):
     if rule:
         note = (f'\n\n※左の列のうち「{"・".join(rule)}」による枠（画像には札を出さない。データの src で区別）は、法令データベースに原文がない扱いで、記事'
                 f'（`note-articles/{y.lower().replace("r0", "r")}-mondai/`）の解説の結論を短く書いたものです（原文は未確認）。')
+    if c.get('hosoku'):
+        note += f'\n\n補足表示（図の下に置く）：{c["hosoku"]}'
     out = [f'# 並べ比べ図　{src_label(y, c)}', '', claude_block(y, c), '',
            f'{b}と肢を「どんなとき／誰が／何を／いつまでに／義務か」の5つの枠に並べ、ずれた枠を赤で示す。'
            f'正誤は枠の判定から機械で出し、正解と一致することを確かめた（`src/gen_nendo.py`）。'
