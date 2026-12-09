@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 781">
+<rect x="0" y="0" width="944" height="781" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="775" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="166.2" font-size="51.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">tan ＝ Xが1進むとYがどれだけ動くか</text>
+<line x1="28.0" y1="209.1" x2="916.0" y2="209.1" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="269.3" font-size="47.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">a ＝ tanα ＋ i ＝ 0.0615… ＋ i</text>
+<text x="472.0" y="361.6" font-size="47.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">b ＝ tanβ ＋ i ＝ −0.3273… ＋ i</text>
+<text x="472.0" y="442.6" font-size="37.9" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">検算：tan は Yの差 ÷ Xの差</text>
+<text x="472.0" y="523.6" font-size="47.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">−1.15 ÷ (−18.68) ＝ 0.0615…</text>
+<text x="472.0" y="615.9" font-size="47.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">4.01 ÷ (−12.25) ＝ −0.3273…</text>
+</svg>

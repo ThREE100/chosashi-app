@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 470">
+<rect x="0" y="0" width="944" height="470" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="464" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="132.5" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">KはJからLへ、全体の何割か</text>
+<line x1="124.8" y1="177.7" x2="819.2" y2="177.7" stroke="#f0b400" stroke-width="4"/>
+<rect x="179.5" y="207.2" width="585.0" height="68.0" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="241.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K ＝ J ＋ t × (L − J)</text>
+<text x="472.0" y="338.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">t ＝ JK ÷ JL</text>
+</svg>

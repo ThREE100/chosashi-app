@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 329">
+<rect x="0" y="0" width="944" height="329" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="323" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="110.8" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">分子：J × a − D × b</text>
+<line x1="191.2" y1="156.0" x2="752.8" y2="156.0" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="219.5" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">F × X − D × Y</text>
+</svg>

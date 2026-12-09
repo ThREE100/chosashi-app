@@ -2,12 +2,14 @@
 原作：note-articles-Kijyutsu/R8/Q21/note_R8_dai21mon_tochi_kaiwa_kaisetsu.md の第3章（問2、「K点に全く手が出なかった人へ」の節を含む）。
 座標・答えは ../data/R8-Q21.json（原作の照合スクリプトと同じ値。src/check.py が突き合わせる）。
 本文＝教材の見せ方（点と方向角、tan ＋ i）、別解＝補助線と三角形の面積の比（Conjg の積の i の係数）、電卓版＝F-789SG のキー。
-図は figs.py（毎日ドリル夜と同じ作図）が問題データから作る。"""
-from manga_kata import S, T, tobira, tsumazuki, matome
+
+はめ込み方式（2026-12-09 ユーザー指示）：図・計算式・数・電卓のキーと表示は、全部 Claude が作った画像（figs.py の図、
+shiki.py の式の板、dentaku の図）にして、ページの白い枠に paste_fig.py で貼る。画像生成AI（Codex など）が描く吹き出し・
+ナレーション・絵の中の語には、数字も式も入れない（check.py が確かめる）。コマと枠の位置は koma.py がページの px で決める。"""
+from manga_kata import S, T
+from koma import page, fig_b, board_b, talk_b, scene_b, row_b
 import dentaku as DK
 
-FIG_W, FIG_H = 944, 661
-FIG_S = (708, 496)
 ID = 'R8-Q21-K'
 
 XR = '((J*(tan(argd(L-J))+1j) - D*(tan(argd(I-D))+1j)) / ((tan(argd(L-J))+1j) - (tan(argd(I-D))+1j))).real'
@@ -48,52 +50,63 @@ CALC = [
     ('cross(L - J, I - D)', '−88.9943'),
 ]
 
-WB = 'A whiteboard with short lines in dark navy; the key part is highlighted in yellow.'
+
+def n(name):
+    return f'{ID}_{name}'
 
 
-def board(caption, aim, narr, words, talk, art=WB, narr2=None, words2=None, art2=WB):
-    """ホワイトボード2段（または1段）＋下の会話の帯"""
-    panels = [dict(size='wide, top', art=art, narration=narr, words=words)]
-    if words2:
-        panels.append(dict(size='wide, middle', art=art2, narration=narr2, words=words2))
-    panels.append(dict(size='short strip, bottom', art='The student and the teacher talk at the whiteboard.', chars='student left, teacher right', talk=talk))
-    n = len(panels)
-    return dict(caption=caption, aim=aim,
-                layout=f'{"Three" if n == 3 else "Two"} panels stacked vertically: {"two wide whiteboard panels" if n == 3 else "one large whiteboard panel"} and a short strip at the bottom.',
-                panels=panels)
+def board_page(caption, aim, name, rows, talk, narration=None, art='The student and the teacher talk at a whiteboard.'):
+    """式の板1枚＋会話の帯"""
+    return page(caption, aim, [board_b(n(name), rows, narration), talk_b(talk, art)])
 
 
-def figpage(caption, aim, fig, narr, words, talk, fig_narr=None):
-    """上に正確な図、真ん中にホワイトボード、下に会話"""
-    return dict(caption=caption, aim=aim,
-                layout='Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
-                panels=[
-                    dict(size='large, top', art='A clean panel with only the attached exact figure in it.', narration=fig_narr, fig=fig),
-                    dict(size='wide, middle', art=WB, narration=narr, words=words),
-                    dict(size='short strip, bottom', art='The student points at the figure; the teacher nods.', chars='student left, teacher right', talk=talk),
-                ])
+def fig_board_page(caption, aim, fig, fig_narr, name, rows, talk, narration=None, art='The student points up at the figure; the teacher nods.'):
+    """正確な図＋式の板＋会話の帯"""
+    return page(caption, aim, [fig_b(fig, fig_narr), board_b(n(name), rows, narration), talk_b(talk, art)])
 
 
-# ---- 図の指定 ----------------------------------------------------------------
-F_MONDAI = dict(name=f'{ID}_mondai', kind='mondai', rect=(40, 110, FIG_W, FIG_H))
-F_L = dict(name=f'{ID}_L', kind='sub', rect=(158, 110) + FIG_S, road=False,
-           points=['H', 'I', 'M', 'L'],
+def stop_page(caption, s_line, name, rows, t_ask, s_reply):
+    """つまずき：生徒の誤答と先生のストップ（上の2コマ）→ 式の板（誤りと正しい読み）→ 会話"""
+    return page(f'つまずき：{caption}', '生徒が誤答し、先生が止める。読者も一緒に立ち止まる。', [
+        row_b([scene_b('The student points at the question card confidently.', 'student only', [(S, s_line)]),
+               scene_b('The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.', 'teacher only', [(T, '待ちなさい！')])], h=270),
+        board_b(n(name), rows),
+        talk_b([(T, t_ask), (S, s_reply)], 'The teacher points at the board; the student sweats and leans back in surprise.')])
+
+
+def title_page(title, question, s_line, t_line):
+    return page('扉：' + title, '問いを1枚の絵で見せ、生徒が自信満々で罠に向かう姿で興味を引く。', [
+        scene_b('Title page. The student sits at a study desk holding a big question card, smiling confidently. The bird teacher peeks in '
+                'from the right edge with narrowed eyes. Large title lettering at the top in dark navy with the key word on a yellow '
+                'highlighter band; the question is written on the card.', 'student at center-left (large), teacher peeking from the right edge',
+                words=[title, question]),
+        talk_b([(S, s_line), (T, t_line)], 'The student gives a confident thumbs-up; the teacher crosses his wings, unimpressed.')])
+
+
+def summary_page(name, head, rows, s_end, t_end):
+    return page(f'まとめ：{head}', '結論・覚え方を1ページにまとめ、生徒が自分の言葉で言い直す。', [
+        board_b(n(name), [('head', head)] + rows),
+        talk_b([(S, s_end), (T, t_end)], 'The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.')])
+
+
+# ---- 図の指定（rect は koma.py が決める） ----------------------------------------
+F_MONDAI = dict(name=n('mondai'), kind='mondai')
+F_L = dict(name=n('L'), kind='sub', road=False, points=['H', 'I', 'M', 'L'],
            texts=[dict(xy=[489.1, 494.2], text='6.05（北へ）')],
            lines=[dict(a='H', b='I', style='bold'), dict(a='M', b='L', style='bold'), dict(a='H', b='M', style='solid')])
-F_ZENTAI = dict(name=f'{ID}_zentai', kind='sub', rect=(158, 110) + FIG_S, road=False,
-                points=['J', 'L', 'D', 'I', 'K', 'H', 'M'],
+F_ZENTAI = dict(name=n('zentai'), kind='sub', road=False, points=['J', 'L', 'D', 'I', 'K', 'H', 'M'],
                 lines=[dict(a='J', b='L', style='bold'), dict(a='D', b='I', style='bold'), dict(a='I', b='H', style='solid'),
                        dict(a='H', b='M', style='solid'), dict(a='M', b='L', style='solid'), dict(a='D', b='J', style='solid')])
-F_HOUKOU_A = dict(name=f'{ID}_houkou_a', kind='sub', rect=(40, 110, 464, 325), road=False,
+F_HOUKOU_A = dict(name=n('houkou_a'), kind='sub', road=False,
                   points=['J', 'L', 'K'], texts=[dict(xy=[514.4, 492.46], text=' ')], lines=[dict(a='J', b='L', style='bold')],
                   angles=[dict(at='J', to='L', color='#1f5fbf', r=70, text='α', tdx=90, tdy=10)],
                   legend=[dict(x=560, y=640, color='#1f5fbf', text='J→L の向き')])
-F_HOUKOU_B = dict(name=f'{ID}_houkou_b', kind='sub', rect=(520, 110, 464, 325), road=False,
+F_HOUKOU_B = dict(name=n('houkou_b'), kind='sub', road=False,
                   points=['D', 'I', 'K'], texts=[dict(xy=[513.6, 490.69], text=' ')], lines=[dict(a='D', b='I', style='bold')],
                   angles=[dict(at='D', to='I', color='#1e8a4c', r=70, text='β', tdx=-60, tdy=-20, anchor='end')],
                   legend=[dict(x=560, y=640, color='#1e8a4c', text='D→I の向き')])
-F_KOTAE = dict(name=f'{ID}_kotae', kind='kotae', rect=(40, 380, FIG_W, FIG_H), coord_pos={'K': (16, 42), 'L': (16, 42)})
-F_HOJO = dict(name=f'{ID}_hojosen', kind='sub', rect=(158, 110) + FIG_S, road=False,
+F_KOTAE = dict(name=n('kotae'), kind='kotae', coord_pos={'K': (16, 42), 'L': (16, 42)})
+F_HOJO = dict(name=n('hojosen'), kind='sub', road=False,
               points=['J', 'L', 'I', 'K', 'J′', 'L′'], kinds={'J′': 'ref', 'L′': 'ref'},
               label_pos={'J′': (-18, 8), 'J': (14, -10)},
               texts=[dict(xy=[509.4, 496.2], text='高さ1.68'), dict(xy=[490.6, 495.9], text='高さ5.22')],
@@ -102,110 +115,93 @@ F_HOJO = dict(name=f'{ID}_hojosen', kind='sub', rect=(158, 110) + FIG_S, road=Fa
 
 # ---- 本文 --------------------------------------------------------------------
 HONKAI = [  # 9〜13ページ目（別解はここを差し替える）
-    dict(caption='交点②：2本の向きを方向角で表す', aim='直線JLと直線DIを「通る点と方向角」で表す。方向角は北（X軸）から時計回り。',
-         layout='Three panels: two exact figures side by side on top, a wide whiteboard panel in the middle, and a short strip at the bottom.',
-         panels=[
-             dict(size='top left', art='A clean panel with only the attached exact figure in it.', narration='J→Lの向きがα', fig=F_HOUKOU_A),
-             dict(size='top right', art='A clean panel with only the attached exact figure in it.', narration='D→Iの向きがβ', fig=F_HOUKOU_B),
-             dict(size='wide, middle', art=WB, narration='方向角は arg で出す',
-                  words=['α ＝ arg(L − J) ＝ −176°28′37.69″', '　 ＝ 183°31′22.31″', 'β ＝ arg(I − D) ＝ 161°52′27.48″']),
-             dict(size='short strip, bottom', art='The student points at the figures; the teacher nods.', chars='student left, teacher right',
-                  talk=[(S, 'マイナスの角でもいいの？'), (T, '360°足した向きと同じよ')]),
-         ]),
-    board('交点③：方向角を tan ＋ i に直す', '方向角を tan(方向角) ＋ i に直し、tan は Yの差 ÷ Xの差で検算できることを見せる。',
-          'tan＝Xが1進むとYがどれだけ動くか', ['a ＝ tanα ＋ i ＝ 0.0615… ＋ i', 'b ＝ tanβ ＋ i ＝ −0.3273… ＋ i'],
-          [(S, 'tanはYの差÷Xの差と同じ！'), (T, '引き算で確かめられるの')],
-          narr2='検算', words2=['−1.15 ÷ (−18.68) ＝ 0.0615…', '4.01 ÷ (−12.25) ＝ −0.3273…']),
-    board('交点④：直線の式から X の式へ', '直線の式を2本書き、Y を消して X の式を作る。点に tan ＋ i を掛けると右辺が実部に出ることを見せる。',
-          'tan は傾き。直線の式が2本', ['Jの線：Y − 492.46 ＝ tanα ×（X − 510.78）', 'Dの線：Y − 490.69 ＝ tanβ ×（X − 510.78）'],
-          [(S, '点に掛けるだけで右辺が出る！'), (T, 'だから ＋ i を付けるの')],
-          narr2='Yを消して、点にa・bを掛ける', words2=['X ＝ Real((J × a − D × b) ÷ (a − b))', 'J × a の実部 ＝ 510.78 × tanα − 492.46']),
-    dict(caption='交点⑤：X を電卓で出す', aim='X の式を分数の形と「入力 → 表示」の3行で示し、最後に実部を取る。',
-         layout='Three panels: a wide whiteboard panel on top holding a fraction, a large panel in the middle holding a two-column table, and a short strip at the bottom.',
-         panels=[
-             dict(size='wide, top', art='A whiteboard with a big fraction: the first phrase as the numerator above a horizontal bar and the second phrase as the denominator below it, in dark navy.',
-                  narration='X は、この分数の実部', words=['J × a − D × b', 'a − b']),
-             dict(size='large, middle', art='A clean two-column table on a whiteboard. Left column header 入力, right column header 表示. Three rows; the last display is highlighted in yellow.',
-                  words=['入力', '表示', 'J × a − D × b', '196.8775… ＋ 190.9432…i', 'Ans ÷ (a − b)', '506.2288… ＋ 490.9701…i', 'Real(Ans)', '506.2288…']),
-             dict(size='short strip, bottom', art='The student circles the last display; the teacher nods.', chars='student left, teacher right',
-                  talk=[(S, '虚部は使わず、実部がX'), (T, 'そう。分数1つで済むの')]),
-         ]),
-    board('交点⑥：Y を計算してK点', '求めた X を、傾きの小さい直線JLの式に入れて Y を出し、四捨五入してK点にする。',
-          'Yは傾きの小さいJLの式で', ['Y ＝ 492.46 ＋ (X − 510.78) × tanα', '＝ 492.46 ＋ (−4.5511…) × 0.0615…', '＝ 492.46 − 0.2801… ＝ 492.1798…'],
-          [(S, 'Kは (506.23, 492.18)！'), (T, '問題文の注3で四捨五入ね')],
-          narr2='小数第3位を四捨五入', words2=['K ＝ 506.23 ＋ 492.18i']),
+    page('交点②：2本の向きを方向角で表す', '直線JLと直線DIを「通る点と方向角」で表す。方向角は北（X軸）から時計回り。', [
+        row_b([fig_b(F_HOUKOU_A, 'J→Lの向きがα'), fig_b(F_HOUKOU_B, 'D→Iの向きがβ')]),
+        board_b(n('b_houkou'), [('note', '方向角は arg で出す'), 'α ＝ arg(L − J) ＝ −176°28′37.69″', '　＝ 183°31′22.31″（360°を足す）',
+                                ('hl', 'β ＝ arg(I − D) ＝ 161°52′27.48″')]),
+        talk_b([(S, 'マイナスの角でもいいの？'), (T, 'ひと回り足した向きと同じよ')], 'The student points at the figures; the teacher nods.')]),
+    board_page('交点③：方向角を tan ＋ i に直す', '方向角を tan(方向角) ＋ i に直し、tan は Yの差 ÷ Xの差で検算できることを見せる。',
+               'b_tan', [('head', 'tan ＝ Xが1進むとYがどれだけ動くか'), 'a ＝ tanα ＋ i ＝ 0.0615… ＋ i', 'b ＝ tanβ ＋ i ＝ −0.3273… ＋ i',
+                         ('note', '検算：tan は Yの差 ÷ Xの差'), '−1.15 ÷ (−18.68) ＝ 0.0615…', '4.01 ÷ (−12.25) ＝ −0.3273…'],
+               [(S, '傾きは引き算と割り算で確かめられる！'), (T, 'そう。だから検算が楽なの')], narration='方向角を傾きに直す'),
+    board_page('交点④：直線の式から X の式へ', '直線の式を2本書き、Y を消して X の式を作る。点に tan ＋ i を掛けると右辺が実部に出ることを見せる。',
+               'b_shiki', [('head', '傾きを使った直線の式が2本'), 'Jの線：Y − 492.46 ＝ tanα ×（X − 510.78）', 'Dの線：Y − 490.69 ＝ tanβ ×（X − 510.78）',
+                           ('note', 'Yを消して、点に a・b を掛ける'), ('hl', 'X ＝ Real((J × a − D × b) ÷ (a − b))'), 'J × a の実部 ＝ 510.78 × tanα − 492.46'],
+               [(S, '点に掛けるだけで右辺が出る！'), (T, 'だから i を足しておくの')], narration='直線の式からXの式へ'),
+    board_page('交点⑤：X を電卓で出す', 'X の式を分数の形と「入力 → 表示」の3行で示し、最後に実部を取る。',
+               'b_x', [('note', 'X は、この分数の実部'), ('frac', 'J × a − D × b', 'a − b'),
+                       ('table', ['入力', '表示'], [['J × a − D × b', '196.8775… ＋ 190.9432…i'], ['Ans ÷ (a − b)', '506.2288… ＋ 490.9701…i'],
+                                                  ['Real(Ans)', '506.2288…']])],
+               [(S, '虚部は使わず、実部がX'), (T, 'そう。分数ひとつで済むの')], narration='Xを電卓で出す'),
+    board_page('交点⑥：Y を計算してK点', '求めた X を、傾きの小さい直線JLの式に入れて Y を出し、四捨五入してK点にする。',
+               'b_y', [('head', 'Yは傾きの小さいJLの式で'), 'Y ＝ 492.46 ＋ (X − 510.78) × tanα', '＝ 492.46 ＋ (−4.5511…) × 0.0615…',
+                       '＝ 492.46 − 0.2801… ＝ 492.1798…', ('note', '問題文の注3：小数第3位を四捨五入'), ('hl', 'K ＝ (506.23, 492.18)')],
+               [(S, 'K点の座標が出た！'), (T, '注のとおり四捨五入ね')], narration='YからK点へ'),
 ]
 
 PAGES = [
-    tobira('K点を求める', '問2　K点の座標を求めなさい', 'K点の座標を探します！', '……どこにも書いてないわよ'),
-    dict(caption='図で見る：K点とL点はどこ？', aim='問題の図（正確な図）で、座標のある点と、座標が省略されたK点・L点を見分ける。',
-         layout='Three panels: one tall panel filling the top 60 percent of the page holding an exact figure, a wide panel in the middle, and a short strip at the bottom.',
-         panels=[
-             dict(size='tall, top 60 percent', art='A clean panel with only the attached exact figure in it.',
-                  narration='甲土地2番19と乙土地2番42', fig=F_MONDAI),
-             dict(size='wide, middle', art='The teacher points up at the figure with one wing; the student leans in.', chars='student left, teacher right',
-                  talk=[(T, '黒丸は座標がある点。赤い白丸は？'), (S, 'KとL。座標が省略されてます')]),
-             dict(size='short strip, bottom', art='The student scratches her head, puzzled.', chars='student left, teacher right',
-                  talk=[(S, 'どこから手をつければ……'), (T, '決め方は必ず注にあるの')]),
-         ]),
-    board('着眼点①：注の文を図形の言葉に訳す', '調査図素図の注4を、日本語のまま眺めずに図形の言葉に訳すと「2直線の交点」になることをつかむ。',
-          '調査図素図の注4', ['K点は、J点とL点を結ぶ直線上で、', 'かつ、D点とI点を結ぶ直線上の点'],
-          [(S, '直線上が2つ……交点だ！'), (T, 'そう。訳せば型が見えるの')],
-          narr2='図形の言葉に訳すと', words2=['直線JLの上　＋　直線DIの上', '→ 2直線の交点']),
-    board('着眼点②：条件を2つ数え、芋づるでたどる', '点は条件2つで決まること、条件に座標のない点が混ざれば先に出すこと（芋づる）を見せ、計算の順番を決める。',
-          '点はXとYの2つ。条件も2つ', ['K：JL上 ＋ DI上 → 交点', 'L：HI上 ＋ MからX軸方向に6.05m'],
-          [(S, 'Lの座標がない！先にLだ'), (T, '余白に矢印で書いておくの')],
-          narr2='求める点から逆にたどる', words2=['K ← L ← H・I・M']),
-    tsumazuki('Hから斜めに6.05m進みます！', '待ちなさい！', '注5を読んで。どこから、どの向き？', 'Mから、X軸方向……真北！',
-              ['調査図素図の注5', 'M点からX軸方向に6.05m', 'X軸方向 ＝ 北'],
-              'On the card, a point M with a straight arrow pointing up (north), drawn in blue.', 'L点の向き'),
-    figpage('L点：Mから真北に6.05m', 'LのX座標を先に決め、そのX座標になるHI上の点としてLを出す。',
-            F_L, 'HからIでXは12.48増える',
-            ['LのX ＝ 486.05 ＋ 6.05 ＝ 492.10', 'L ＝ H ＋ (I − H) × 6.05 ÷ 12.48', '＝ 492.10 ＋ 491.3098…i'],
-            [(S, 'L (492.10, 491.31)！'), (T, 'Mの真北。Y座標が同じね')], fig_narr='HI上で、Mの真北の点がL'),
-    tsumazuki('Jの真南でDIと交わる点！', '待ちなさい！', 'L − J を見て。本当に真南？', '東に1.15ずれてる……',
-              ['L − J ＝ −18.68 − 1.15i', 'JLは真南ではない', '真南に下ろすとJLから外れる'],
-              'On the card, a nearly vertical line from J to L that leans slightly, and a dotted straight-down line from J for comparison, both in blue.',
-              'ほとんど真南'),
-    figpage('交点①：全体像', '交点を出す道すじ（方向角 → tan ＋ i → X → Y → 確かめ）を、計算に入る前に見せる。',
-            F_ZENTAI, '交点の道すじ', ['① 方向角　② tan ＋ i　③ X　④ Y', '⑤ 図と検算で確かめる'],
-            [(S, '未知数はXとYの2つ'), (T, 'だから線の式も2本使うの')], fig_narr='直線JLと直線DIが交わる点がK'),
+    title_page('K点を求める', 'K点の座標を求めなさい', 'K点の座標を探します！', '……どこにも書いてないわよ'),
+    page('図で見る：K点とL点はどこ？', '問題の図（正確な図）で、座標のある点と、座標が省略されたK点・L点を見分ける。', [
+        fig_b(F_MONDAI, '甲土地と乙土地'),
+        scene_b('The teacher points up at the figure with one wing; the student leans in.', 'student left, teacher right',
+                [(T, '黒丸は座標がある点。赤い白丸は？'), (S, 'KとL。座標が省略されてます')]),
+        talk_b([(S, 'どこから手をつければ……'), (T, '決め方は必ず注にあるの')], 'The student scratches her head, puzzled.')]),
+    board_page('着眼点①：注の文を図形の言葉に訳す', '調査図素図の注4を、日本語のまま眺めずに図形の言葉に訳すと「2直線の交点」になることをつかむ。',
+               'b_chakugan1', [('head', '調査図素図の注4'), 'K点は、J点とL点を結ぶ直線上で、', 'かつ、D点とI点を結ぶ直線上の点',
+                               ('note', '図形の言葉に訳すと'), '直線JLの上　＋　直線DIの上', ('hl', '→ 2直線の交点')],
+               [(S, '直線上が二つ……交点だ！'), (T, 'そう。訳せば型が見えるの')], narration='注の文を図形の言葉に訳す'),
+    board_page('着眼点②：条件を2つ数え、芋づるでたどる', '点は条件2つで決まること、条件に座標のない点が混ざれば先に出すこと（芋づる）を見せ、計算の順番を決める。',
+               'b_chakugan2', [('head', '点はXとYの2つ。条件も2つ'), 'K：JL上 ＋ DI上 → 交点', 'L：HI上 ＋ MからX軸方向に6.05m',
+                               ('note', '求める点から逆にたどる'), ('hl', 'K ← L ← H・I・M')],
+               [(S, 'Lの座標がない！先にLだ'), (T, '余白に矢印で書いておくの')], narration='条件を数えて、芋づるでたどる'),
+    stop_page('L点の向き', 'Hから斜めに進みます！', 'b_tsumazuki_L',
+              [('head', '調査図素図の注5'), ('red', 'Hから斜めに6.05m → (491.40, 490.94) ではない'), ('blue', 'MからX軸方向に6.05m'), ('hl', 'X軸方向 ＝ 北（真北）')],
+              '注を読んで。どこから、どの向き？', 'Mから、X軸方向……真北！'),
+    fig_board_page('L点：Mから真北に6.05m', 'LのX座標を先に決め、そのX座標になるHI上の点としてLを出す。', F_L, 'HI上で、Mの真北の点がL',
+                   'b_L', [('note', 'HからIでXは12.48増える'), 'LのX ＝ 486.05 ＋ 6.05 ＝ 492.10', 'L ＝ H ＋ (I − H) × 6.05 ÷ 12.48',
+                           '＝ 492.10 ＋ 491.3098…i', ('hl', 'L ＝ (492.10, 491.31)')],
+                   [(S, 'Mの真北だから、Yが同じ！'), (T, 'そう。Y座標はMと同じね')]),
+    stop_page('ほとんど真南', 'Jの真南でDIと交わる点！', 'b_tsumazuki_K',
+              [('head', 'LとJの差を見る'), 'L − J ＝ −18.68 − 1.15i', ('note', 'LからJへは、北へ18.68、東へ1.15'),
+               ('red', 'Jの真南の点 (505.37, 492.46) ではない'), ('blue', 'JLは真南から少し傾いている')],
+              'LとJの差を見て。本当に真南？', '少し傾いてる……'),
+    fig_board_page('交点①：全体像', '交点を出す道すじ（方向角 → tan ＋ i → X → Y → 確かめ）を、計算に入る前に見せる。', F_ZENTAI, '直線JLと直線DIが交わる点がK',
+                   'b_zentai', [('head', '交点の道すじ'), '① 方向角　② tan ＋ i', '③ X　④ Y　⑤ 図と検算で確かめる'],
+                   [(S, '求めるのはXとYの二つ'), (T, 'だから線の式も二本使うの')]),
     *HONKAI,
-    dict(caption='答えの図：K点を確かめる', aim='求めたK点を正確な図で確かめ、t（線分の内側か）とDI上の検算で安心して書けることを見せる。',
-         layout='Three panels: a short strip on top, one large panel in the middle holding an exact figure, and a wide panel at the bottom.',
-         panels=[
-             dict(size='short strip, top', art='The student compares two cards; the teacher nods.', chars='student left, teacher right',
-                  talk=[(S, '真南の点より北へ0.86！'), (T, 'ほとんど、ではだめなのよ')]),
-             dict(size='large, middle', art='A clean panel with only the attached exact figure in it.', narration='K（506.23, 492.18）', fig=F_KOTAE),
-             dict(size='wide, bottom', art='A small check card in dark navy; the key phrase highlighted in yellow.', chars='teacher small at right',
-                  narration='検算', words=['JL上 0.24、DI上 0.37 → どちらも内側', 'Conjg(K − D) × (I − D) のiの係数 0.007']),
-         ]),
-    board('本番で手が止まったら', '初めて見る形でも手が動く6つの手順と、3分で浮かばなければ続けるか移るかを決めることを見せる。',
-          '6つの手順', ['① その点の文を全部抜き出す', '② 図形の言葉に訳す', '③ 条件を2つそろえる（芋づる）',
-                       '④ 大きく描いて延ばす・補助線', '⑤ 型に当てる　⑥ 見当と検算'],
-          [(S, '3分で浮かばなかったら？'), (T, '続けるか移るか、その場で決めて')]),
-    matome('K点のポイント', ['注の文を図形の言葉に訳す', '条件を2つ数え、K ← L ← H・I・M', 'LはMから真北（X軸方向）に6.05m',
-                            'JLは真南ではない。交点の式で', 'Kは (506.23, 492.18)'],
-           '注を訳せば型が見える！', '本番もまず注を抜き出すのよ'),
+    page('答えの図：K点を確かめる', '求めたK点を正確な図で確かめ、t（線分の内側か）とDI上の検算で安心して書けることを見せる。', [
+        talk_b([(S, '真南の点より、だいぶ北！'), (T, 'ほとんど、ではだめなのよ')], 'The student compares two cards; the teacher nods.'),
+        fig_b(F_KOTAE, '求めたK点を図で確かめる'),
+        board_b(n('b_kensan'), [('head', '検算'), 'JL上 0.24、DI上 0.37 → どちらも線分の内側', 'Conjg(K − D) × (I − D) のiの係数 0.007',
+                                ('note', 'Jの真南の点より北へ0.86')])]),
+    board_page('本番で手が止まったら', '初めて見る形でも手が動く6つの手順と、3分で浮かばなければ続けるか移るかを決めることを見せる。',
+               'b_tejun', [('head', '手が止まったら、この6つ'), '① その点の文を全部抜き出す', '② 図形の言葉に訳す', '③ 条件を2つそろえる（芋づる）',
+                           '④ 大きく描いて延ばす・補助線', '⑤ 型に当てる', '⑥ 見当と検算'],
+               [(S, '三分考えて浮かばなかったら？'), (T, '続けるか移るか、その場で決めて')]),
+    summary_page('matome', 'K点のポイント', ['注の文を図形の言葉に訳す', '条件を2つ数え、K ← L ← H・I・M', 'LはMから真北（X軸方向）に6.05m',
+                                  'JLは真南ではない。交点の式で', ('hl', 'K ＝ (506.23, 492.18)')],
+                 '注を訳せば型が見える！', '本番もまず注を抜き出すのよ'),
 ]
 
 # ---- 別解：補助線と三角形の面積の比（本文の8〜13ページ目と差し替える） ----------------
 BETSUKAI = [
-    board('別解①：K ＝ J ＋ t × (L − J)', 'KをJからLへ t だけ進んだ点と考え、t を出せばよいことをつかむ。',
-          'KはJからLへ、全体の何割か', ['K ＝ J ＋ t × (L − J)', 't ＝ JK ÷ JL'],
-          [(S, 'tさえ分かればKが出る？'), (T, 'そう。補助線で作るの')]),
-    figpage('別解②：直線DIへの垂線を引く', '直線DIを延ばし、JとLから垂線を下ろすと、JK：KL が高さの比になることを見せる。',
-            F_HOJO, '相似な直角三角形が2つ', ['JK：KL ＝ Jの高さ：Lの高さ', '＝ 1.68 ： 5.22'],
-            [(S, '高さはどう出すの？'), (T, '三角形の面積で比べるの')], fig_narr='DIを延ばしてJ・Lから垂線'),
-    board('別解③：高さの比は面積の比', '底辺が同じDIなら面積の比は高さの比。面積の2倍を Conjg の積の i の係数で出す。',
-          '面積の2倍 ＝ iの係数', ['Conjg(J − D) × (I − D)', '＝ 7.0977 ＋ 21.6825i', 'Conjg(L − D) × (I − D)', '＝ 231.3162 − 67.3118i'],
-          [(S, '符号が逆。JとLは反対側'), (T, 'だからJLはDIをまたぐの')]),
-    board('別解④：t を出してK点', '大きさの比で t を作り、K ＝ J ＋ (L − J) × t でK点を出す。',
-          't ＝ J側 ÷ 両側の合計', ['t ＝ 21.6825 ÷ (21.6825 ＋ 67.3118)', '＝ 21.6825 ÷ 88.9943 ＝ 0.2436…', 'K ＝ 506.2288… ＋ 492.1798…i'],
-          [(S, '本文と同じK点！'), (T, '四捨五入して (506.23, 492.18)')]),
-    board('別解⑤：交点の式とのつながり', '分母の 88.9943 が交点の式 Conjg(L − J) × (I − D) の i の係数と同じで、交点の式は高さの比を1行にしたものだと見せる。',
-          '交点の式の分母', ['Conjg(L − J) × (I − D) のiの係数', '＝ −88.9943'],
-          [(S, '式を忘れても作り直せる！'), (T, '補助線1本と面積2つでね')]),
+    board_page('別解①：K ＝ J ＋ t × (L − J)', 'KをJからLへ t だけ進んだ点と考え、t を出せばよいことをつかむ。',
+               'b_betsu1', [('head', 'KはJからLへ、全体の何割か'), ('hl', 'K ＝ J ＋ t × (L − J)'), 't ＝ JK ÷ JL'],
+               [(S, 'tさえ分かればKが出る？'), (T, 'そう。補助線で作るの')], narration='KはJからLへ進んだ途中の点'),
+    fig_board_page('別解②：直線DIへの垂線を引く', '直線DIを延ばし、JとLから垂線を下ろすと、JK：KL が高さの比になることを見せる。', F_HOJO, 'DIを延ばしてJ・Lから垂線',
+                   'b_betsu2', [('head', '相似な直角三角形が2つ'), 'JK：KL ＝ Jの高さ：Lの高さ', ('hl', '＝ 1.68 ： 5.22')],
+                   [(S, '高さはどう出すの？'), (T, '三角形の面積で比べるの')]),
+    board_page('別解③：高さの比は面積の比', '底辺が同じDIなら面積の比は高さの比。面積の2倍を Conjg の積の i の係数で出す。',
+               'b_betsu3', [('head', '面積の2倍 ＝ iの係数'), 'Conjg(J − D) × (I − D)', '＝ 7.0977 ＋ 21.6825i', 'Conjg(L − D) × (I − D)',
+                            '＝ 231.3162 − 67.3118i', ('note', 'iの係数の符号が逆 → JとLはDIの反対側')],
+               [(S, '符号が逆。JとLは反対側'), (T, 'だからJLはDIをまたぐの')], narration='底辺が同じなら、面積の比は高さの比'),
+    board_page('別解④：t を出してK点', '大きさの比で t を作り、K ＝ J ＋ (L − J) × t でK点を出す。',
+               'b_betsu4', [('head', 't ＝ J側 ÷ 両側の合計'), 't ＝ 21.6825 ÷ (21.6825 ＋ 67.3118)', '＝ 21.6825 ÷ 88.9943 ＝ 0.2436…',
+                            'K ＝ J ＋ (L − J) × t', '＝ 506.2288… ＋ 492.1798…i', ('hl', 'K ＝ (506.23, 492.18)')],
+               [(S, '本文と同じK点！'), (T, '四捨五入すれば同じね')], narration='比から t を作ってK点へ'),
+    board_page('別解⑤：交点の式とのつながり', '分母の 88.9943 が交点の式 Conjg(L − J) × (I − D) の i の係数と同じで、交点の式は高さの比を1行にしたものだと見せる。',
+               'b_betsu5', [('head', '交点の式の分母'), 'Conjg(L − J) × (I − D) のiの係数', ('hl', '＝ −88.9943'), ('note', '大きさは両側の合計と同じ')],
+               [(S, '式を忘れても作り直せる！'), (T, '補助線と面積の比でね')], narration='交点の式は、高さの比を一行にしたもの'),
 ]
 
 # ---- 電卓版 ------------------------------------------------------------------
@@ -227,72 +223,58 @@ DK_STEPS = [
 DK_RUN, _ = DK.run(DK_STEPS, {})
 
 
-def dk_fig(name, titles, screen=True, y=380):
+def dk_fig(name, titles, screen=True):
     rows = [dict(keys=r['keys'], screen=r['screen'], display=r['display']) if screen else dict(keys=r['keys'])
             for r in DK_RUN if r['title'] in titles]
-    return dict(name=name, kind='keys', rect=DK.keys_rect(rows, y=y), steps=list(titles), screen=screen, rows=rows)
+    return dict(name=n(name), kind='keys', steps=list(titles), screen=screen, rows=rows)
 
 
-def dk_page(caption, aim, narration, words, fig, talk):
-    return dict(caption=caption, aim=aim,
-                layout='Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.',
-                panels=[
-                    dict(size='wide, top', art=WB, narration=narration, words=words),
-                    dict(size='large, middle', art='A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.', fig=fig),
-                    dict(size='short strip, bottom', art='The student presses keys on a scientific calculator; the teacher watches and nods.', chars='student left, teacher right', talk=talk),
-                ])
+def dk_page(caption, aim, bname, rows, fig, talk):
+    """式の板（何を押すか）→ キーと画面の図 → 会話"""
+    return page(caption, aim, [board_b(n(bname), rows), fig_b(fig),
+                               talk_b(talk, 'The student presses keys on a scientific calculator; the teacher watches and nods.')])
 
 
 DENTAKU = [
-    tobira('電卓でK点を出す', 'L点とK点を、キーを押す順で', 'K点も電卓で一気に！', '押す順、言えるかしら？'),
-    dk_page('電卓①：4つの点を記憶', '複素数モード・角度は度にして、H・I・D・J を A・C・D・F に記憶する。', '最初にモードと点を入れる',
-            ['複素数モード、角度は度', 'A＝H　C＝I　D＝D　F＝J'], dk_fig(f'{ID}_dk_kioku', ['H', 'I', 'D', 'J'], screen=False),
+    title_page('電卓でK点を出す', 'L点とK点を、キーを押す順で', 'K点も電卓で一気に！', '押す順、言えるかしら？'),
+    dk_page('電卓①：4つの点を記憶', '複素数モード・角度は度にして、H・I・D・J を A・C・D・F に記憶する。',
+            'b_dk1', [('head', '最初にモードと点を入れる'), '複素数モード、角度は度', 'A＝H　C＝I　D＝D　F＝J'], dk_fig('dk_kioku', ['H', 'I', 'D', 'J'], screen=False),
             [(S, 'JはFに入れるのね'), (T, 'Jのキーはないからよ')]),
     dk_page('電卓②：L点を出して記憶', 'L ＝ H ＋ (I − H) × 6.05 ÷ 12.48 を押し、四捨五入した値を打ち直して B に記憶する。',
-            'Lは丸めた値を打ち直す', ['L ＝ A ＋ (C − A) × 6.05 ÷ 12.48', 'B＝L（四捨五入した値）'], dk_fig(f'{ID}_dk_L', ['L計算', 'L']),
-            [(S, '492.10 ＋ 491.31i を記憶'), (T, '答えと同じ値で続けるの')]),
-    dict(caption='電卓③：計算の道すじと記憶の使い道', aim='このあとの式と、記憶 X・Y・E に何を入れるかを先に見せる（記憶の X は座標の X ではない）。',
-         layout='Three panels: two wide whiteboard panels and a short strip at the bottom.',
-         panels=[
-             dict(size='wide, top', art=WB, narration='残りの記憶の使い道', words=['X＝a　Y＝b', 'E＝交点のX座標']),
-             dict(size='wide, middle', art='A whiteboard with two formulas in dark navy; both are highlighted in yellow.',
-                  words=['交点のX ＝ Real((F × X − D × Y) ÷ (X − Y))', '交点のY ＝ Real((E − F) × X)']),
-             dict(size='short strip, bottom', art='The student points at the formulas; the teacher raises one wing in warning.', chars='student left, teacher right',
-                  talk=[(S, '式の文字がそのままキー！'), (T, '記憶のXは座標のXじゃないわ')]),
-         ]),
+            'b_dk2', [('head', 'Lは丸めた値を打ち直す'), 'L ＝ A ＋ (C − A) × 6.05 ÷ 12.48', 'B＝L（四捨五入した値）'], dk_fig('dk_L', ['L計算', 'L']),
+            [(S, '丸めた値を記憶するのね'), (T, '答えと同じ値で続けるの')]),
+    page('電卓③：計算の道すじと記憶の使い道', 'このあとの式と、記憶 X・Y・E に何を入れるかを先に見せる（記憶の X は座標の X ではない）。', [
+        board_b(n('b_dk3a'), [('head', '残りの記憶の使い道'), 'X＝a　Y＝b', 'E＝交点のX座標']),
+        board_b(n('b_dk3b'), [('hl', '交点のX ＝ Real((F × X − D × Y) ÷ (X − Y))'), ('hl', '交点のY ＝ Real((E − F) × X)')]),
+        talk_b([(S, '式の文字がそのままキー！'), (T, '記憶のXは座標のXじゃないわ')], 'The student points at the formulas; the teacher raises one wing in warning.')]),
     dk_page('電卓④：a を X に記憶', 'α を arg で出し、tan ＋ i にして記憶 X に入れる。かっこを2つ閉じる。',
-            'a ＝ tan(arg(L − J)) ＋ i', ['B − F の向き'], dk_fig(f'{ID}_dk_a', ['a']),
-            [(S, ') を2つ閉じるのね'), (T, 'arg と tan の2つ分よ')]),
+            'b_dk4', [('head', 'a ＝ tan(arg(L − J)) ＋ i'), 'B − F の向き'], dk_fig('dk_a', ['a']),
+            [(S, '閉じかっこを二つ押すのね'), (T, '関数二つ分よ')]),
     dk_page('電卓⑤：b を Y に記憶', 'β も同じ手順で tan ＋ i にして記憶 Y に入れる。',
-            'b ＝ tan(arg(I − D)) ＋ i', ['C − D の向き'], dk_fig(f'{ID}_dk_b', ['b']),
-            [(S, 'bは −0.3273… ＋ i'), (T, '本文の検算と同じ数ね')]),
+            'b_dk5', [('head', 'b ＝ tan(arg(I − D)) ＋ i'), 'C − D の向き', ('note', '表示 −0.3273… ＋ i は本文の検算と同じ')], dk_fig('dk_b', ['b']),
+            [(S, 'bも同じ手順ね'), (T, '本文の検算と同じ数になるわ')]),
     dk_page('電卓⑥：分子 F × X − D × Y', '分子 J × a − D × b を、記憶の文字のまま押す。',
-            '分子：J × a − D × b', ['F × X − D × Y'], dk_fig(f'{ID}_dk_bunshi', ['分子']),
+            'b_dk6', [('head', '分子：J × a − D × b'), 'F × X − D × Y'], dk_fig('dk_bunshi', ['分子']),
             [(S, '式のとおりに押すだけ'), (T, '掛け算が先。かっこは要らないわ')]),
     dk_page('電卓⑦：(X − Y) で割る', '答えが出たまま ÷ を押すと Ans に続けて計算できることと、(X − Y) のかっこを見せる。',
-            '続けて ÷ を押すと Ans から', ['÷ (a − b)'], dk_fig(f'{ID}_dk_waru', ['割る']),
-            [(S, '(X − Y) のかっこは必須ね'), (T, 'ないと Ans ÷ X − Y になるわ')]),
+            'b_dk7', [('head', '続けて ÷ を押すと Ans から'), '÷ (X − Y)', ('note', 'かっこがないと Ans ÷ X − Y になる')], dk_fig('dk_waru', ['割る']),
+            [(S, 'かっこは必ず付けるのね'), (T, '付けないと別の計算になるわ')]),
     dk_page('電卓⑧：実部を E に記憶', 'Real（実部）で交点の X 座標を取り出し、記憶 E に入れる。',
-            '実部が交点の X 座標', ['Real ＝ 実部（虚部は捨てる）'], dk_fig(f'{ID}_dk_jitsubu_x', ['Xの実部']),
-            [(S, 'E に入れておくのね'), (T, '次の Y で使うのよ')]),
+            'b_dk8', [('head', '実部が交点の X 座標'), 'Real ＝ 実部（虚部は捨てる）', 'E に記憶'], dk_fig('dk_jitsubu_x', ['Xの実部']),
+            [(S, 'Eに入れておくのね'), (T, '次のYで使うのよ')]),
     dk_page('電卓⑨：(E − F) × X', '交点の Y は、傾きの小さい JL の線から (E − J) × a で出す。',
-            '交点のYはJLの線から', ['(交点のX − J) × a'], dk_fig(f'{ID}_dk_kake', ['Yの掛け算']),
+            'b_dk9', [('head', '交点のYはJLの線から'), '(交点のX − J) × a', 'キーでは (E − F) × X'], dk_fig('dk_kake', ['Yの掛け算']),
             [(S, '虚部は使わない？'), (T, '使わないわ。実部だけ')]),
-    dict(caption='電卓⑩：実部が Y、K点が出る', aim='Real で交点の Y 座標を取り出し、小数第3位を四捨五入してK点にする。',
-         layout='Three panels: a large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.',
-         panels=[
-             dict(size='large, top', art='A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.',
-                  narration='実部が交点の Y 座標', fig=dk_fig(f'{ID}_dk_jitsubu_y', ['Yの実部'], y=110)),
-             dict(size='wide, middle', art=WB, words=['K ＝ 506.23 ＋ 492.18i', '小数第3位を四捨五入']),
-             dict(size='short strip, bottom', art='The student cheers with the calculator raised; the teacher smiles.', chars='student left, teacher right',
-                  talk=[(S, 'K点が出た！'), (T, '本文の答えと同じね')]),
-         ]),
-    tsumazuki('記憶のXに交点のXを入れる？', '待ちなさい！', '記憶のXには何を入れた？', 'aでした！座標じゃない',
-              ['記憶 X ＝ a（tanα ＋ i）', '記憶 Y ＝ b（tanβ ＋ i）', '交点のX座標は E'],
-              'On the card, three labeled memory boxes in blue.', '記憶のXと座標のX'),
-    matome('電卓でK点を出す順', ['H・I を記憶し L を出して B に', 'D・J を D・F に記憶', 'tan(arg(…)) ＋ i を X・Y に',
-                              'F × X − D × Y、÷ (X − Y)、Real → E', '(E − F) × X の実部が Y'],
-           'キーの順が言える！', '本番もこの順よ'),
+    page('電卓⑩：実部が Y、K点が出る', 'Real で交点の Y 座標を取り出し、小数第3位を四捨五入してK点にする。', [
+        fig_b(dk_fig('dk_jitsubu_y', ['Yの実部']), '実部が交点のY座標'),
+        board_b(n('b_dk10'), [('hl', 'K ＝ 506.23 ＋ 492.18i'), ('note', '小数第3位を四捨五入')]),
+        talk_b([(S, 'K点が出た！'), (T, '本文の答えと同じね')], 'The student cheers with the calculator raised; the teacher smiles.')]),
+    stop_page('記憶のXと座標のX', '記憶のXに交点のXを入れる？', 'b_dk_tsumazuki',
+              [('head', '記憶のXと座標のX'), '記憶 X ＝ a（tanα ＋ i）', '記憶 Y ＝ b（tanβ ＋ i）', ('hl', '交点のX座標は E')],
+              '記憶のXには何を入れた？', 'aでした！座標じゃない'),
+    summary_page('dk_matome', '電卓でK点を出す順', ['H・I を記憶し L を出して B に', 'D・J を D・F に記憶', 'tan(arg(…)) ＋ i を X・Y に',
+                                    'F × X − D × Y、÷ (X − Y)、Real → E', '(E − F) × X の実部が Y'],
+                 'キーの順が言える！', '本番もこの順よ'),
 ]
 
 MANGA = dict(

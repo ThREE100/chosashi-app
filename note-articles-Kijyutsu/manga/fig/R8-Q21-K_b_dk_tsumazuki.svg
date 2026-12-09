@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 583">
+<rect x="0" y="0" width="944" height="583" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="577" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="140.2" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">記憶のXと座標のX</text>
+<line x1="249.5" y1="185.5" x2="694.5" y2="185.5" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="249.0" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">記憶 X ＝ a（tanα ＋ i）</text>
+<text x="472.0" y="346.5" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">記憶 Y ＝ b（tanβ ＋ i）</text>
+<rect x="263.0" y="410.0" width="418.0" height="68.0" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="444.0" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">交点のX座標は E</text>
+</svg>

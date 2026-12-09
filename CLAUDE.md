@@ -463,6 +463,7 @@ I点はBCとY＝485.26の交点で I ＝ B ＋ (C − B) × 0.57 ÷ 10.57 ＝（
 ## 記述式（第21問・第22問）の学習まんが（`note-articles-Kijyutsu/manga/`、2026-12-09追加）
 
 会話形式の記事を原作に、1問を3〜4の編（全体像・計算・申請書・図面）に分けた学習まんがのプロンプトを作る。型は`note-articles-Kijyutsu/manga/KATA.md`（毎日ドリル夜の型と部品〈`daily-drill/manga/pm/src/`〉をそのまま読み込む。択一用の○×の8ページ型は使わない）。台本`src/ep_*.py`→`src/build.py`→`src/check.py`（NG 0件。座標・答えは原作の照合スクリプトと突き合わせる）。試作はR8第21問の計算編「K点の出し方」（本文16・別解・電卓版）。生成物は手で直さない。
+**はめ込み方式**（2026-12-09 ユーザー指示。画像はCodexで生成）：図・計算式・数・電卓のキーと表示は、すべてClaudeが作ったPNG（`manga/fig/`。式は`src/shiki.py`の「式の板」）にし、画像生成AIには白い枠を空けさせ、生成後に`tools/gakushu_manga/paste_fig.py`で貼る。吹き出し・ナレーション・絵の中の語には数字も式も入れない（`check.py`が確かめる）。コマと枠の位置は`src/koma.py`がページのpxで決める。Codexの指示文は`-codex-instructions.md`（A：GitHubから読む／B：ZIPを手で渡す）。手渡し用のZIPは`build.py --zip <出力先>`で作る。
 
 ## 記述式の会話形式記事の全年度照らし直し(2026-10-02追加)
 

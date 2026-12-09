@@ -53,3 +53,21 @@ def fig_rel(name):
 
 def fig_url(f):
     return RAW + fig_rel(f['name'])
+
+
+def make_svg(f, P):
+    """図の SVG：式の板（shiki）は shiki.py、ほかは毎日ドリル夜と同じ figs.py"""
+    if f['kind'] == 'shiki':
+        import shiki
+        return shiki.make_svg(f)
+    import figs
+    return figs.make_svg(f, P)
+
+
+AI_BAN = r'[0-9０-９]|[＝=×÷＋+−\-*/^√∠°′″]|Conjg|Real|arg|tan|Ans|Abs'
+
+
+def board_texts(pages):
+    """式の板の中の文字（Claude が描く数・式）"""
+    import shiki
+    return [t for pg in pages for p in pg['panels'] if p.get('fig') and p['fig']['kind'] == 'shiki' for t in shiki.texts(p['fig'])]

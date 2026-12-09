@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 644">
+<rect x="0" y="0" width="944" height="644" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="638" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="142.3" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">傾きを使った直線の式が2本</text>
+<line x1="213.4" y1="176.7" x2="730.6" y2="176.7" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="224.9" font-size="37.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Jの線：Y − 492.46 ＝ tanα ×（X − 510.78）</text>
+<text x="472.0" y="298.9" font-size="37.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Dの線：Y − 490.69 ＝ tanβ ×（X − 510.78）</text>
+<text x="472.0" y="363.7" font-size="30.4" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Yを消して、点に a・b を掛ける</text>
+<rect x="70.1" y="402.8" width="803.8" height="51.6" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="428.6" font-size="37.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">X ＝ Real((J × a − D × b) ÷ (a − b))</text>
+<text x="472.0" y="502.6" font-size="37.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">J × a の実部 ＝ 510.78 × tanα − 492.46</text>
+</svg>

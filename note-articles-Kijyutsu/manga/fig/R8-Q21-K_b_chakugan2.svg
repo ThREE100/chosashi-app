@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 691">
+<rect x="0" y="0" width="944" height="691" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="685" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="157.5" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">点はXとYの2つ。条件も2つ</text>
+<line x1="135.0" y1="202.8" x2="809.0" y2="202.8" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="266.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K：JL上 ＋ DI上 → 交点</text>
+<text x="472.0" y="363.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">L：HI上 ＋ MからX軸方向に6.05m</text>
+<text x="472.0" y="449.2" font-size="40.0" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">求める点から逆にたどる</text>
+<rect x="242.5" y="500.8" width="459.0" height="68.0" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="534.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K ← L ← H・I・M</text>
+</svg>

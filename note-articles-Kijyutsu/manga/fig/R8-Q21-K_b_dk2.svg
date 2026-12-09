@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 438">
+<rect x="0" y="0" width="944" height="438" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="432" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="116.5" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Lは丸めた値を打ち直す</text>
+<line x1="185.3" y1="161.7" x2="758.7" y2="161.7" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="225.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">L ＝ A ＋ (C − A) × 6.05 ÷ 12.48</text>
+<text x="472.0" y="322.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">B＝L（四捨五入した値）</text>
+</svg>

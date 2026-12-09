@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 738">
+<rect x="0" y="0" width="944" height="738" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="732" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="158.8" font-size="48.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Yは傾きの小さいJLの式で</text>
+<line x1="187.6" y1="198.9" x2="756.4" y2="198.9" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="255.3" font-size="44.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Y ＝ 492.46 ＋ (X − 510.78) × tanα</text>
+<text x="472.0" y="341.9" font-size="44.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">＝ 492.46 ＋ (−4.5511…) × 0.0615…</text>
+<text x="472.0" y="428.5" font-size="44.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">＝ 492.46 − 0.2801… ＝ 492.1798…</text>
+<text x="472.0" y="504.4" font-size="35.5" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文の注3：小数第3位を四捨五入</text>
+<rect x="190.5" y="550.2" width="563.0" height="60.4" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="580.3" font-size="44.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K ＝ (506.23, 492.18)</text>
+</svg>

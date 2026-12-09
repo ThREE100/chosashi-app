@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 448">
+<rect x="0" y="0" width="944" height="448" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="442" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="113.5" font-size="39.5" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">調査図素図の注5</text>
+<line x1="321.6" y1="146.5" x2="622.4" y2="146.5" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="192.9" font-size="36.5" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Hから斜めに6.05m → (491.40, 490.94) ではない</text>
+<text x="472.0" y="264.2" font-size="36.5" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">MからX軸方向に6.05m</text>
+<rect x="269.9" y="310.6" width="404.2" height="49.7" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="335.5" font-size="36.5" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">X軸方向 ＝ 北（真北）</text>
+</svg>

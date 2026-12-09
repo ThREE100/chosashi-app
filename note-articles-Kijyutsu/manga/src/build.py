@@ -1,12 +1,14 @@
 """過去問 記述式の学習まんが：台本（src/ep_*.py）から、図（fig/）・note記事・画像プロンプト・Codex/ChatGPT用の貼り付け文を作る。
-使い方：python3 note-articles-Kijyutsu/manga/src/build.py [--nofig]（生成物は手で直さない）"""
+使い方：python3 note-articles-Kijyutsu/manga/src/build.py [--nofig] [--zip <出力先>]（生成物は手で直さない）
+はめ込み方式：画像生成AIには図・式・数を描かせず、白い枠を空けさせる。あとで paste_fig.py が fig/ の PNG を貼る。
+--zip を付けると、手で Codex に渡すための ZIP（プロンプト・図・paste_fig.py・指示文）を出力先に作る。"""
 import glob
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kcommon import OUT, FIG, REL, problem, scripts, fig_rel, fig_url  # noqa: E402
+from kcommon import OUT, FIG, REL, problem, scripts, fig_rel, fig_url, make_svg  # noqa: E402
 from manga_core import prompts_md, figs_of, alt_pages  # noqa: E402
-from manga_instr import instructions  # noqa: E402
+import instr as INSTR  # noqa: E402
 
 KATA = 'note-articles-Kijyutsu/manga/KATA.md'
 
@@ -42,7 +44,6 @@ def all_figs(M):
 
 
 def write_figs(M, P):
-    import figs as F    # daily-drill/manga/pm/src/figs.py（夜のドリルと同じ作図）
     from playwright.sync_api import sync_playwright
     os.makedirs(FIG, exist_ok=True)
     with sync_playwright() as pw:
@@ -50,7 +51,7 @@ def write_figs(M, P):
         br = pw.chromium.launch(executable_path=exe[0]) if exe else pw.chromium.launch()
         pg = br.new_page()
         for f in all_figs(M):
-            svg = F.make_svg(f, P)
+            svg = make_svg(f, P)
             open(os.path.join(FIG, f['name'] + '.svg'), 'w', encoding='utf-8').write(svg)
             w, h = f['rect'][2] * 2, f['rect'][3] * 2
             pg.set_viewport_size({'width': w, 'height': h})
@@ -71,16 +72,10 @@ def build(M, with_fig=True):
     os.makedirs(os.path.join(OUT, sub), exist_ok=True)
     pr = prompts_md(f"{P['title']} {M['hen']} 学習まんがの画像プロンプト",
                     [f"記事：`{base}.md`。問題データ：`note-articles-Kijyutsu/manga/data/{M['problem']}.json`（座標・答えはここから。原作の照合スクリプトと同じ値）。全{len(M['pages'])}ページ、1ページ＝1枚（1024×1536）。",
-                     "図は Claude が問題データから作った正確な図（`fig/`）。漫画の中にそのまま置かせ、画像生成AIに描き直させない。"],
-                    M['pages'], fp, M['header'], M['header_scene'], url_of=fig_url, alt=[a for a in (M.get('betsukai'), M.get('dentaku')) if a])
-    figs_l = [(k, f['name'], fig_rel(f['name'])) for k, _, f in figs_of(M['pages'])]
-    alt_l = [(k, p['caption'], [x['fig']['name'] for x in p['panels'] if x.get('fig')]) for k, p in alt_pages(M.get('betsukai'))]
-    dk = M.get('dentaku')
-    extra = [(dk['label'], f"{dk['label']}（同じファイルの後ろ。単独で読む版。全{dk['total']}ページで、1ページ目から順に作る。図のあるページは図のPNGを添付する）：",
-              [(k, p['caption'], [x['fig']['name'] for x in p['panels'] if x.get('fig')]) for k, p in alt_pages(dk)])] if dk else None
-    cx, gp = instructions(f"{P['title']} {M['hen']}", f"{REL}{sub}/{base}_prompts.md", M['pages'], fp, KATA, figs=figs_l, alt=alt_l, extra=extra)
-    out = {f"{sub}/{base}.md": article(M, P), f"{sub}/{base}_prompts.md": pr,
-           f"{sub}/{base}-codex-instructions.md": cx, f"{sub}/{base}-chatgpt-github-instructions.md": gp}
+                     "はめ込み方式：図・計算式・数・電卓のキーと表示は、Claude が作った正確な画像（`fig/`）。画像生成AIには白い枠を空けさせ、生成後に `tools/gakushu_manga/paste_fig.py` で貼る（吹き出し・ナレーションには数字も式も入れていない）。"],
+                    M['pages'], fp, M['header'], M['header_scene'], url_of=fig_url, alt=[a for a in (M.get('betsukai'), M.get('dentaku')) if a], blank=True)
+    cx = INSTR.codex(M, f"{P['title']} {M['hen']}", f"{REL}{sub}/{base}_prompts.md", fp, KATA)
+    out = {f"{sub}/{base}.md": article(M, P), f"{sub}/{base}_prompts.md": pr, f"{sub}/{base}-codex-instructions.md": cx}
     for k, v in out.items():
         open(os.path.join(OUT, k), 'w', encoding='utf-8').write(v)
     return out
@@ -90,3 +85,9 @@ if __name__ == '__main__':
     for M in scripts():
         build(M, with_fig='--nofig' not in sys.argv)
         print(M['id'], len(M['pages']), 'ページ')
+        if '--zip' in sys.argv:
+            d = sys.argv[sys.argv.index('--zip') + 1]
+            pre = os.path.join(OUT, M['dir'], M['base'])
+            zp, nf = INSTR.pack(M, d, pre + '_prompts.md', pre + '-codex-instructions.md', FIG,
+                                os.path.join(OUT, '..', '..', 'tools', 'gakushu_manga', 'paste_fig.py'), f"記述式漫画_{M['id']}")
+            print('ZIP', zp, f'図{nf}枚')

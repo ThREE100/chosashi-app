@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 688">
+<rect x="0" y="0" width="944" height="688" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="682" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="136.7" font-size="29.4" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">X は、この分数の実部</text>
+<text x="472.0" y="201.3" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">J × a − D × b</text>
+<line x1="317.9" y1="230.6" x2="626.1" y2="230.6" stroke="#1b2a4a" stroke-width="3"/>
+<text x="472.0" y="260.0" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">a − b</text>
+<rect x="28.0" y="304.0" width="888.0" height="64.2" fill="#e8edf6"/>
+<text x="189.8" y="336.1" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">入力</text>
+<text x="633.8" y="336.1" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">表示</text>
+<text x="189.8" y="400.3" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">J × a − D × b</text>
+<text x="633.8" y="400.3" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">196.8775… ＋ 190.9432…i</text>
+<text x="189.8" y="464.5" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Ans ÷ (a − b)</text>
+<text x="633.8" y="464.5" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">506.2288… ＋ 490.9701…i</text>
+<rect x="28.0" y="496.6" width="888.0" height="64.2" fill="#fff3a3"/>
+<text x="189.8" y="528.8" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Real(Ans)</text>
+<text x="633.8" y="528.8" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">506.2288…</text>
+<rect x="28.0" y="304.0" width="888.0" height="256.9" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="368.2" x2="916.0" y2="368.2" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="432.4" x2="916.0" y2="432.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="496.6" x2="916.0" y2="496.6" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="351.6" y1="304.0" x2="351.6" y2="560.9" stroke="#1b2a4a" stroke-width="1.5"/>
+</svg>

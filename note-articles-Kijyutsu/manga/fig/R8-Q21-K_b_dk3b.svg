@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 296">
+<rect x="0" y="0" width="944" height="296" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="290" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<rect x="28.0" y="87.2" width="888.0" height="49.9" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="112.2" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">交点のX ＝ Real((F × X − D × Y) ÷ (X − Y))</text>
+<rect x="175.3" y="158.8" width="593.5" height="49.9" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="183.8" font-size="36.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">交点のY ＝ Real((E − F) × X)</text>
+</svg>

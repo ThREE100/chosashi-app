@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 766">
+<rect x="0" y="0" width="944" height="766" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="760" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="157.4" font-size="49.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">電卓でK点を出す順</text>
+<line x1="260.9" y1="198.4" x2="683.1" y2="198.4" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="256.0" font-size="45.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">H・I を記憶し L を出して B に</text>
+<text x="472.0" y="344.5" font-size="45.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">D・J を D・F に記憶</text>
+<text x="472.0" y="432.9" font-size="45.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">tan(arg(…)) ＋ i を X・Y に</text>
+<text x="472.0" y="521.3" font-size="45.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">F × X − D × Y、÷ (X − Y)、Real → E</text>
+<text x="472.0" y="609.8" font-size="45.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">(E − F) × X の実部が Y</text>
+</svg>

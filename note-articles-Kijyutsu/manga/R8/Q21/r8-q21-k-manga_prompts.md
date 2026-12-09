@@ -1,7 +1,7 @@
 # 令和8年度 第21問（土地） 計算編　K点の出し方 学習まんがの画像プロンプト
 
 記事：`r8-q21-k-manga.md`。問題データ：`note-articles-Kijyutsu/manga/data/R8-Q21.json`（座標・答えはここから。原作の照合スクリプトと同じ値）。全16ページ、1ページ＝1枚（1024×1536）。
-図は Claude が問題データから作った正確な図（`fig/`）。漫画の中にそのまま置かせ、画像生成AIに描き直させない。
+はめ込み方式：図・計算式・数・電卓のキーと表示は、Claude が作った正確な画像（`fig/`）。画像生成AIには白い枠を空けさせ、生成後に `tools/gakushu_manga/paste_fig.py` で貼る（吹き出し・ナレーションには数字も式も入れていない）。
 
 ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付する（シートはリポジトリにない）。「鳥が先生、女性が生徒です。名前は画像に書かないでください」と添えてから、1ページずつ貼る。2ページ目からは同じチャットで続ける。
 
@@ -11,24 +11,56 @@ ChatGPT・Codexには、キャラクターシート_トリ先生_01〜03 と キ
 
 | ページ | 図のファイル | 置く枠（x, y, 幅, 高さ px） | URL |
 |---|---|---|---|
-| 2 | `R8-Q21-K_mondai.png` | 40, 110, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_mondai.png |
-| 6 | `R8-Q21-K_L.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_L.png |
-| 8 | `R8-Q21-K_zentai.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_zentai.png |
-| 9 | `R8-Q21-K_houkou_a.png` | 40, 110, 464, 325 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_houkou_a.png |
-| 9 | `R8-Q21-K_houkou_b.png` | 520, 110, 464, 325 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_houkou_b.png |
-| 14 | `R8-Q21-K_kotae.png` | 40, 380, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_kotae.png |
-| 別解9 | `R8-Q21-K_hojosen.png` | 158, 110, 708, 496 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_hojosen.png |
-| 電卓版2 | `R8-Q21-K_dk_kioku.png` | 40, 380, 944, 355 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_kioku.png |
-| 電卓版3 | `R8-Q21-K_dk_L.png` | 40, 380, 944, 474 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_L.png |
-| 電卓版5 | `R8-Q21-K_dk_a.png` | 40, 380, 944, 279 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_a.png |
-| 電卓版6 | `R8-Q21-K_dk_b.png` | 40, 380, 944, 279 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_b.png |
-| 電卓版7 | `R8-Q21-K_dk_bunshi.png` | 40, 380, 944, 279 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_bunshi.png |
-| 電卓版8 | `R8-Q21-K_dk_waru.png` | 40, 380, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_waru.png |
-| 電卓版9 | `R8-Q21-K_dk_jitsubu_x.png` | 40, 380, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_jitsubu_x.png |
-| 電卓版10 | `R8-Q21-K_dk_kake.png` | 40, 380, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_kake.png |
-| 電卓版11 | `R8-Q21-K_dk_jitsubu_y.png` | 40, 110, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_jitsubu_y.png |
+| 2 | `R8-Q21-K_mondai.png` | 40, 84, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_mondai.png |
+| 3 | `R8-Q21-K_b_chakugan1.png` | 40, 84, 944, 818 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_chakugan1.png |
+| 4 | `R8-Q21-K_b_chakugan2.png` | 40, 84, 944, 691 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_chakugan2.png |
+| 5 | `R8-Q21-K_b_tsumazuki_L.png` | 40, 326, 944, 448 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_tsumazuki_L.png |
+| 6 | `R8-Q21-K_L.png` | 40, 84, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_L.png |
+| 6 | `R8-Q21-K_b_L.png` | 40, 793, 944, 467 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_L.png |
+| 7 | `R8-Q21-K_b_tsumazuki_K.png` | 40, 326, 944, 615 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_tsumazuki_K.png |
+| 8 | `R8-Q21-K_zentai.png` | 40, 84, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_zentai.png |
+| 8 | `R8-Q21-K_b_zentai.png` | 40, 793, 944, 344 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_zentai.png |
+| 9 | `R8-Q21-K_houkou_a.png` | 40, 84, 448, 314 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_houkou_a.png |
+| 9 | `R8-Q21-K_houkou_b.png` | 536, 84, 448, 314 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_houkou_b.png |
+| 9 | `R8-Q21-K_b_houkou.png` | 40, 446, 944, 476 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_houkou.png |
+| 10 | `R8-Q21-K_b_tan.png` | 40, 84, 944, 781 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_tan.png |
+| 11 | `R8-Q21-K_b_shiki.png` | 40, 84, 944, 644 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_shiki.png |
+| 12 | `R8-Q21-K_b_x.png` | 40, 84, 944, 688 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_x.png |
+| 13 | `R8-Q21-K_b_y.png` | 40, 84, 944, 738 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_y.png |
+| 14 | `R8-Q21-K_kotae.png` | 40, 436, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_kotae.png |
+| 14 | `R8-Q21-K_b_kensan.png` | 40, 1145, 944, 351 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_kensan.png |
+| 15 | `R8-Q21-K_b_tejun.png` | 40, 40, 944, 960 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_tejun.png |
+| 16 | `R8-Q21-K_matome.png` | 40, 40, 944, 836 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_matome.png |
+| 別解8 | `R8-Q21-K_b_betsu1.png` | 40, 84, 944, 470 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_betsu1.png |
+| 別解9 | `R8-Q21-K_hojosen.png` | 40, 84, 944, 661 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_hojosen.png |
+| 別解9 | `R8-Q21-K_b_betsu2.png` | 40, 793, 944, 344 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_betsu2.png |
+| 別解10 | `R8-Q21-K_b_betsu3.png` | 40, 84, 944, 818 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_betsu3.png |
+| 別解11 | `R8-Q21-K_b_betsu4.png` | 40, 84, 944, 772 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_betsu4.png |
+| 別解12 | `R8-Q21-K_b_betsu5.png` | 40, 84, 944, 561 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_betsu5.png |
+| 電卓版2 | `R8-Q21-K_b_dk1.png` | 40, 40, 944, 457 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk1.png |
+| 電卓版2 | `R8-Q21-K_dk_kioku.png` | 40, 545, 944, 355 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_kioku.png |
+| 電卓版3 | `R8-Q21-K_b_dk2.png` | 40, 40, 944, 438 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk2.png |
+| 電卓版3 | `R8-Q21-K_dk_L.png` | 40, 526, 944, 474 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_L.png |
+| 電卓版4 | `R8-Q21-K_b_dk3a.png` | 40, 40, 944, 457 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk3a.png |
+| 電卓版4 | `R8-Q21-K_b_dk3b.png` | 40, 545, 944, 296 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk3b.png |
+| 電卓版5 | `R8-Q21-K_b_dk4.png` | 40, 40, 944, 329 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk4.png |
+| 電卓版5 | `R8-Q21-K_dk_a.png` | 40, 417, 944, 279 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_a.png |
+| 電卓版6 | `R8-Q21-K_b_dk5.png` | 40, 40, 944, 426 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk5.png |
+| 電卓版6 | `R8-Q21-K_dk_b.png` | 40, 514, 944, 279 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_b.png |
+| 電卓版7 | `R8-Q21-K_b_dk6.png` | 40, 40, 944, 329 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk6.png |
+| 電卓版7 | `R8-Q21-K_dk_bunshi.png` | 40, 417, 944, 279 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_bunshi.png |
+| 電卓版8 | `R8-Q21-K_b_dk7.png` | 40, 40, 944, 426 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk7.png |
+| 電卓版8 | `R8-Q21-K_dk_waru.png` | 40, 514, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_waru.png |
+| 電卓版9 | `R8-Q21-K_b_dk8.png` | 40, 40, 944, 457 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk8.png |
+| 電卓版9 | `R8-Q21-K_dk_jitsubu_x.png` | 40, 545, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_jitsubu_x.png |
+| 電卓版10 | `R8-Q21-K_b_dk9.png` | 40, 40, 944, 457 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk9.png |
+| 電卓版10 | `R8-Q21-K_dk_kake.png` | 40, 545, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_kake.png |
+| 電卓版11 | `R8-Q21-K_dk_jitsubu_y.png` | 40, 84, 944, 217 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_jitsubu_y.png |
+| 電卓版11 | `R8-Q21-K_b_dk10.png` | 40, 349, 944, 296 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk10.png |
+| 電卓版12 | `R8-Q21-K_b_dk_tsumazuki.png` | 40, 326, 944, 583 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_b_dk_tsumazuki.png |
+| 電卓版13 | `R8-Q21-K_dk_matome.png` | 40, 40, 944, 766 | https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_matome.png |
 
-図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。
+図の枠は白いまま空けさせる（画像生成AIに図・式・数を描かせない）。生成したら必ず `tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼る。
 
 ## 1ページ目：扉：K点を求める
 
@@ -45,22 +77,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one very large title panel filling the top three quarters of the page, and one wide short strip panel across the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (very large, top three quarters): Title page. The student sits at a study desk holding a big question card, smiling confidently. The bird teacher peeks in from the right edge with narrowed eyes. Large title lettering at the top in dark navy with the key word on a yellow highlighter band; the question is written on the card.
+PANEL 1 (row 1, full width): Title page. The student sits at a study desk holding a big question card, smiling confidently. The bird teacher peeks in from the right edge with narrowed eyes. Large title lettering at the top in dark navy with the key word on a yellow highlighter band; the question is written on the card.
+      panel position (page pixels): x 24–1000, y 24–1276
       characters: student at center-left (large), teacher peeking from the right edge
-      words inside the drawing (exactly these, nothing else): 「K点を求める」、「問2　K点の座標を求めなさい」
-PANEL 2 (wide short strip across the bottom): The student gives a confident thumbs-up; the teacher crosses his wings, unimpressed.
+      words inside the drawing (exactly these, nothing else): 「K点を求める」、「K点の座標を求めなさい」
+PANEL 2 (row 2, full width): The student gives a confident thumbs-up; the teacher crosses his wings, unimpressed.
+      panel position (page pixels): x 24–1000, y 1292–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「K点の座標を探します！」
       - speech bubble from the TEACHER (tail points at the teacher): 「……どこにも書いてないわよ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 2ページ目：図で見る：K点とL点はどこ？
@@ -70,7 +104,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 2 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_mondai.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_mondai.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -80,26 +114,29 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one tall panel filling the top 60 percent of the page holding an exact figure, a wide panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (tall, top 60 percent): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_mondai.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_mondai.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x661 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「甲土地2番19と乙土地2番42」
-PANEL 2 (wide, middle): The teacher points up at the figure with one wing; the student leans in.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–761
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x661 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_mondai.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「甲土地と乙土地」
+PANEL 2 (row 2, full width): The teacher points up at the figure with one wing; the student leans in.
+      panel position (page pixels): x 24–1000, y 777–1276
       characters: student left, teacher right
       - speech bubble from the TEACHER (tail points at the teacher): 「黒丸は座標がある点。赤い白丸は？」
       - speech bubble from the STUDENT (tail points at the student): 「KとL。座標が省略されてます」
-PANEL 3 (short strip, bottom): The student scratches her head, puzzled.
+PANEL 3 (row 3, full width): The student scratches her head, puzzled.
+      panel position (page pixels): x 24–1000, y 1292–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「どこから手をつければ……」
       - speech bubble from the TEACHER (tail points at the teacher): 「決め方は必ず注にあるの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 3ページ目：着眼点①：注の文を図形の言葉に訳す
@@ -109,6 +146,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 3 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_chakugan1.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -117,25 +156,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels stacked vertically: two wide whiteboard panels and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「調査図素図の注4」
-      words inside the drawing (exactly these, nothing else): 「K点は、J点とL点を結ぶ直線上で、」、「かつ、D点とI点を結ぶ直線上の点」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「図形の言葉に訳すと」
-      words inside the drawing (exactly these, nothing else): 「直線JLの上　＋　直線DIの上」、「→ 2直線の交点」
-PANEL 3 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–918
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x818 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_chakugan1.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「注の文を図形の言葉に訳す」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 934–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「直線上が2つ……交点だ！」
+      - speech bubble from the STUDENT (tail points at the student): 「直線上が二つ……交点だ！」
       - speech bubble from the TEACHER (tail points at the teacher): 「そう。訳せば型が見えるの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 4ページ目：着眼点②：条件を2つ数え、芋づるでたどる
@@ -145,6 +183,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 4 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_chakugan2.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -153,25 +193,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels stacked vertically: two wide whiteboard panels and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「点はXとYの2つ。条件も2つ」
-      words inside the drawing (exactly these, nothing else): 「K：JL上 ＋ DI上 → 交点」、「L：HI上 ＋ MからX軸方向に6.05m」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「求める点から逆にたどる」
-      words inside the drawing (exactly these, nothing else): 「K ← L ← H・I・M」
-PANEL 3 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–791
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x691 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_chakugan2.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「条件を数えて、芋づるでたどる」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 807–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「Lの座標がない！先にLだ」
       - speech bubble from the TEACHER (tail points at the teacher): 「余白に矢印で書いておくの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 5ページ目：つまずき：L点の向き
@@ -181,6 +220,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 5 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_tsumazuki_L.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -189,26 +230,31 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: two small panels side by side on top, and one very large panel filling the bottom two thirds.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 4 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (small, top left): The student points at the question card confidently.
+PANEL 1 (row 1, left half): The student points at the question card confidently.
+      panel position (page pixels): x 24–504, y 24–294
       characters: student only
-      - speech bubble from the STUDENT (tail points at the student): 「Hから斜めに6.05m進みます！」
-PANEL 2 (small, top right): The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.
+      - speech bubble from the STUDENT (tail points at the student): 「Hから斜めに進みます！」
+PANEL 2 (row 1, right half): The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.
+      panel position (page pixels): x 520–1000, y 24–294
       characters: teacher only
       - speech bubble from the TEACHER (tail points at the teacher): 「待ちなさい！」
-PANEL 3 (very large, bottom two thirds): The teacher holds up a giant card toward the reader; the student, on the left, sweats and leans back in surprise. On the card, a point M with a straight arrow pointing up (north), drawn in blue.
-      characters: student left, teacher right, both medium size
-      - speech bubble from the TEACHER (tail points at the teacher): 「注5を読んで。どこから、どの向き？」
+PANEL 3 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 310–790
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x448 pixels with its top-left corner at x=40, y=326 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_tsumazuki_L.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 4 (row 3, full width): The teacher points at the board; the student sweats and leans back in surprise.
+      panel position (page pixels): x 24–1000, y 806–1512
+      characters: student left, teacher right
+      - speech bubble from the TEACHER (tail points at the teacher): 「注を読んで。どこから、どの向き？」
       - speech bubble from the STUDENT (tail points at the student): 「Mから、X軸方向……真北！」
-      words inside the drawing (exactly these, nothing else): 「調査図素図の注5」、「M点からX軸方向に6.05m」、「X軸方向 ＝ 北」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 4 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 6ページ目：L点：Mから真北に6.05m
@@ -218,7 +264,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 6 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_L.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_L.png」、「R8-Q21-K_b_L.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -228,25 +274,27 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_L.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_L.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–761
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x661 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_L.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「HI上で、Mの真北の点がL」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「HからIでXは12.48増える」
-      words inside the drawing (exactly these, nothing else): 「LのX ＝ 486.05 ＋ 6.05 ＝ 492.10」、「L ＝ H ＋ (I − H) × 6.05 ÷ 12.48」、「＝ 492.10 ＋ 491.3098…i」
-PANEL 3 (short strip, bottom): The student points at the figure; the teacher nods.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 777–1276
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x467 pixels with its top-left corner at x=40, y=793 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_L.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student points up at the figure; the teacher nods.
+      panel position (page pixels): x 24–1000, y 1292–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「L (492.10, 491.31)！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「Mの真北。Y座標が同じね」
+      - speech bubble from the STUDENT (tail points at the student): 「Mの真北だから、Yが同じ！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。Y座標はMと同じね」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 7ページ目：つまずき：ほとんど真南
@@ -256,6 +304,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 7 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_tsumazuki_K.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -264,26 +314,31 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: two small panels side by side on top, and one very large panel filling the bottom two thirds.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 4 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (small, top left): The student points at the question card confidently.
+PANEL 1 (row 1, left half): The student points at the question card confidently.
+      panel position (page pixels): x 24–504, y 24–294
       characters: student only
       - speech bubble from the STUDENT (tail points at the student): 「Jの真南でDIと交わる点！」
-PANEL 2 (small, top right): The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.
+PANEL 2 (row 1, right half): The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.
+      panel position (page pixels): x 520–1000, y 24–294
       characters: teacher only
       - speech bubble from the TEACHER (tail points at the teacher): 「待ちなさい！」
-PANEL 3 (very large, bottom two thirds): The teacher holds up a giant card toward the reader; the student, on the left, sweats and leans back in surprise. On the card, a nearly vertical line from J to L that leans slightly, and a dotted straight-down line from J for comparison, both in blue.
-      characters: student left, teacher right, both medium size
-      - speech bubble from the TEACHER (tail points at the teacher): 「L − J を見て。本当に真南？」
-      - speech bubble from the STUDENT (tail points at the student): 「東に1.15ずれてる……」
-      words inside the drawing (exactly these, nothing else): 「L − J ＝ −18.68 − 1.15i」、「JLは真南ではない」、「真南に下ろすとJLから外れる」
+PANEL 3 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 310–957
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x615 pixels with its top-left corner at x=40, y=326 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_tsumazuki_K.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 4 (row 3, full width): The teacher points at the board; the student sweats and leans back in surprise.
+      panel position (page pixels): x 24–1000, y 973–1512
+      characters: student left, teacher right
+      - speech bubble from the TEACHER (tail points at the teacher): 「LとJの差を見て。本当に真南？」
+      - speech bubble from the STUDENT (tail points at the student): 「少し傾いてる……」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 4 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 8ページ目：交点①：全体像
@@ -293,7 +348,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 8 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_zentai.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_zentai.png」、「R8-Q21-K_b_zentai.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -303,25 +358,27 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_zentai.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_zentai.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–761
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x661 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_zentai.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「直線JLと直線DIが交わる点がK」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「交点の道すじ」
-      words inside the drawing (exactly these, nothing else): 「① 方向角　② tan ＋ i　③ X　④ Y」、「⑤ 図と検算で確かめる」
-PANEL 3 (short strip, bottom): The student points at the figure; the teacher nods.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 777–1153
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x344 pixels with its top-left corner at x=40, y=793 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_zentai.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student points up at the figure; the teacher nods.
+      panel position (page pixels): x 24–1000, y 1169–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「未知数はXとYの2つ」
-      - speech bubble from the TEACHER (tail points at the teacher): 「だから線の式も2本使うの」
+      - speech bubble from the STUDENT (tail points at the student): 「求めるのはXとYの二つ」
+      - speech bubble from the TEACHER (tail points at the teacher): 「だから線の式も二本使うの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 9ページ目：交点②：2本の向きを方向角で表す
@@ -331,7 +388,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 9 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_houkou_a.png」、「R8-Q21-K_houkou_b.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_houkou_a.png」、「R8-Q21-K_houkou_b.png」、「R8-Q21-K_b_houkou.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -341,28 +398,31 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: two exact figures side by side on top, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 4 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (top left): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_houkou_a.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_houkou_a.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 464x325 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 1 (row 1, left half): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–504, y 24–414
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 448x314 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_houkou_a.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「J→Lの向きがα」
-PANEL 2 (top right): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_houkou_b.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_houkou_b.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 464x325 pixels with its top-left corner at x=520, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 1, right half): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 520–1000, y 24–414
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 448x314 pixels with its top-left corner at x=536, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_houkou_b.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「D→Iの向きがβ」
-PANEL 3 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「方向角は arg で出す」
-      words inside the drawing (exactly these, nothing else): 「α ＝ arg(L − J) ＝ −176°28′37.69″」、「　 ＝ 183°31′22.31″」、「β ＝ arg(I − D) ＝ 161°52′27.48″」
-PANEL 4 (short strip, bottom): The student points at the figures; the teacher nods.
+PANEL 3 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 430–938
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x476 pixels with its top-left corner at x=40, y=446 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_houkou.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 4 (row 3, full width): The student points at the figures; the teacher nods.
+      panel position (page pixels): x 24–1000, y 954–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「マイナスの角でもいいの？」
-      - speech bubble from the TEACHER (tail points at the teacher): 「360°足した向きと同じよ」
+      - speech bubble from the TEACHER (tail points at the teacher): 「ひと回り足した向きと同じよ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 4 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 4 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 10ページ目：交点③：方向角を tan ＋ i に直す
@@ -372,6 +432,8 @@ Exactly 4 panels in the described layout; every string exactly as written and no
 ```
 Draw page 10 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_tan.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -380,25 +442,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels stacked vertically: two wide whiteboard panels and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「tan＝Xが1進むとYがどれだけ動くか」
-      words inside the drawing (exactly these, nothing else): 「a ＝ tanα ＋ i ＝ 0.0615… ＋ i」、「b ＝ tanβ ＋ i ＝ −0.3273… ＋ i」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「検算」
-      words inside the drawing (exactly these, nothing else): 「−1.15 ÷ (−18.68) ＝ 0.0615…」、「4.01 ÷ (−12.25) ＝ −0.3273…」
-PANEL 3 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–881
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x781 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_tan.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「方向角を傾きに直す」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 897–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「tanはYの差÷Xの差と同じ！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「引き算で確かめられるの」
+      - speech bubble from the STUDENT (tail points at the student): 「傾きは引き算と割り算で確かめられる！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。だから検算が楽なの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 11ページ目：交点④：直線の式から X の式へ
@@ -408,6 +469,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 11 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_shiki.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -416,25 +479,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels stacked vertically: two wide whiteboard panels and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「tan は傾き。直線の式が2本」
-      words inside the drawing (exactly these, nothing else): 「Jの線：Y − 492.46 ＝ tanα ×（X − 510.78）」、「Dの線：Y − 490.69 ＝ tanβ ×（X − 510.78）」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「Yを消して、点にa・bを掛ける」
-      words inside the drawing (exactly these, nothing else): 「X ＝ Real((J × a − D × b) ÷ (a − b))」、「J × a の実部 ＝ 510.78 × tanα − 492.46」
-PANEL 3 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–744
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x644 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_shiki.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「直線の式からXの式へ」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 760–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「点に掛けるだけで右辺が出る！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「だから ＋ i を付けるの」
+      - speech bubble from the TEACHER (tail points at the teacher): 「だから i を足しておくの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 12ページ目：交点⑤：X を電卓で出す
@@ -444,6 +506,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 12 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_x.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -452,24 +516,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top holding a fraction, a large panel in the middle holding a two-column table, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with a big fraction: the first phrase as the numerator above a horizontal bar and the second phrase as the denominator below it, in dark navy.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「X は、この分数の実部」
-      words inside the drawing (exactly these, nothing else): 「J × a − D × b」、「a − b」
-PANEL 2 (large, middle): A clean two-column table on a whiteboard. Left column header 入力, right column header 表示. Three rows; the last display is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「入力」、「表示」、「J × a − D × b」、「196.8775… ＋ 190.9432…i」、「Ans ÷ (a − b)」、「506.2288… ＋ 490.9701…i」、「Real(Ans)」、「506.2288…」
-PANEL 3 (short strip, bottom): The student circles the last display; the teacher nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–788
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x688 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_x.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「Xを電卓で出す」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 804–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「虚部は使わず、実部がX」
-      - speech bubble from the TEACHER (tail points at the teacher): 「そう。分数1つで済むの」
+      - speech bubble from the TEACHER (tail points at the teacher): 「そう。分数ひとつで済むの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 13ページ目：交点⑥：Y を計算してK点
@@ -479,6 +543,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 13 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_y.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -487,25 +553,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels stacked vertically: two wide whiteboard panels and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「Yは傾きの小さいJLの式で」
-      words inside the drawing (exactly these, nothing else): 「Y ＝ 492.46 ＋ (X − 510.78) × tanα」、「＝ 492.46 ＋ (−4.5511…) × 0.0615…」、「＝ 492.46 − 0.2801… ＝ 492.1798…」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「小数第3位を四捨五入」
-      words inside the drawing (exactly these, nothing else): 「K ＝ 506.23 ＋ 492.18i」
-PANEL 3 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–838
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x738 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_y.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「YからK点へ」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 854–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「Kは (506.23, 492.18)！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「問題文の注3で四捨五入ね」
+      - speech bubble from the STUDENT (tail points at the student): 「K点の座標が出た！」
+      - speech bubble from the TEACHER (tail points at the teacher): 「注のとおり四捨五入ね」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 14ページ目：答えの図：K点を確かめる
@@ -515,7 +580,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 14 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_kotae.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_kotae.png」、「R8-Q21-K_b_kensan.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -525,26 +590,27 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a short strip on top, one large panel in the middle holding an exact figure, and a wide panel at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (short strip, top): The student compares two cards; the teacher nods.
+PANEL 1 (row 1, full width): The student compares two cards; the teacher nods.
+      panel position (page pixels): x 24–1000, y 24–360
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「真南の点より北へ0.86！」
+      - speech bubble from the STUDENT (tail points at the student): 「真南の点より、だいぶ北！」
       - speech bubble from the TEACHER (tail points at the teacher): 「ほとんど、ではだめなのよ」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_kotae.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_kotae.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x661 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「K（506.23, 492.18）」
-PANEL 3 (wide, bottom): A small check card in dark navy; the key phrase highlighted in yellow.
-      characters: teacher small at right
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「検算」
-      words inside the drawing (exactly these, nothing else): 「JL上 0.24、DI上 0.37 → どちらも内側」、「Conjg(K − D) × (I − D) のiの係数 0.007」
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 376–1113
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x661 pixels with its top-left corner at x=40, y=436 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_kotae.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「求めたK点を図で確かめる」
+PANEL 3 (row 3, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 1129–1512
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x351 pixels with its top-left corner at x=40, y=1145 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_kensan.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 15ページ目：本番で手が止まったら
@@ -554,6 +620,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 15 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_tejun.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -562,22 +630,23 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels stacked vertically: one large whiteboard panel and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「6つの手順」
-      words inside the drawing (exactly these, nothing else): 「① その点の文を全部抜き出す」、「② 図形の言葉に訳す」、「③ 条件を2つそろえる（芋づる）」、「④ 大きく描いて延ばす・補助線」、「⑤ 型に当てる　⑥ 見当と検算」
-PANEL 2 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–1016
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x960 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_tejun.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 1032–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「3分で浮かばなかったら？」
+      - speech bubble from the STUDENT (tail points at the student): 「三分考えて浮かばなかったら？」
       - speech bubble from the TEACHER (tail points at the teacher): 「続けるか移るか、その場で決めて」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 16ページ目：まとめ：K点のポイント
@@ -587,6 +656,8 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 16 of 16 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_matome.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -595,21 +666,23 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large panel filling the top two thirds, and one wide panel at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (large, top two thirds): A large summary board. At the top the heading K点のポイント on a yellow highlighter band. Below, a checklist with blue check marks, one line each.
-      words inside the drawing (exactly these, nothing else): 「K点のポイント」、「注の文を図形の言葉に訳す」、「条件を2つ数え、K ← L ← H・I・M」、「LはMから真北（X軸方向）に6.05m」、「JLは真南ではない。交点の式で」、「Kは (506.23, 492.18)」
-PANEL 2 (wide, bottom): The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–892
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x836 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_matome.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.
+      panel position (page pixels): x 24–1000, y 908–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「注を訳せば型が見える！」
       - speech bubble from the TEACHER (tail points at the teacher): 「本番もまず注を抜き出すのよ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 # 別解：補助線と三角形の面積の比で t を出す
@@ -625,6 +698,8 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 8 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_betsu1.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -633,22 +708,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels stacked vertically: one large whiteboard panel and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「KはJからLへ、全体の何割か」
-      words inside the drawing (exactly these, nothing else): 「K ＝ J ＋ t × (L − J)」、「t ＝ JK ÷ JL」
-PANEL 2 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–570
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x470 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_betsu1.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「KはJからLへ進んだ途中の点」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 586–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「tさえ分かればKが出る？」
       - speech bubble from the TEACHER (tail points at the teacher): 「そう。補助線で作るの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 別解 9ページ目：別解②：直線DIへの垂線を引く
@@ -658,7 +735,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 9 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_hojosen.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_hojosen.png」、「R8-Q21-K_b_betsu2.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -668,25 +745,27 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: one large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (large, top): A clean panel with only the attached exact figure in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_hojosen.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_hojosen.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 708x496 pixels with its top-left corner at x=158, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–761
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x661 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_hojosen.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
       narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「DIを延ばしてJ・Lから垂線」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「相似な直角三角形が2つ」
-      words inside the drawing (exactly these, nothing else): 「JK：KL ＝ Jの高さ：Lの高さ」、「＝ 1.68 ： 5.22」
-PANEL 3 (short strip, bottom): The student points at the figure; the teacher nods.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 777–1153
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x344 pixels with its top-left corner at x=40, y=793 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_betsu2.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student points up at the figure; the teacher nods.
+      panel position (page pixels): x 24–1000, y 1169–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「高さはどう出すの？」
       - speech bubble from the TEACHER (tail points at the teacher): 「三角形の面積で比べるの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 別解 10ページ目：別解③：高さの比は面積の比
@@ -696,6 +775,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 10 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_betsu3.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -704,22 +785,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels stacked vertically: one large whiteboard panel and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「面積の2倍 ＝ iの係数」
-      words inside the drawing (exactly these, nothing else): 「Conjg(J − D) × (I − D)」、「＝ 7.0977 ＋ 21.6825i」、「Conjg(L − D) × (I − D)」、「＝ 231.3162 − 67.3118i」
-PANEL 2 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–918
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x818 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_betsu3.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「底辺が同じなら、面積の比は高さの比」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 934–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「符号が逆。JとLは反対側」
       - speech bubble from the TEACHER (tail points at the teacher): 「だからJLはDIをまたぐの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 別解 11ページ目：別解④：t を出してK点
@@ -729,6 +812,8 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 11 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_betsu4.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -737,22 +822,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels stacked vertically: one large whiteboard panel and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「t ＝ J側 ÷ 両側の合計」
-      words inside the drawing (exactly these, nothing else): 「t ＝ 21.6825 ÷ (21.6825 ＋ 67.3118)」、「＝ 21.6825 ÷ 88.9943 ＝ 0.2436…」、「K ＝ 506.2288… ＋ 492.1798…i」
-PANEL 2 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–872
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x772 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_betsu4.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「比から t を作ってK点へ」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 888–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「本文と同じK点！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「四捨五入して (506.23, 492.18)」
+      - speech bubble from the TEACHER (tail points at the teacher): 「四捨五入すれば同じね」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 別解 12ページ目：別解⑤：交点の式とのつながり
@@ -762,6 +849,8 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 12 of 15 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_betsu5.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -770,22 +859,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels stacked vertically: one large whiteboard panel and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「交点の式の分母」
-      words inside the drawing (exactly these, nothing else): 「Conjg(L − J) × (I − D) のiの係数」、「＝ −88.9943」
-PANEL 2 (short strip, bottom): The student and the teacher talk at the whiteboard.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–661
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x561 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_betsu5.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「交点の式は、高さの比を一行にしたもの」
+PANEL 2 (row 2, full width): The student and the teacher talk at a whiteboard.
+      panel position (page pixels): x 24–1000, y 677–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「式を忘れても作り直せる！」
-      - speech bubble from the TEACHER (tail points at the teacher): 「補助線1本と面積2つでね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「補助線と面積の比でね」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 # 電卓版：L点とK点を電卓（F-789SG）で出す
@@ -809,22 +900,24 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one very large title panel filling the top three quarters of the page, and one wide short strip panel across the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (very large, top three quarters): Title page. The student sits at a study desk holding a big question card, smiling confidently. The bird teacher peeks in from the right edge with narrowed eyes. Large title lettering at the top in dark navy with the key word on a yellow highlighter band; the question is written on the card.
+PANEL 1 (row 1, full width): Title page. The student sits at a study desk holding a big question card, smiling confidently. The bird teacher peeks in from the right edge with narrowed eyes. Large title lettering at the top in dark navy with the key word on a yellow highlighter band; the question is written on the card.
+      panel position (page pixels): x 24–1000, y 24–1276
       characters: student at center-left (large), teacher peeking from the right edge
       words inside the drawing (exactly these, nothing else): 「電卓でK点を出す」、「L点とK点を、キーを押す順で」
-PANEL 2 (wide short strip across the bottom): The student gives a confident thumbs-up; the teacher crosses his wings, unimpressed.
+PANEL 2 (row 2, full width): The student gives a confident thumbs-up; the teacher crosses his wings, unimpressed.
+      panel position (page pixels): x 24–1000, y 1292–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「K点も電卓で一気に！」
       - speech bubble from the TEACHER (tail points at the teacher): 「押す順、言えるかしら？」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 2ページ目：電卓①：4つの点を記憶
@@ -834,7 +927,7 @@ Exactly 2 panels in the described layout; every string exactly as written and no
 ```
 Draw page 2 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_kioku.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk1.png」、「R8-Q21-K_dk_kioku.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -844,24 +937,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「最初にモードと点を入れる」
-      words inside the drawing (exactly these, nothing else): 「複素数モード、角度は度」、「A＝H　C＝I　D＝D　F＝J」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_kioku.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_kioku.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x355 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–513
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x457 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk1.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 529–916
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x355 pixels with its top-left corner at x=40, y=545 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_kioku.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 932–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「JはFに入れるのね」
       - speech bubble from the TEACHER (tail points at the teacher): 「Jのキーはないからよ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 3ページ目：電卓②：L点を出して記憶
@@ -871,7 +966,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 3 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_L.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk2.png」、「R8-Q21-K_dk_L.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -881,24 +976,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「Lは丸めた値を打ち直す」
-      words inside the drawing (exactly these, nothing else): 「L ＝ A ＋ (C − A) × 6.05 ÷ 12.48」、「B＝L（四捨五入した値）」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_L.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_L.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x474 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–494
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x438 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk2.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 510–1016
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x474 pixels with its top-left corner at x=40, y=526 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_L.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 1032–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「492.10 ＋ 491.31i を記憶」
+      - speech bubble from the STUDENT (tail points at the student): 「丸めた値を記憶するのね」
       - speech bubble from the TEACHER (tail points at the teacher): 「答えと同じ値で続けるの」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 4ページ目：電卓③：計算の道すじと記憶の使い道
@@ -908,6 +1005,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 4 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk3a.png」、「R8-Q21-K_b_dk3b.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -916,24 +1015,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: two wide whiteboard panels and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「残りの記憶の使い道」
-      words inside the drawing (exactly these, nothing else): 「X＝a　Y＝b」、「E＝交点のX座標」
-PANEL 2 (wide, middle): A whiteboard with two formulas in dark navy; both are highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「交点のX ＝ Real((F × X − D × Y) ÷ (X − Y))」、「交点のY ＝ Real((E − F) × X)」
-PANEL 3 (short strip, bottom): The student points at the formulas; the teacher raises one wing in warning.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–513
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x457 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk3a.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 529–857
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x296 pixels with its top-left corner at x=40, y=545 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk3b.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student points at the formulas; the teacher raises one wing in warning.
+      panel position (page pixels): x 24–1000, y 873–1513
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「式の文字がそのままキー！」
       - speech bubble from the TEACHER (tail points at the teacher): 「記憶のXは座標のXじゃないわ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 5ページ目：電卓④：a を X に記憶
@@ -943,7 +1044,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 5 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_a.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk4.png」、「R8-Q21-K_dk_a.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -953,24 +1054,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「a ＝ tan(arg(L − J)) ＋ i」
-      words inside the drawing (exactly these, nothing else): 「B − F の向き」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_a.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_a.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x279 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–385
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x329 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk4.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 401–712
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x279 pixels with its top-left corner at x=40, y=417 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_a.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 728–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「) を2つ閉じるのね」
-      - speech bubble from the TEACHER (tail points at the teacher): 「arg と tan の2つ分よ」
+      - speech bubble from the STUDENT (tail points at the student): 「閉じかっこを二つ押すのね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「関数二つ分よ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 6ページ目：電卓⑤：b を Y に記憶
@@ -980,7 +1083,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 6 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_b.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk5.png」、「R8-Q21-K_dk_b.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -990,24 +1093,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「b ＝ tan(arg(I − D)) ＋ i」
-      words inside the drawing (exactly these, nothing else): 「C − D の向き」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_b.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_b.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x279 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–482
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x426 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk5.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 498–809
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x279 pixels with its top-left corner at x=40, y=514 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_b.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 825–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「bは −0.3273… ＋ i」
-      - speech bubble from the TEACHER (tail points at the teacher): 「本文の検算と同じ数ね」
+      - speech bubble from the STUDENT (tail points at the student): 「bも同じ手順ね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「本文の検算と同じ数になるわ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 7ページ目：電卓⑥：分子 F × X − D × Y
@@ -1017,7 +1122,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 7 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_bunshi.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk6.png」、「R8-Q21-K_dk_bunshi.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -1027,24 +1132,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「分子：J × a − D × b」
-      words inside the drawing (exactly these, nothing else): 「F × X − D × Y」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_bunshi.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_bunshi.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x279 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–385
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x329 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk6.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 401–712
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x279 pixels with its top-left corner at x=40, y=417 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_bunshi.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 728–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「式のとおりに押すだけ」
       - speech bubble from the TEACHER (tail points at the teacher): 「掛け算が先。かっこは要らないわ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 8ページ目：電卓⑦：(X − Y) で割る
@@ -1054,7 +1161,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 8 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_waru.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk7.png」、「R8-Q21-K_dk_waru.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -1064,24 +1171,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「続けて ÷ を押すと Ans から」
-      words inside the drawing (exactly these, nothing else): 「÷ (a − b)」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_waru.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_waru.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x217 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–482
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x426 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk7.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 498–747
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x217 pixels with its top-left corner at x=40, y=514 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_waru.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 763–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「(X − Y) のかっこは必須ね」
-      - speech bubble from the TEACHER (tail points at the teacher): 「ないと Ans ÷ X − Y になるわ」
+      - speech bubble from the STUDENT (tail points at the student): 「かっこは必ず付けるのね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「付けないと別の計算になるわ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 9ページ目：電卓⑧：実部を E に記憶
@@ -1091,7 +1200,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 9 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_jitsubu_x.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk8.png」、「R8-Q21-K_dk_jitsubu_x.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -1101,24 +1210,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「実部が交点の X 座標」
-      words inside the drawing (exactly these, nothing else): 「Real ＝ 実部（虚部は捨てる）」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_jitsubu_x.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_jitsubu_x.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x217 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–513
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x457 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk8.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 529–778
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x217 pixels with its top-left corner at x=40, y=545 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_jitsubu_x.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 794–1512
       characters: student left, teacher right
-      - speech bubble from the STUDENT (tail points at the student): 「E に入れておくのね」
-      - speech bubble from the TEACHER (tail points at the teacher): 「次の Y で使うのよ」
+      - speech bubble from the STUDENT (tail points at the student): 「Eに入れておくのね」
+      - speech bubble from the TEACHER (tail points at the teacher): 「次のYで使うのよ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 10ページ目：電卓⑨：(E − F) × X
@@ -1128,7 +1239,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 10 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_kake.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk9.png」、「R8-Q21-K_dk_kake.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -1138,24 +1249,26 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a wide whiteboard panel on top, a large panel in the middle holding an exact figure, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (wide, top): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「交点のYはJLの線から」
-      words inside the drawing (exactly these, nothing else): 「(交点のX − J) × a」
-PANEL 2 (large, middle): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_kake.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_kake.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x217 pixels with its top-left corner at x=40, y=380 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-PANEL 3 (short strip, bottom): The student presses keys on a scientific calculator; the teacher watches and nods.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–513
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x457 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk9.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 529–778
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x217 pixels with its top-left corner at x=40, y=545 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_kake.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student presses keys on a scientific calculator; the teacher watches and nods.
+      panel position (page pixels): x 24–1000, y 794–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「虚部は使わない？」
       - speech bubble from the TEACHER (tail points at the teacher): 「使わないわ。実部だけ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 11ページ目：電卓⑩：実部が Y、K点が出る
@@ -1165,7 +1278,7 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 11 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
-ATTACHED FIGURE(S) FOR THIS PAGE: 「R8-Q21-K_dk_jitsubu_y.png」 (exact diagrams to be pasted in unchanged; they are not character sheets).
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_dk_jitsubu_y.png」、「R8-Q21-K_b_dk10.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
 
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
@@ -1175,24 +1288,27 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: a large panel on top holding an exact figure, a wide whiteboard panel in the middle, and a short strip at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 3 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (large, top): A clean panel with only the attached exact figure (calculator keys and the calculator screen) in it.
-      FIGURE SLOT (critical): the attached image 「R8-Q21-K_dk_jitsubu_y.png」 (the same file is at https://raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/R8-Q21-K_dk_jitsubu_y.png) is an exact figure made in advance. Inside this panel, keep a white rectangle exactly 944x217 pixels with its top-left corner at x=40, y=110 of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, retrace, simplify, translate, recolor, crop, flip, or rotate it; keep every line, dot, letter, and number in it unchanged; add nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「実部が交点の Y 座標」
-PANEL 2 (wide, middle): A whiteboard with short lines in dark navy; the key part is highlighted in yellow.
-      words inside the drawing (exactly these, nothing else): 「K ＝ 506.23 ＋ 492.18i」、「小数第3位を四捨五入」
-PANEL 3 (short strip, bottom): The student cheers with the calculator raised; the teacher smiles.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–317
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x217 pixels with its top-left corner at x=40, y=84 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_jitsubu_y.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「実部が交点のY座標」
+PANEL 2 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 333–661
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x296 pixels with its top-left corner at x=40, y=349 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk10.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 3 (row 3, full width): The student cheers with the calculator raised; the teacher smiles.
+      panel position (page pixels): x 24–1000, y 677–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「K点が出た！」
       - speech bubble from the TEACHER (tail points at the teacher): 「本文の答えと同じね」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; each attached figure sits unchanged in its rectangle with nothing drawn over it; fully opaque. Deliver the first image as it is.
+Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 12ページ目：つまずき：記憶のXと座標のX
@@ -1202,6 +1318,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 12 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_b_dk_tsumazuki.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -1210,26 +1328,31 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Three panels: two small panels side by side on top, and one very large panel filling the bottom two thirds.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 4 panels in 3 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (small, top left): The student points at the question card confidently.
+PANEL 1 (row 1, left half): The student points at the question card confidently.
+      panel position (page pixels): x 24–504, y 24–294
       characters: student only
       - speech bubble from the STUDENT (tail points at the student): 「記憶のXに交点のXを入れる？」
-PANEL 2 (small, top right): The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.
+PANEL 2 (row 1, right half): The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.
+      panel position (page pixels): x 520–1000, y 24–294
       characters: teacher only
       - speech bubble from the TEACHER (tail points at the teacher): 「待ちなさい！」
-PANEL 3 (very large, bottom two thirds): The teacher holds up a giant card toward the reader; the student, on the left, sweats and leans back in surprise. On the card, three labeled memory boxes in blue.
-      characters: student left, teacher right, both medium size
+PANEL 3 (row 2, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 310–925
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x583 pixels with its top-left corner at x=40, y=326 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_b_dk_tsumazuki.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 4 (row 3, full width): The teacher points at the board; the student sweats and leans back in surprise.
+      panel position (page pixels): x 24–1000, y 941–1512
+      characters: student left, teacher right
       - speech bubble from the TEACHER (tail points at the teacher): 「記憶のXには何を入れた？」
       - speech bubble from the STUDENT (tail points at the student): 「aでした！座標じゃない」
-      words inside the drawing (exactly these, nothing else): 「記憶 X ＝ a（tanα ＋ i）」、「記憶 Y ＝ b（tanβ ＋ i）」、「交点のX座標は E」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 3 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 4 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 電卓版 13ページ目：まとめ：電卓でK点を出す順
@@ -1239,6 +1362,8 @@ Exactly 3 panels in the described layout; every string exactly as written and no
 ```
 Draw page 13 of 13 of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly 1024x1536 pixels (2:3 portrait), full color, fully opaque background.
 
+PASTE-IN RECTANGLES ON THIS PAGE: 「R8-Q21-K_dk_matome.png」 (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).
+
 ## 1. Art style and characters
 Clean, warm, friendly flat digital illustration in the same style as the bird teacher's character sheets: simple outlines, soft pastel colors, expressive manga reactions (sweat drops, sparkle eyes, speed lines) used lightly. Do not imitate any existing manga series, its characters, gadgets, or logos.
 THE TEACHER: the plump, round bird teacher in the attached sheets キャラクターシート_トリ先生_01, _02, _03 (round red glasses, blue shirt, red neckerchief, wings used as hands). Sharp-tongued but caring: exasperated, scolding-yet-warm expressions.
@@ -1247,21 +1372,23 @@ Only these two characters appear. Legal parties written as full-width letters (�
 NO NAMES: never write any character's name or role word anywhere (no トリ先生, no 先生, no 生徒, no 藍子, no name tags). Who speaks is shown only by the character and the tail of the bubble.
 
 ## 2. Page layout
-Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one large panel filling the top two thirds, and one wide panel at the bottom.
+Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. 2 panels in 2 rows. Each panel's exact position is given in page pixels; keep those borders. Inside a panel with a paste-in rectangle, draw nothing but a plain white background.
 
 ## 3. Panels
-PANEL 1 (large, top two thirds): A large summary board. At the top the heading 電卓でK点を出す順 on a yellow highlighter band. Below, a checklist with blue check marks, one line each.
-      words inside the drawing (exactly these, nothing else): 「電卓でK点を出す順」、「H・I を記憶し L を出して B に」、「D・J を D・F に記憶」、「tan(arg(…)) ＋ i を X・Y に」、「F × X − D × Y、÷ (X − Y)、Real → E」、「(E − F) × X の実部が Y」
-PANEL 2 (wide, bottom): The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.
+PANEL 1 (row 1, full width): A plain panel with a white background; only the paste-in rectangle is inside it.
+      panel position (page pixels): x 24–1000, y 24–822
+      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly 944x766 pixels with its top-left corner at x=40, y=40 of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or shading. The exact image 「R8-Q21-K_dk_matome.png」 made in advance will be pasted into it afterward by a script, so anything drawn there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle.
+PANEL 2 (row 2, full width): The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.
+      panel position (page pixels): x 24–1000, y 838–1512
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「キーの順が言える！」
       - speech bubble from the TEACHER (tail points at the teacher): 「本番もこの順よ」
 
 ## 4. Text rules
-The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.
+The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order. Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy. NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, math symbol, coordinate, or calculator key anywhere on the page yourself.
 
 ## 5. Quality check (apply silently while drawing)
-Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; fully opaque. Deliver the first image as it is.
+Exactly 2 panels in the described layout; every string exactly as written and nothing else; no name or role word; every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; she has exactly two arms and two hands; pictograms have no faces; every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; fully opaque. Deliver the first image as it is.
 ```
 
 ## 見出し画像（note用 1280×670）

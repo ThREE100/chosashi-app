@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 426">
+<rect x="0" y="0" width="944" height="426" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="420" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="122.5" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">b ＝ tan(arg(I − D)) ＋ i</text>
+<line x1="104.8" y1="167.8" x2="839.2" y2="167.8" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="231.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">C − D の向き</text>
+<text x="472.0" y="316.8" font-size="40.0" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">表示 −0.3273… ＋ i は本文の検算と同じ</text>
+</svg>

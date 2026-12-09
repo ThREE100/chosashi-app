@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 772">
+<rect x="0" y="0" width="944" height="772" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="766" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="162.9" font-size="48.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">t ＝ J側 ÷ 両側の合計</text>
+<line x1="217.2" y1="203.5" x2="726.8" y2="203.5" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="260.4" font-size="44.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">t ＝ 21.6825 ÷ (21.6825 ＋ 67.3118)</text>
+<text x="472.0" y="347.9" font-size="44.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">＝ 21.6825 ÷ 88.9943 ＝ 0.2436…</text>
+<text x="472.0" y="435.3" font-size="44.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K ＝ J ＋ (L − J) × t</text>
+<text x="472.0" y="522.8" font-size="44.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">＝ 506.2288… ＋ 492.1798…i</text>
+<rect x="187.7" y="579.7" width="568.7" height="61.0" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="610.2" font-size="44.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K ＝ (506.23, 492.18)</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 296">
+<rect x="0" y="0" width="944" height="296" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="290" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<rect x="153.0" y="77.2" width="638.0" height="68.0" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="111.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K ＝ 506.23 ＋ 492.18i</text>
+<text x="472.0" y="196.8" font-size="40.0" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">小数第3位を四捨五入</text>
+</svg>

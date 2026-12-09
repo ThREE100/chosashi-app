@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 960">
+<rect x="0" y="0" width="944" height="960" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="954" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="182.5" font-size="54.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">手が止まったら、この6つ</text>
+<line x1="158.3" y1="227.8" x2="785.7" y2="227.8" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="291.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">① その点の文を全部抜き出す</text>
+<text x="472.0" y="388.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">② 図形の言葉に訳す</text>
+<text x="472.0" y="486.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">③ 条件を2つそろえる（芋づる）</text>
+<text x="472.0" y="583.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">④ 大きく描いて延ばす・補助線</text>
+<text x="472.0" y="681.2" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">⑤ 型に当てる</text>
+<text x="472.0" y="778.8" font-size="50.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">⑥ 見当と検算</text>
+</svg>

@@ -39,8 +39,18 @@ def _bubble(sp, t):
     return f"      - speech bubble from the {who} (tail points at the {who.lower()}): 「{t}」"
 
 
-def _fig_lines(fig, url):
+BLANK_RULE = ("NUMBERS AND FORMULAS ARE PASTED LATER (critical): every number, coordinate, formula, calculator key, and figure on this page "
+              "is in exact images that will be pasted into the white rectangles after you draw. Do not write any digit, decimal, formula, "
+              "math symbol, coordinate, or calculator key anywhere on the page yourself.")
+
+
+def _fig_lines(fig, url, blank=False):
     x, y, w, h = fig['rect']
+    if blank:
+        return [f"      PASTE-IN RECTANGLE (critical): keep a plain white, completely empty rectangle exactly {w}x{h} pixels with its top-left corner "
+                f"at x={x}, y={y} of the page. Draw NOTHING inside it: no lines, letters, numbers, symbols, frames, characters, hands, bubbles, or "
+                f"shading. The exact image 「{fig['name']}.png」 made in advance will be pasted into it afterward by a script, so anything drawn "
+                "there will be covered. Characters, bubbles, and narration boxes must stay outside the rectangle."]
     return [f"      FIGURE SLOT (critical): the attached image 「{fig['name']}.png」" + (f" (the same file is at {url})" if url else "") +
             f" is an exact figure made in advance. Inside this panel, keep a white rectangle exactly {w}x{h} pixels with its top-left corner at "
             f"x={x}, y={y} of the page, and place that image into the rectangle exactly as it is, scaled to fit the rectangle. Do NOT redraw, "
@@ -48,13 +58,18 @@ def _fig_lines(fig, url):
             "nothing inside the rectangle. Characters, bubbles, and narration boxes must stay outside the rectangle."]
 
 
-def page_prompt(pages, k, page, url_of=None):
-    """1ページ分のプロンプト（英語・5段）。url_of(fig) → 図のURL（なければ None）。"""
+def page_prompt(pages, k, page, url_of=None, blank=False):
+    """1ページ分のプロンプト（英語・5段）。url_of(fig) → 図のURL（なければ None）。
+    blank=True：図の枠を白いまま空けさせ、あとで paste_fig.py で正確な図を貼る（はめ込み方式。図・式・数は画像生成AIに一切描かせない）。
+    コマに box=(x0, y0, x1, y1) があれば、コマの位置をページの px で指定する。"""
     n = len(pages)
     figs = [p['fig'] for p in page['panels'] if p.get('fig')]
     L = [f"Draw page {k} of {n} of a Japanese educational comic (gakushu manga) for adult exam learners. One page only, exactly {W}x{H} "
          "pixels (2:3 portrait), full color, fully opaque background.", ""]
-    if figs:
+    if figs and blank:
+        L += ["PASTE-IN RECTANGLES ON THIS PAGE: " + "、".join(f"「{f['name']}.png」" for f in figs) +
+              " (exact images pasted in afterward by a script; you only keep their rectangles plain white and empty).", ""]
+    elif figs:
         L += ["ATTACHED FIGURE(S) FOR THIS PAGE: " + "、".join(f"「{f['name']}.png」" for f in figs) +
               " (exact diagrams to be pasted in unchanged; they are not character sheets).", ""]
     L += ["## 1. Art style and characters",
@@ -71,10 +86,13 @@ def page_prompt(pages, k, page, url_of=None):
           + page['layout'], "", "## 3. Panels"]
     for j, p in enumerate(page['panels'], 1):
         L.append(f"PANEL {j} ({p['size']}): {p['art']}")
+        if p.get('box'):
+            x0, y0, x1, y1 = p['box']
+            L.append(f"      panel position (page pixels): x {x0}–{x1}, y {y0}–{y1}")
         if p.get('chars'):
             L.append(f"      characters: {p['chars']}")
         if p.get('fig'):
-            L += _fig_lines(p['fig'], url_of(p['fig']) if url_of else None)
+            L += _fig_lines(p['fig'], url_of(p['fig']) if url_of else None, blank)
         if p.get('narration'):
             L.append(f"      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「{p['narration']}」")
         for sp, t in p.get('talk', []):
@@ -87,13 +105,14 @@ def page_prompt(pages, k, page, url_of=None):
           "signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional "
           "Chinese variants. Bubbles in one panel are read top to bottom in the listed order. "
           + (NOMARK if page.get('nomark') else "Color meaning: check marks and correct = BLUE, crosses and wrong = RED, emphasis = yellow highlighter, neutral = dark navy.")
-          + (" The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it." if figs else ""), "",
+          + (" " + BLANK_RULE if blank else (" The text inside an attached figure image is part of that image: keep it exactly as it is and do not add to it." if figs else "")), "",
           "## 5. Quality check (apply silently while drawing)",
           f"Exactly {len(page['panels'])} panels in the described layout; every string exactly as written and nothing else; no name or role word; "
           "every bubble tail points at its own speaker; the student matches sheets I-01, I-02, I-03 and is drawn in the bird teacher's style; "
           "she has exactly two arms and two hands; pictograms have no faces; "
           + ("no ○, ×, check mark, cross, or stamp anywhere on the page; " if page.get('nomark') else "")
-          + ("each attached figure sits unchanged in its rectangle with nothing drawn over it; " if figs else "")
+          + ("every paste-in rectangle is plain white and empty with nothing drawn in or over it; no digits or formulas anywhere; " if blank
+             else ("each attached figure sits unchanged in its rectangle with nothing drawn over it; " if figs else ""))
           + "fully opaque. Deliver the first image as it is."]
     return "\n".join(L)
 
@@ -118,7 +137,7 @@ def alt_pages(alt):
     return list(alt['pages']) if alt else []
 
 
-def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=None, alt=None):
+def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=None, alt=None, blank=False):
     """プロンプトのファイル（md）。見出しの形は貼り付け文が参照するので変えない。
     alt：別解の版（dict(title, note, pages=[(別解の版の中のページ番号, page)], total=別解の版の全ページ数)）。同じファイルの後ろに「## 別解 Nページ目：…」で並べる。"""
     n = len(pages)
@@ -132,16 +151,17 @@ def prompts_md(title, intro_lines, pages, file_prefix, header, scene, url_of=Non
         pr += [f"| {k} | `{f['name']}.png` | {f['rect'][0]}, {f['rect'][1]}, {f['rect'][2]}, {f['rect'][3]} | {url_of(f) if url_of else ''} |" for k, _, f in fl]
         pr += [f"| {a.get('label', '別解')}{k} | `{p['fig']['name']}.png` | {', '.join(str(v) for v in p['fig']['rect'])} | {url_of(p['fig']) if url_of else ''} |"
                for a in alts for k, pg in alt_pages(a) for p in pg['panels'] if p.get('fig')]
-        pr += ["", "図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。", ""]
+        pr += ["", ("図の枠は白いまま空けさせる（画像生成AIに図・式・数を描かせない）。生成したら必ず `tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼る。" if blank else
+                    "図のあるページは、その図のPNGも添付してから貼る。生成された画像で図が崩れたら、`tools/gakushu_manga/paste_fig.py` で正確な図を枠に貼り直す。"), ""]
     for k, page in enumerate(pages, 1):
-        pr += [f"## {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt(pages, k, page, url_of), "```", ""]
+        pr += [f"## {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt(pages, k, page, url_of, blank), "```", ""]
     for a in alts:
         lb = a.get('label', '別解')
         ks = [k for k, _ in alt_pages(a)]
         pr += [f"# {a['title']}", "", a['note'], "",
                f"{lb}のページ（{'・'.join(map(str, ks))}ページ目。番号は{lb}の版の中の番号）。ファイル名は `{file_prefix}_{lb}_p{ks[0]:02d}.png` の形。", ""]
         for k, page in alt_pages(a):
-            pr += [f"## {lb} {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt([None] * a.get('total', n), k, page, url_of), "```", ""]
+            pr += [f"## {lb} {k}ページ目：{page['caption']}", "", f"ねらい：{page['aim']}", "", "```", page_prompt([None] * a.get('total', n), k, page, url_of, blank), "```", ""]
     pr += ["## 見出し画像（note用 1280×670）", "", "```", header_prompt(header, scene, 1280, 670, 'landscape note.com'), "```", "",
            "## 見出し画像（Instagram用 1080×1440）", "", "```", header_prompt(header, scene, 1080, 1440, 'portrait Instagram (3:4)'), "```", ""]
     return "\n".join(pr)

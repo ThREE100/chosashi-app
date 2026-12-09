@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 615">
+<rect x="0" y="0" width="944" height="615" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="609" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="139.5" font-size="48.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">LとJの差を見る</text>
+<line x1="297.4" y1="180.0" x2="646.6" y2="180.0" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="236.7" font-size="44.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">L − J ＝ −18.68 − 1.15i</text>
+<text x="472.0" y="313.1" font-size="35.7" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">LからJへは、北へ18.68、東へ1.15</text>
+<text x="472.0" y="389.5" font-size="44.7" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Jの真南の点 (505.37, 492.46) ではない</text>
+<text x="472.0" y="476.6" font-size="44.7" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">JLは真南から少し傾いている</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 467">
+<rect x="0" y="0" width="944" height="467" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="461" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="53.8" font-size="36.9" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">HからIでXは12.48増える</text>
+<text x="472.0" y="132.6" font-size="46.1" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">LのX ＝ 486.05 ＋ 6.05 ＝ 492.10</text>
+<text x="472.0" y="222.4" font-size="46.1" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">L ＝ H ＋ (I − H) × 6.05 ÷ 12.48</text>
+<text x="472.0" y="312.3" font-size="46.1" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">＝ 492.10 ＋ 491.3098…i</text>
+<rect x="179.9" y="370.8" width="584.2" height="62.7" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="402.1" font-size="46.1" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">L ＝ (492.10, 491.31)</text>
+</svg>

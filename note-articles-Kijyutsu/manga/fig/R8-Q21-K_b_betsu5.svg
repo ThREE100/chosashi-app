@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 561">
+<rect x="0" y="0" width="944" height="561" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="555" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="142.5" font-size="53.5" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">交点の式の分母</text>
+<line x1="284.7" y1="187.3" x2="659.3" y2="187.3" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="250.3" font-size="49.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">Conjg(L − J) × (I − D) のiの係数</text>
+<rect x="287.2" y="313.2" width="369.7" height="67.4" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="346.9" font-size="49.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">＝ −88.9943</text>
+<text x="472.0" y="431.6" font-size="39.6" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">大きさは両側の合計と同じ</text>
+</svg>

@@ -6,8 +6,9 @@
  4. refs（漫画が名指しする注）の文に、その語がある
  5. 補助線の点（kind が hidden で note つき）が、名前どおりの垂線の足になっている
  6. 電卓版：キー列・画面・表示を計算し直して図と同じ、記憶した点が問題データと同じ、checks が答えと同じ
- 7. 図：SVG が問題データから作り直したものと同じ、PNG があり枠と縦横比が同じ、URL がリポジトリの中を指す、下にはみ出さない
- 8. 生成物が台本から作り直したものと同じ"""
+ 7. 図：SVG が問題データから作り直したものと同じ、PNG があり枠と縦横比が同じ、URL がリポジトリの中を指す、枠がコマの中にある
+ 8. 生成物が台本から作り直したものと同じ
+ 9. はめ込み方式：画像生成AIが描く文字（吹き出し・ナレーション・絵の中の語）に数字・式・関数の名前がない。式の板の文字が小さすぎない（22px以上）"""
 import contextlib
 import io
 import json
@@ -16,9 +17,9 @@ import os
 import re
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kcommon import OUT, FIG, REPO, problem, scripts, names, answer_values  # noqa: E402
+from kcommon import OUT, FIG, REPO, problem, scripts, names, answer_values, make_svg, board_texts, AI_BAN  # noqa: E402
+import shiki  # noqa: E402
 import build as BLD  # noqa: E402
-import figs  # noqa: E402
 import calc as CALC  # noqa: E402
 import dentaku as DK  # noqa: E402
 from manga_core import figs_of, alt_pages  # noqa: E402
@@ -135,8 +136,21 @@ for M in scripts():
         ng += [f"{tag}: {x}" for x in dk_check(M, P)]
     ng += [f"{tag}: {x}" for x in verify_check(P) + foot_check(P)]
     allp = M['pages'] + altp + dkp
-    txt = '\n'.join(all_texts(M['pages']))
-    txt_all = '\n'.join(all_texts(allp))
+    for t in all_texts(allp):
+        if re.search(AI_BAN, t):
+            ng.append(f"{tag}: 画像生成AIに描かせる文字に数字・式がある（式の板に移す）：{t}")
+    for k, _, f in figs_of(allp):
+        if f['kind'] == 'shiki' and shiki.font_size(f) < 22:
+            ng.append(f"{tag}: 式の板 {f['name']} の文字が小さい（{shiki.font_size(f):.1f}px）")
+    for pg in allp:
+        for p in pg['panels']:
+            if p.get('fig') and p.get('box'):
+                x, y, w, h = p['fig']['rect']
+                x0, y0, x1, y1 = p['box']
+                if not (x0 <= x and y0 <= y and x + w <= x1 and y + h <= y1):
+                    ng.append(f"{tag}: 図 {p['fig']['name']} の枠がコマの外に出る")
+    txt = '\n'.join(all_texts(M['pages']) + board_texts(M['pages']))
+    txt_all = '\n'.join(all_texts(allp) + board_texts(allp))
     for v in answer_values(P):
         if v not in txt:
             ng.append(f"{tag}: 答え「{v}」が漫画（本文）にない")
@@ -151,19 +165,18 @@ for M in scripts():
     for _, shown in M['calc']:
         if shown not in txt_all:
             ng.append(f"{tag}: calc の「{shown}」が漫画にない（使わない計算は消す）")
-    ng += [f"{tag}: {x}" for x in numbers_from(allp, json.dumps(P, ensure_ascii=False), allow=list(wrong) + sorted(c_ok) + M.get('consts', []))]
+    bp = [dict(panels=[dict(words=board_texts(allp))])]      # 式の板の数も同じ物差しで確かめる
+    ng += [f"{tag}: {x}" for x in numbers_from(allp + bp, json.dumps(P, ensure_ascii=False), allow=list(wrong) + sorted(c_ok) + M.get('consts', []))]
     for sec, i, w in M.get('refs', []):
         if w not in P['text'][sec][i]:
             ng.append(f"{tag}: {sec} の{i}に「{w}」がない")
     for k, _, f in figs_of(allp):
-        if f['rect'][1] + f['rect'][3] > 1270:
-            ng.append(f"{tag}: 図 {f['name']} が下にはみ出す")
         sp = os.path.join(FIG, f['name'] + '.svg')
-        if not os.path.exists(sp) or open(sp, encoding='utf-8').read() != figs.make_svg(f, P):
+        if not os.path.exists(sp) or open(sp, encoding='utf-8').read() != make_svg(f, P):
             ng.append(f"{tag}: 図 {f['name']}.svg が問題データから作り直したものと違う（build.py を流す）")
         if 'raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/' + f['name'] + '.png' not in pr:
             ng.append(f"{tag}: プロンプトに図 {f['name']} のURLがない")
-    files = [f"{sub}/{base}{x}" for x in ('.md', '_prompts.md', '-codex-instructions.md', '-chatgpt-github-instructions.md')]
+    files = [f"{sub}/{base}{x}" for x in ('.md', '_prompts.md', '-codex-instructions.md')]
     before = {f: open(os.path.join(OUT, f), encoding='utf-8').read() for f in files}
     with contextlib.redirect_stdout(io.StringIO()):
         new = BLD.build(M, with_fig=False)
