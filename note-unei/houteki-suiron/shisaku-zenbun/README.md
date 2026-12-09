@@ -16,3 +16,7 @@
 
 ## Claude版の作り方
 `python3 note-unei/houteki-suiron/shisaku-zenbun/claude_render.py`（Playwright と Noto Sans CJK JP、改行位置に `budoux` を使う）。
+
+## 書体の比較（2026-12-09）
+`python3 claude_render.py <書体>` で書体を変えて描く（noto / bizud / zenmaru / mplusr / klee）。書体のファイルは大きい（全部で約50MB）のでリポジトリには入れず、`fonts/<書体>/` に置く（ユーザーから受け取ったものはプロジェクトの共有フォルダ `houteki-suiron/fonts/` にある。どれも OFL）。
+比較の画像：`font_hikaku_5.png`（5書体を並べたもの）、`font_hikaku_kakudai.png`（上半分を原寸で縦に並べたもの）。

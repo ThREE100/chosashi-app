@@ -1,4 +1,17 @@
-import os
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 書体の候補（2026-12-09 比較用）。weight: そのファイルの太さ。CSSの太さ（500/700/900）は手元にある一番近い太さで描かれる
+FONTS = {
+    'noto': ('Noto Sans CJK JP', []),
+    'bizud': ('BIZ UDPGothic', [('BIZUDPGothic/BIZUDPGothic-Regular.ttf', 400), ('BIZUDPGothic/BIZUDPGothic-Bold.ttf', 700)]),
+    'zenmaru': ('Zen Maru Gothic', [('ZenMaruGothic/ZenMaruGothic-Medium.ttf', 500), ('ZenMaruGothic/ZenMaruGothic-Bold.ttf', 700), ('ZenMaruGothic/ZenMaruGothic-Black.ttf', 900)]),
+    'mplusr': ('M PLUS Rounded 1c', [('MPLUSRounded1c/MPLUSRounded1c-Medium.ttf', 500), ('MPLUSRounded1c/MPLUSRounded1c-Bold.ttf', 700), ('MPLUSRounded1c/MPLUSRounded1c-ExtraBold.ttf', 800), ('MPLUSRounded1c/MPLUSRounded1c-Black.ttf', 900)]),
+    'klee': ('Klee One', [('KleeOne/KleeOne-Regular.ttf', 400), ('KleeOne/KleeOne-SemiBold.ttf', 600)]),
+}
+KEY = sys.argv[1] if len(sys.argv) > 1 else 'noto'
+FAM, FILES = FONTS[KEY]
+FACE = ''.join(f"@font-face{{font-family:'{FAM}';src:url('file://{HERE}/fonts/{p}');font-weight:{w}}}" for p, w in FILES)
+OUT = 'claude_R08-Q01-イ_note_v2' + ('' if KEY == 'noto' else '_' + KEY)
 import html, budoux
 _P=budoux.load_default_japanese_parser()
 def e(t):
@@ -15,11 +28,12 @@ R=''.join(f'''<div class="row {'ng' if ng else ''}"><div class="slot">{e(s)}</di
 <div class="mark">{'<svg width="60" height="60" viewBox="0 0 60 60"><path d="M10 10L50 50M50 10L10 50" stroke="#C8432F" stroke-width="9" stroke-linecap="round"/></svg>' if ng else '<svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg>'}</div><div class="cell shi">{e(r)}{f'<div class="note">{e(n)}</div>' if n else ''}</div></div>''' for s,ng,l,r,n in rows)
 P1='Aは、甲土地がB所有であることを知りながら、平穏に、かつ、公然と、甲土地の自主占有を開始し、その3年後、甲土地がA所有であると過失なく信じたCに対して甲土地を売却して引き渡した。この場合において、Cが、平穏に、かつ、公然と、甲土地の自主占有を開始し、'
 doc=f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>
+'''+FACE+f'''
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{-webkit-font-smoothing:antialiased}}
 :root{{--blue:#2F6FB5;--red:#C8432F;--ink:#1A1A1A;--sub:#5D6B78;--bg:#F7F3EE}}
 html,body{{width:1080px;height:1920px}}
-body{{background:var(--bg);font-family:'Noto Sans CJK JP',sans-serif;color:var(--ink);padding:0 54px 64px;display:flex;flex-direction:column}}
+body{{background:var(--bg);font-family:'{FAM}','Noto Sans CJK JP',sans-serif;color:var(--ink);padding:0 54px 64px;display:flex;flex-direction:column}}
 .h1{{font-size:64px;font-weight:900;text-align:center;line-height:76px;margin-top:40px;letter-spacing:1px}}
 .h2{{font-size:38px;font-weight:900;text-align:center;line-height:52px;white-space:nowrap}}
 .lab{{font-size:28px;font-weight:900;color:var(--sub);margin-top:14px;line-height:38px}}
@@ -47,12 +61,13 @@ body{{background:var(--bg);font-family:'Noto Sans CJK JP',sans-serif;color:var(-
 <div class="rows">{R}</div>
 <div class="concl">ひっかけの型：数字・期間のすり替え</div>
 </body></html>'''
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'claude_R08-Q01-イ_note_v2.html'),'w').write(doc)
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),OUT+'.html'),'w').write(doc)
 with sync_playwright() as p:
     import glob
     b=p.chromium.launch(executable_path=sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome'))[-1])
     pg=b.new_page(viewport={'width':1080,'height':1920})
-    pg.goto('file://'+os.path.abspath(os.path.dirname(__file__))+'/claude_R08-Q01-イ_note_v2.html')
+    pg.goto('file://'+os.path.abspath(os.path.dirname(__file__))+'/'+OUT+'.html')
+    pg.evaluate('document.fonts.ready.then(()=>1)')
     print(pg.evaluate('document.documentElement.scrollHeight'), pg.evaluate('JSON.stringify([...document.querySelectorAll(".row")].map(r=>[Math.round(r.getBoundingClientRect().height), r.scrollHeight>r.clientHeight+2]))'), pg.evaluate('JSON.stringify(document.querySelector(".concl").getBoundingClientRect())'))
-    pg.screenshot(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'claude_R08-Q01-イ_note_v2.png'))
+    pg.screenshot(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),OUT+'.png'))
     b.close()
