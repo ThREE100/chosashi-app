@@ -20,7 +20,8 @@ body{background:var(--bg);font-family:'Noto Sans CJK JP','Noto Sans CJK JP',sans
 .row{flex:1 1 0;align-items:stretch;background:#fff;border:4px solid var(--blue);border-radius:20px}
 .row>div{display:flex;flex-direction:column;justify-content:center}
 .slot{font-size:34px;font-weight:900;text-align:center;align-items:center;white-space:nowrap;background:#DCE9F7;border-radius:16px 0 0 16px}
-.cell{font-size:32px;font-weight:700;line-height:1.38;padding:10px 16px;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+/* 本文は左右とも同じ幅（352−左右14×2＝324px＝1行10字）いっぱいまで詰める。文節で折ると行が短くなり左右で幅が変わるため、本文だけは文字単位（禁則つき）で折る */
+.cell{font-size:32px;font-weight:700;line-height:1.38;padding:10px 14px;word-break:normal;line-break:strict}
 .cell:nth-of-type(2){border-right:1px solid #d6dce3} .shi{border-left:1px solid #d6dce3}
 .mark{font-size:64px;font-weight:900;text-align:center;align-items:center;color:var(--blue)}
 .ng{border-color:var(--red);background:#FCEBE7} .ng .slot{background:#F7D5CE}
@@ -32,11 +33,11 @@ body{background:var(--bg);font-family:'Noto Sans CJK JP','Noto Sans CJK JP',sans
 <div class="lab">肢の全文</div>
 <div class="full">Aは、<wbr>甲土地が<wbr>B所有である<wbr>ことを<wbr>知りながら、<wbr>平穏に、<wbr>かつ、<wbr>公然と、<wbr>甲土地の<wbr>自主占有を<wbr>開始し、<wbr>その<wbr>3年後、<wbr>甲土地が<wbr>A所有であると<wbr>過失なく<wbr>信じた<wbr>Cに<wbr>対して<wbr>甲土地を<wbr>売却して<wbr>引き渡した。<wbr>この<wbr>場合に<wbr>おいて、<wbr>Cが、<wbr>平穏に、<wbr>かつ、<wbr>公然と、<wbr>甲土地の<wbr>自主占有を<wbr>開始し、<b>7年が経過したときは、</b>Cは、甲土地の所有権を時効により取得することができる。</div>
 <div class="head"><div></div><div>条文の言葉</div><div></div><div>肢の言葉</div></div>
-<div class="rows"><div class="row "><div class="slot">どんな<wbr>とき</div><div class="cell">自己の<wbr>占有に<wbr>前の<wbr>占有者の<wbr>占有を<wbr>併せて<wbr>主張する<wbr>ことができる</div>
-<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">甲土地が<wbr>A所有であると<wbr>過失なく<wbr>信じた<wbr>Cに<wbr>対して<wbr>甲土地を<wbr>売却して<wbr>引き渡した<div class="note">Cは<wbr>Aの<wbr>占有を<wbr>引き継いだ</div></div></div><div class="row "><div class="slot">誰が</div><div class="cell">前の<wbr>占有者の<wbr>占有を<wbr>併せて<wbr>主張する<wbr>場合には、<wbr>その<wbr>瑕疵を<wbr>も<wbr>承継する</div>
-<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">Aは、<wbr>甲土地が<wbr>B所有である<wbr>ことを<wbr>知りながら<div class="note">Aの<wbr>分を<wbr>足すと、<wbr>Aの<wbr>悪意も<wbr>引き継ぐ</div></div></div><div class="row "><div class="slot">何を</div><div class="cell">他人の<wbr>物を<wbr>占有した<wbr>者は、<wbr>その<wbr>所有権を<wbr>取得する</div>
-<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">甲土地の<wbr>所有権を<wbr>時効に<wbr>より<wbr>取得</div></div><div class="row ng"><div class="slot">いつまでに</div><div class="cell">二十年間、<wbr>所有の<wbr>意思を<wbr>もって</div>
-<div class="mark"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M10 10L50 50M50 10L10 50" stroke="#C8432F" stroke-width="9" stroke-linecap="round"/></svg></div><div class="cell shi">7年が<wbr>経過した<wbr>ときは<div class="note">Aの<wbr>分を<wbr>足すと<wbr>20年、<wbr>Cだけなら<wbr>10年。<wbr>7年は<wbr>どちらにも<wbr>足りない</div></div></div><div class="row "><div class="slot">義務か</div><div class="cell">その<wbr>所有権を<wbr>取得する</div>
-<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">取得する<wbr>ことができる</div></div></div>
+<div class="rows"><div class="row "><div class="slot">どんな<wbr>とき</div><div class="cell">自己の占有に前の占有者の占有を併せて主張することができる</div>
+<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">甲土地がA所有であると過失なく信じたCに対して甲土地を売却して引き渡した<div class="note">Cは<wbr>Aの<wbr>占有を<wbr>引き継いだ</div></div></div><div class="row "><div class="slot">誰が</div><div class="cell">前の占有者の占有を併せて主張する場合には、その瑕疵をも承継する</div>
+<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">Aは、甲土地がB所有であることを知りながら<div class="note">Aの<wbr>分を<wbr>足すと、<wbr>Aの<wbr>悪意も<wbr>引き継ぐ</div></div></div><div class="row "><div class="slot">何を</div><div class="cell">他人の物を占有した者は、その所有権を取得する</div>
+<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">甲土地の所有権を時効により取得</div></div><div class="row ng"><div class="slot">いつまでに</div><div class="cell">二十年間、所有の意思をもって</div>
+<div class="mark"><svg width="60" height="60" viewBox="0 0 60 60"><path d="M10 10L50 50M50 10L10 50" stroke="#C8432F" stroke-width="9" stroke-linecap="round"/></svg></div><div class="cell shi">7年が経過したときは<div class="note">Aの<wbr>分を<wbr>足すと<wbr>20年、<wbr>Cだけなら<wbr>10年。<wbr>7年は<wbr>どちらにも<wbr>足りない</div></div></div><div class="row "><div class="slot">義務か</div><div class="cell">その所有権を取得する</div>
+<div class="mark"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg></div><div class="cell shi">取得することができる</div></div></div>
 <div class="concl">ひっかけの型：数字・期間のすり替え</div>
 </body></html>

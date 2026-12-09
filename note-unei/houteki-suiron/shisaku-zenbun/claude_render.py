@@ -24,8 +24,8 @@ rows=[
  ('いつまでに',True,'二十年間、所有の意思をもって','7年が経過したときは','Aの分を足すと20年、Cだけなら10年。7年はどちらにも足りない'),
  ('義務か',False,'その所有権を取得する','取得することができる',None),
 ]
-R=''.join(f'''<div class="row {'ng' if ng else ''}"><div class="slot">{e(s)}</div><div class="cell">{e(l)}</div>
-<div class="mark">{'<svg width="60" height="60" viewBox="0 0 60 60"><path d="M10 10L50 50M50 10L10 50" stroke="#C8432F" stroke-width="9" stroke-linecap="round"/></svg>' if ng else '<svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg>'}</div><div class="cell shi">{e(r)}{f'<div class="note">{e(n)}</div>' if n else ''}</div></div>''' for s,ng,l,r,n in rows)
+R=''.join(f'''<div class="row {'ng' if ng else ''}"><div class="slot">{e(s)}</div><div class="cell">{html.escape(l)}</div>
+<div class="mark">{'<svg width="60" height="60" viewBox="0 0 60 60"><path d="M10 10L50 50M50 10L10 50" stroke="#C8432F" stroke-width="9" stroke-linecap="round"/></svg>' if ng else '<svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="25" fill="none" stroke="#2F6FB5" stroke-width="8"/></svg>'}</div><div class="cell shi">{html.escape(r)}{f'<div class="note">{e(n)}</div>' if n else ''}</div></div>''' for s,ng,l,r,n in rows)
 P1='Aは、甲土地がB所有であることを知りながら、平穏に、かつ、公然と、甲土地の自主占有を開始し、その3年後、甲土地がA所有であると過失なく信じたCに対して甲土地を売却して引き渡した。この場合において、Cが、平穏に、かつ、公然と、甲土地の自主占有を開始し、'
 doc=f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>
 '''+FACE+f'''
@@ -49,7 +49,8 @@ body{{background:var(--bg);font-family:'{FAM}','Noto Sans CJK JP',sans-serif;col
 .row{{flex:1 1 0;align-items:stretch;background:#fff;border:4px solid var(--blue);border-radius:20px}}
 .row>div{{display:flex;flex-direction:column;justify-content:center}}
 .slot{{font-size:34px;font-weight:900;text-align:center;align-items:center;white-space:nowrap;background:#DCE9F7;border-radius:16px 0 0 16px}}
-.cell{{font-size:32px;font-weight:700;line-height:1.38;padding:10px 16px;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}}
+/* 本文は左右とも同じ幅（352−左右14×2＝324px＝1行10字）いっぱいまで詰める。文節で折ると行が短くなり左右で幅が変わるため、本文だけは文字単位（禁則つき）で折る */
+.cell{{font-size:32px;font-weight:700;line-height:1.38;padding:10px 14px;word-break:normal;line-break:strict}}
 .cell:nth-of-type(2){{border-right:1px solid #d6dce3}} .shi{{border-left:1px solid #d6dce3}}
 .mark{{font-size:64px;font-weight:900;text-align:center;align-items:center;color:var(--blue)}}
 .ng{{border-color:var(--red);background:#FCEBE7}} .ng .slot{{background:#F7D5CE}}
