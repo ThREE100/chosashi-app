@@ -250,7 +250,7 @@ image.
 --- HEADER ---
 Title (large, bold, 2行):
 分筆登記、申請人になれるのは？
-改）－分筆登記の申請人と5つの応用場面
+分筆登記の申請人と5つの応用場面
 
 Subtitle (smaller, centered, 1行):
 平成19年度 第12問

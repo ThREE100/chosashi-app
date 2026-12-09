@@ -180,7 +180,7 @@ image.
 --- HEADER ---
 Title (large, bold, 2行):
 報酬額、今は調査士会が決めてないんです
-改）－土地家屋調査士会のルール
+土地家屋調査士会のルール
 
 Subtitle (smaller, centered, 1行):
 平成24年度 第20問

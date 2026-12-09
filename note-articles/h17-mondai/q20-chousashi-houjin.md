@@ -507,8 +507,7 @@ characters):
 
 --- FOOTER ---
 Small footnote text (bottom of panel, small font, verbatim):
-土地家屋調査士法13条1項・29条1号・36条／同法施行規則21条・28条（令和2年
-8月1日施行の改正で7年間に延長）
+土地家屋調査士法13条1項・29条1号・36条／同法施行規則21条・28条
 
 Final check before rendering: scan every kanji glyph and confirm it is
 standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional

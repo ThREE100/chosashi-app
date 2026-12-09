@@ -177,7 +177,7 @@ image.
 --- HEADER ---
 Title (large, bold, 2行):
 附属建物の図面、いる場面といらない場面
-改）－附属建物
+附属建物
 
 Subtitle (smaller, centered, 1行):
 平成23年度 第17問

@@ -156,7 +156,7 @@ image.
 --- HEADER ---
 Title (large, bold, 2行):
 登記なしで勝てる相手 負ける相手
-民法(対抗要件
+民法（対抗要件）
 
 Subtitle (smaller, centered, 1行):
 平成22年度 第2問
@@ -191,7 +191,7 @@ Illustration: A land-plot icon with a red 'seal/lock' stamp icon labeled「仮�
 
 Conclusion tag (a short colored banner/pill directly below the illustration,
 5-15 Japanese characters, a keyword phrase — NOT a sentence):
-仮差押債権者に敗ける
+仮差押債権者に負ける
 
 
 --- CARD 3 ---
@@ -269,13 +269,14 @@ figures (owner, occupier, creditor, buyer) placed on or beside it, a
 registry-stamp icon to mark 登記済み／未登記, and a small diamond-shaped
 decision node placed directly on the scene at the point where the reader
 must judge whether the other party counts as a 177条の「第三者」. Panels 1
-（ア）・2（イ）・4（エ）share the same underlying decision tree, rooted
+（ア）・2（イ）share the same underlying decision tree, rooted
 in a single starting diamond ("相手は登記の欠缺を主張する正当な利益を持つ
 第三者か"), with the branch relevant to that panel's 肢 highlighted
 (thicker border, distinct color) and the other branch drawn smaller/greyed
 out; Panel 3（ウ）uses the same root diamond but takes the opposite
 branch (前主は第三者に当たらない), so draw it as a mirror image of Panels
-1/2/4 with the いいえ side highlighted instead. Panel 5（オ）uses a
+1/2 with the いいえ side highlighted instead. Panel 4（エ）is its own
+three-step flowchart (解除→解除の前か後か→登記). Panel 5（オ）uses a
 different framework entirely (the 178条の物権変動の対抗要件ではなく、制限
 行為能力の取消しに関する善意の第三者保護規定の有無), so its diagram should
 NOT reuse the 177条の第三者 diamond — draw it as its own two-step
@@ -320,7 +321,7 @@ Title (large, bold, 2行):
 どんな図を描けばいいか
 
 Subtitle (smaller, centered, 1行):
-平成22年度午後第2問 作図ガイド（対抗要件・第三者の意義）
+平成22年度 第2問 作図ガイド（対抗要件・第三者の意義）
 
 （タイトル・サブタイトルのすぐ下にパネル群を続ける。導入イラスト・導入文の
 ブロックは置かない。）
@@ -391,9 +392,10 @@ to a second diamond node (highlighted) 第三者が現れたのは解除の前�
 with the 前 branch highlighted leading to a third diamond node 登記を
 備えているか, whose いいえ branch is highlighted leading to a conclusion
 node 未登記なら主張できない. Illustration: an isometric scene where B
-sells land to C with a registry stamp（登記済み）, then B tears the
-contract labeled 解除（代金未払）, while a new buyer A stands beside an
-unstamped document icon labeled 未登記.
+sells land to C with a registry stamp（登記済み）, then C sells the land
+to buyer A, who stands beside an unstamped document icon labeled 未登記;
+only after that does B tear the contract labeled 解除（代金未払）. Show
+this order with small step numbers ① B→C ② C→A ③ 解除 along the scene.
 着眼点 callout (1-2 sentences, verbatim, must state the checking order):
 まず、契約が解除されたかどうかを確認し、次に、第三者が現れたのが解除の前
 か後かを確認します。解除前の第三者でも、登記を備えていなければ解除した売主
@@ -438,9 +440,9 @@ form. Also scan the entire canvas for any character that is not standard Japanes
 continuously, there is no intro illustration or paragraph block between
 the header and the panels, that every multi-condition 肢（エ・オ）is
 drawn as an actual flowchart with branch nodes (not a bare illustration
-with no visible decision structure), that Panels 1・2・4 visibly share the
-same root diamond shape while Panel 3 mirrors it and Panel 5 uses its own
-distinct diamond shape, that each 着眼点 callout states a checking order
+with no visible decision structure), that Panels 1・2 visibly share the
+same root diamond shape while Panel 3 mirrors it, and Panels 4 and 5 each
+use their own distinct flowchart, that each 着眼点 callout states a checking order
 rather than only a conclusion, confirm nothing is rendered below the last
 panel's footnote text (no summary recap panel, no trophy or medal icon,
 no re-listed ○/✕ grid of all 肢, and no additional text block of any
