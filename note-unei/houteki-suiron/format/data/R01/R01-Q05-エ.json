@@ -1,0 +1,46 @@
+{
+ "nendo": "令和元年度",
+ "mon": 5,
+ "shi": "エ",
+ "ronten": "準則第68条　田",
+ "hidari": "先例の考え方",
+ "zenbun": "用水を利用して「わさび」を肥培管理する土地の地目は、田である。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "用水を利用して「わさび」を肥培管理する土地",
+   "shi": "用水を利用して「わさび」を肥培管理する土地の地目は",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "登記官",
+   "shi": "地目は",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "農耕地で用水を利用して耕作する土地は田とする",
+   "shi": "田である",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "田",
+   "shi": "田",
+   "note": null
+  }
+ ],
+ "hikkake": null
+}

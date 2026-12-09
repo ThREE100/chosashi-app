@@ -1,0 +1,46 @@
+{
+ "nendo": "平成26年度",
+ "mon": 3,
+ "shi": "5",
+ "ronten": "民法第887条第1項　子の相続権",
+ "hidari": "判例の考え方",
+ "zenbun": "Aには妻B、子C、父D、祖母F及び孫Gがいる場合において、Aの死亡前にAとBとが離婚し、BがCの親権者と定められていた場合であっても、Cは、Aの相続人となる。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "Ａの死亡前にＡとＢが離婚し、ＢがＣの親権者と定められていた",
+   "shi": "Aの死亡前にAとBとが離婚し、BがCの親権者と定められていた場合であっても",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "子Ｃ",
+   "shi": "Cは",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "Ａの相続人",
+   "shi": "Aの相続人となる",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "相続人になる",
+   "shi": "Aの相続人となる",
+   "note": null
+  }
+ ],
+ "hikkake": null
+}

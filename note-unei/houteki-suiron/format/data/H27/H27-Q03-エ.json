@@ -1,0 +1,46 @@
+{
+ "nendo": "平成27年度",
+ "mon": 3,
+ "shi": "エ",
+ "ronten": "民法第1006条　遺言執行者",
+ "hidari": "判例の考え方",
+ "zenbun": "遺言者は，遺言で，遺言執行者を指定することができる。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "遺言をする",
+   "shi": "遺言者は，遺言で",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "遺言者",
+   "shi": "遺言者は",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "遺言執行者の指定",
+   "shi": "遺言執行者を指定することができる",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "指定できる",
+   "shi": "指定することができる",
+   "note": null
+  }
+ ],
+ "hikkake": null
+}

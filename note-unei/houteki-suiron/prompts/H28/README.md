@@ -1,5 +1,11 @@
 # 並べ比べ図のプロンプト一覧　平成28年度（択一式）
 
+<!-- claude-ban:start -->
+## Claude版（正式・第一優先）
+
+画像は Claude が描いた `out_claude/H28/`（1肢1枚、note用 1080×1920）を使う。決まりは `format/FORMAT.md`、作り直しは `python3 note-unei/houteki-suiron/src/gen_claude.py H28`、肢ごとのデータは `format/data/H28/`。下の表のファイルは ChatGPT 用のプロンプト（予備）。
+<!-- claude-ban:end -->
+
 1肢1ファイル。`python3 note-unei/houteki-suiron/src/gen_nendo.py H28` で作り直す（手で直さない）。データは `src/nendo/H28_*.py`。
 
 | 問 | 肢 | 正誤 | ずれた枠（型） | 根拠 | ファイル |
