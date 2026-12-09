@@ -10,7 +10,10 @@ body{background:var(--bg);font-family:'Noto Sans CJK JP','Noto Sans CJK JP',sans
 .lab{font-size:28px;font-weight:900;color:var(--sub);margin-top:14px;line-height:38px}
 .full{text-wrap:pretty;line-break:strict;background:#fff;border:3px solid #8A8F96;border-radius:20px;padding:16px 24px;font-size:31px;font-weight:700;line-height:1.55}
 .full b{color:var(--red);font-weight:900}
-.head,.row{display:grid;grid-template-columns:184px 1fr 76px 1fr}
+/* 左右の列は同じ幅に固定（内幅964px＝枠名184＋条文352＋印76＋肢352） */
+.head,.row{display:grid;grid-template-columns:184px 352px 76px 352px}
+.head{border:4px solid transparent}
+.cell{min-width:0}
 .head{margin-top:22px;font-size:40px;font-weight:900;color:var(--sub);line-height:52px;margin-bottom:10px}
 .head div{text-align:center}
 .rows{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;min-height:0}
