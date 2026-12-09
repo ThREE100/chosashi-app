@@ -1,0 +1,175 @@
+"""過去問 記述式の学習まんがの機械チェック（NG 0件にする）。
+共通のチェック（tools/gakushu_manga/manga_check.py）に加えて：
+ 1. 問題データの点・答えが、原作の照合スクリプト（verify_*.py）にある値と同じ（data の source にある照合先）
+ 2. 答えの値が全部、漫画のどこかに出てくる
+ 3. 漫画の数（3桁以上・小数）が問題データにあるか、calc（問題データから計算し直して最後の桁まで合う途中の数）か、wrong_values
+ 4. refs（漫画が名指しする注）の文に、その語がある
+ 5. 補助線の点（kind が hidden で note つき）が、名前どおりの垂線の足になっている
+ 6. 電卓版：キー列・画面・表示を計算し直して図と同じ、記憶した点が問題データと同じ、checks が答えと同じ
+ 7. 図：SVG が問題データから作り直したものと同じ、PNG があり枠と縦横比が同じ、URL がリポジトリの中を指す、下にはみ出さない
+ 8. 生成物が台本から作り直したものと同じ"""
+import contextlib
+import io
+import json
+import math
+import os
+import re
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kcommon import OUT, FIG, REPO, problem, scripts, names, answer_values  # noqa: E402
+import build as BLD  # noqa: E402
+import figs  # noqa: E402
+import calc as CALC  # noqa: E402
+import dentaku as DK  # noqa: E402
+from manga_core import figs_of, alt_pages  # noqa: E402
+from manga_check import common, all_texts, numbers_from  # noqa: E402
+
+VERIFY = {'R8-Q21': 'note-articles-Kijyutsu/R8/Q21/verify_R8_dai21mon_kaiwa.py'}
+
+
+def calc_check(P, calc):
+    ns = dict(CALC.NS, **names(P))
+    ng, ok = [], set()
+    for expr, shown in calc:
+        try:
+            v = eval(expr, {'__builtins__': {}}, ns)
+            want, tol = CALC.parse(shown)
+        except Exception as e:  # noqa: BLE001
+            ng.append(f'計算「{expr}」→「{shown}」が確かめられない：{e}')
+            continue
+        d = complex(v) - complex(want)
+        if max(abs(d.real), abs(d.imag)) > tol * 1.0001:
+            ng.append(f'計算「{expr}」＝{v} が漫画の「{shown}」と合わない')
+            continue
+        ok.update(re.findall(r'\d+(?:\.\d+)?', shown))
+    return ng, ok
+
+
+def verify_check(P):
+    """問題データの座標・答えが、原作の照合スクリプトに同じ数で書いてあるか"""
+    ng = []
+    src = open(os.path.join(REPO, VERIFY[P['id']]), encoding='utf-8').read()
+    for k, v in P['fig']['points'].items():
+        if v['kind'] == 'hidden' and v.get('note'):
+            continue
+        x, y = (f'{c:.2f}' for c in v['xy'])
+        if not re.search(rf'P\(\s*{re.escape(x)}\s*,\s*{re.escape(y)}\s*\)', src) and f'{x}, {y}' not in src:
+            ng.append(f"点{k} ({x}, {y}) が原作の照合スクリプトにない")
+    for a in P['answers']:
+        if f"{a['value'][0]}, {a['value'][1]}" not in src:
+            ng.append(f"答え {a['label']} が原作の照合スクリプトにない")
+        nm = a['label'].replace('点', '').split('（')[0]
+        if [f'{c:.2f}' for c in P['fig']['points'][nm]['xy']] != a['value']:
+            ng.append(f"図の点{nm}の座標が答えと違う")
+    return ng
+
+
+def foot_check(P):
+    """J′ のような補助線の点：名前の点（′を除いた点）から、直線DIへの垂線の足か（台本の図の線 D–L′ の上）"""
+    ng = []
+    z = names(P)
+    for k, v in P['fig']['points'].items():
+        if v['kind'] == 'hidden' and v.get('note') and '垂線の足' in v['note']:
+            base = z[k.replace('′', '')]
+            d, i = z['D'], z['I']
+            u = (i - d) / abs(i - d)
+            foot = d + ((base - d) / u).real * u
+            if abs(foot - z[k]) > 0.001:
+                ng.append(f"補助線の点{k}が垂線の足 {foot:.3f} と違う")
+    return ng
+
+
+def dk_check(M, P):
+    ng = []
+    dk = M['dentaku']
+    pts = {k: complex(*v['xy']) for k, v in P['fig']['points'].items()}
+    run, _ = DK.run(dk['steps'], {})
+    for st in run:
+        if st.get('point') and abs(st['value'] - pts[st['point']]) > 1e-9:
+            ng.append(f"電卓版の点{st['point']}の数が問題データと違う")
+    for _, pg in alt_pages(dk):
+        for p in pg['panels']:
+            f = p.get('fig')
+            if f and f['kind'] == 'keys':
+                want = [dict(keys=r['keys'], screen=r['screen'], display=r['display']) if f['screen'] else dict(keys=r['keys'])
+                        for r in run if r['title'] in f['steps']]
+                if want != f['rows'] or tuple(f['rect']) != DK.keys_rect(want, y=f['rect'][1]):
+                    ng.append(f"電卓版の図 {f['name']} のキー・表示が計算し直したものと違う")
+    vals = answer_values(P)
+    for title, expr, want in dk['checks']:
+        r = next((x for x in run if x['title'] == title), None)
+        if r is None:
+            ng.append(f'電卓版の checks の手順「{title}」がない')
+            continue
+        g = eval(expr, {'__builtins__': {}}, dict(v=r['value'], r2=lambda x: f'{x:.2f}'))
+        if g != want or any(w not in vals for w in want.split(',')):
+            ng.append(f'電卓版の「{title}」の結果 {g} が答え {want} と違う（または答えにない）')
+    return ng
+
+
+ng = []
+for M in scripts():
+    tag = M['id']
+    P = problem(M['problem'])
+    sub, base = M['dir'], M['base']
+    md = open(os.path.join(OUT, sub, base + '.md'), encoding='utf-8').read()
+    pr = open(os.path.join(OUT, sub, base + '_prompts.md'), encoding='utf-8').read()
+    ng += common(tag, M['pages'], md, pr, fig_dir=FIG, max_pages=24)
+    altp, dkp = [], []
+    alt = M.get('betsukai')
+    if alt:
+        altp = [p for _, p in alt_pages(alt)]
+        ng += [x.replace(tag + ':', tag + ' 別解:') for x in common(tag, altp, fig_dir=FIG, max_pages=24) if 'ページ数' not in x]
+        for k, p in alt_pages(alt):
+            if not 1 <= k <= alt['total'] or f"## 別解 {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {alt['total']}" not in pr:
+                ng.append(f"{tag}: 別解の{k}ページ目がプロンプトにないか、版のページの外")
+    dk = M.get('dentaku')
+    if dk:
+        dkp = [p for _, p in alt_pages(dk)]
+        ng += [x.replace(tag + ':', tag + ' 電卓版:') for x in common(tag, dkp, fig_dir=FIG, max_pages=24) if 'ページ数' not in x]
+        if [k for k, _ in alt_pages(dk)] != list(range(1, dk['total'] + 1)):
+            ng.append(f"{tag}: 電卓版のページ番号が連番でない")
+        for k, p in alt_pages(dk):
+            if f"## {dk['label']} {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {dk['total']}" not in pr:
+                ng.append(f"{tag}: プロンプトに電卓版 {k}ページ目がない")
+        ng += [f"{tag}: {x}" for x in dk_check(M, P)]
+    ng += [f"{tag}: {x}" for x in verify_check(P) + foot_check(P)]
+    allp = M['pages'] + altp + dkp
+    txt = '\n'.join(all_texts(M['pages']))
+    txt_all = '\n'.join(all_texts(allp))
+    for v in answer_values(P):
+        if v not in txt:
+            ng.append(f"{tag}: 答え「{v}」が漫画（本文）にない")
+    wrong = M.get('wrong_values', [])
+    for v in wrong:
+        if v in answer_values(P):
+            ng.append(f"{tag}: wrong_values に答えと同じ数「{v}」")
+        if v not in json.dumps(P.get('wrong', {}), ensure_ascii=False):
+            ng.append(f"{tag}: wrong_values の「{v}」が問題データの wrong（原作の誤答）にない")
+    c_ng, c_ok = calc_check(P, M['calc'])
+    ng += [f"{tag}: {x}" for x in c_ng]
+    for _, shown in M['calc']:
+        if shown not in txt_all:
+            ng.append(f"{tag}: calc の「{shown}」が漫画にない（使わない計算は消す）")
+    ng += [f"{tag}: {x}" for x in numbers_from(allp, json.dumps(P, ensure_ascii=False), allow=list(wrong) + sorted(c_ok) + M.get('consts', []))]
+    for sec, i, w in M.get('refs', []):
+        if w not in P['text'][sec][i]:
+            ng.append(f"{tag}: {sec} の{i}に「{w}」がない")
+    for k, _, f in figs_of(allp):
+        if f['rect'][1] + f['rect'][3] > 1270:
+            ng.append(f"{tag}: 図 {f['name']} が下にはみ出す")
+        sp = os.path.join(FIG, f['name'] + '.svg')
+        if not os.path.exists(sp) or open(sp, encoding='utf-8').read() != figs.make_svg(f, P):
+            ng.append(f"{tag}: 図 {f['name']}.svg が問題データから作り直したものと違う（build.py を流す）")
+        if 'raw.githubusercontent.com/ThREE100/chosashi-app/main/note-articles-Kijyutsu/manga/fig/' + f['name'] + '.png' not in pr:
+            ng.append(f"{tag}: プロンプトに図 {f['name']} のURLがない")
+    files = [f"{sub}/{base}{x}" for x in ('.md', '_prompts.md', '-codex-instructions.md', '-chatgpt-github-instructions.md')]
+    before = {f: open(os.path.join(OUT, f), encoding='utf-8').read() for f in files}
+    with contextlib.redirect_stdout(io.StringIO()):
+        new = BLD.build(M, with_fig=False)
+    for f, v in new.items():
+        if before.get(f) != v:
+            ng.append(f"{tag}: {f} が台本から作り直したものと違った（build.py を流して作り直した）")
+print('NG', len(ng))
+print('\n'.join(ng))
+sys.exit(1 if ng else 0)
