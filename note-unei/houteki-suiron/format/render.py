@@ -40,6 +40,7 @@ body{background:var(--bg);font-family:'Noto Sans CJK JP','Noto Sans JP',sans-ser
 .ng{border-color:var(--red);background:#FCEBE7} .ng .slot{background:#F7D5CE} .ng .mark{background:#F8DCD6}
 .ng .shi{color:var(--red);font-weight:900} .ng .shi .note{color:var(--sub)}
 .note{word-break:keep-all;overflow-wrap:anywhere;font-size:25px;font-weight:700;color:var(--sub);margin-top:8px;line-height:1.35}
+.hosoku{margin-top:12px;font-size:24px;font-weight:700;color:var(--sub);line-height:1.4}
 .concl{margin-top:16px;height:66px;border:5px solid var(--red);border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:31px;font-weight:900;color:var(--red)}
 '''
 
@@ -87,6 +88,8 @@ def build(d):
         f'<div class="cell shi">{esc(r["shi"])}{note(r)}</div></div>'
         for r in d['rows'])
     concl = f'<div class="concl">ひっかけの型：{html.escape(d["hikkake"])}</div>' if d.get('hikkake') else ''
+    # 法令の変更で問題文・選択肢を変えたときだけ、いちばん下に補足表示を1行（判決日・出題当時の話は書かない）
+    concl += f'<div class="hosoku">{bx(d["hosoku"])}</div>' if d.get('hosoku') else ''
     return (f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>{CSS}{TATE_CSS if TATE else ""}</style></head><body>'
             f'<div class="h1">{html.escape(d["nendo"])} 第{d["mon"]}問 {html.escape(d["shi"])}</div>'
             f'<div class="h2">{html.escape(d["ronten"])}</div>'

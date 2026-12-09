@@ -69,6 +69,8 @@ def to_data(y, c, texts):
     reds = [r for r in c['rows'] if r['kind'] in RED]
     # 一問一答バンクの文の頭に付いている【不登法】【判例】などの札は問題文にないので外す
     raw = re.sub(r'^【[^】]*】\s*', '', texts[n][c['label']])
+    for a, b in c.get('kai', []):   # 法令の変更に合わせて問題文の言葉を置き換える（gen_nendo の照合と同じ）
+        raw = raw.replace(a, b)
     full, miss = mark(raw, [r['shi'] for r in reds if r['shi']])
     cl = conclusion(c)
     return {
@@ -77,6 +79,7 @@ def to_data(y, c, texts):
         'rows': [{'waku': r['slot'], 'ok': r['kind'] not in RED, 'joubun': law_cell(r), 'shi': shi_cell(r),
                   'note': r.get('note') or None} for r in c['rows']],
         'hikkake': cl[0].split('：', 1)[1] if cl else None,
+        'hosoku': c.get('hosoku') or None,
     }, miss
 
 
