@@ -78,3 +78,6 @@
 ## 調査事項のまとめ（2026-12-07）
 
 一次資料（法令・通達・判例）や専門家の解説を調べる前に、調べる肢と調べ先を `CHOSA.md` に整理した（調査はまだ。記事・図のデータは変えていない）。札（判例・先例・実務）のある1,851肢の全一覧は付録 `CHOSA_furoku.md`（`python3 note-unei/houteki-suiron/src/chosa_list.py` で作る）。調べた結果は `CHOSA.md` の末尾の表に足し、直すかどうかはユーザーの指示で決める。
+
+## Claude版の基本フォーマット（2026-12-09 確定）
+全文入りの並べ比べ図を Claude（HTML＋Playwright）で描く形を `format/` に置いた。決まり・依頼文は `format/FORMAT.md`、道具は `format/render.py`、見本のデータは `format/data/R08-Q01-ア.json`（正しい肢）・`R08-Q01-イ.json`（誤りの肢）。ほかの肢・年度への展開はユーザーに確かめてから。
