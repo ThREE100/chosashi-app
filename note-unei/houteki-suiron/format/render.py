@@ -57,13 +57,13 @@ def note(r):
     return f'<div class="note">{bx(r["note"])}</div>' if r.get('note') else ''
 
 TATE_CSS = '''
-.head,.row{grid-template-columns:76px 406px 76px 406px}
+.head,.row{grid-template-columns:72px 408px 76px 408px}
 .slot{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:4px;justify-content:center;align-items:center}
 .row>.slot{flex-direction:row}
-.cell{padding:10px 11px}
+.cell{padding:10px 12px}
 '''
 TATE = '--tate' in sys.argv
-COLS = '76,406,76,406' if TATE else '184,352,76,352'
+COLS = '72,408,76,408' if TATE else '184,352,76,352'
 
 def build(d):
     parts = d['zenbun'].split('**')
