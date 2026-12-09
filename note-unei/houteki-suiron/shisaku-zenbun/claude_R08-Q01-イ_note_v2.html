@@ -22,8 +22,8 @@ body{background:var(--bg);font-family:'Noto Sans CJK JP','Noto Sans CJK JP',sans
 .slot{font-size:34px;font-weight:900;text-align:center;align-items:center;white-space:nowrap;background:#DCE9F7;border-radius:16px 0 0 16px}
 /* 本文は左右とも同じ幅（352−左右14×2＝324px＝1行10字）いっぱいまで詰める。文節で折ると行が短くなり左右で幅が変わるため、本文だけは文字単位（禁則つき）で折る */
 .cell{font-size:32px;font-weight:700;line-height:1.38;padding:10px 14px;word-break:normal;line-break:strict}
-/* 〇の列は塗らない（ユーザー指示）。区切り線を2pxにして箱を分け、×の行だけ薄い赤で塗る。条文・肢の白い枠が同じ大きさの2つの箱に見えるようにする（区切り線が薄いと条文側が広く見えたため） */
-.mark{border-left:2px solid #C9D2DC;border-right:2px solid #C9D2DC} .ng .mark{background:#F8DCD6;border-color:#E9B9AE}
+/* 〇×の列に薄い色を付け、条文・肢の白い枠が同じ大きさの2つの箱に見えるようにする（区切り線が薄いと条文側が広く見えたため） */
+.mark{background:#EEF2F7} .ng .mark{background:#F8DCD6}
 .mark{font-size:64px;font-weight:900;text-align:center;align-items:center;color:var(--blue)}
 .ng{border-color:var(--red);background:#FCEBE7} .ng .slot{background:#F7D5CE}
 .ng .mark{color:var(--red)} .ng .shi{color:var(--red);font-weight:900} .ng .shi .note{color:var(--sub)}
