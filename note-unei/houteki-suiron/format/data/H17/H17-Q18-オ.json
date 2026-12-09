@@ -1,0 +1,46 @@
+{
+ "nendo": "平成17年度",
+ "mon": 18,
+ "shi": "オ",
+ "ronten": "規則第39条　取下げ",
+ "hidari": "先例の考え方",
+ "zenbun": "申請の取下げは、登記完了後は、することができない。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "登記完了後の取下げ",
+   "shi": "申請の取下げは、登記完了後は",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "取下げはできない",
+   "shi": "することができない",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  }
+ ],
+ "hikkake": null
+}

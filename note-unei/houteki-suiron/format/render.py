@@ -53,6 +53,17 @@ def check(d):
     if not wrong and d.get('hikkake'): ng.append('正しい肢は hikkake を空にする（結論の箱は出さない）')
     return ng
 
+SHRINK_JS = '''const rs=document.querySelector('.rows');
+function over(){if(document.documentElement.scrollHeight>1920||rs.scrollHeight>rs.clientHeight+1)return true;
+ for(const r of rs.children)for(const c of r.children)if(c.scrollHeight>c.clientHeight+1)return true;return false}
+let k=0;while(over()&&k<6){k++;
+ document.querySelector('.full').style.fontSize=(31-k)+'px';
+ rs.querySelectorAll('.cell').forEach(x=>x.style.fontSize=(32-k)+'px');
+ rs.querySelectorAll('.note').forEach(x=>x.style.fontSize=(25-k)+'px');
+ rs.querySelectorAll('.slot').forEach(x=>x.style.fontSize=(34-k)+'px');
+ rs.style.gap=(12-k)+'px'}
+document.body.dataset.shrink=k;'''
+
 def note(r):
     return f'<div class="note">{bx(r["note"])}</div>' if r.get('note') else ''
 
@@ -81,7 +92,11 @@ def build(d):
             f'<div class="h2">{html.escape(d["ronten"])}</div>'
             f'<div class="lab">肢の全文</div><div class="full">{full}</div>'
             f'<div class="head"><div></div><div>{html.escape(d.get("hidari") or "条文の言葉")}</div><div></div><div>肢の言葉</div></div>'
-            f'<div class="rows">{rows}</div>{concl}</body></html>')
+            f'<div class="rows">{rows}</div>{concl}'
+            # 論点が長くて1行に入らないときだけ、38pxから1pxずつ縮める（30pxまで）
+            '<script>{const e=document.querySelector(".h2");let f=38;while(e.scrollWidth>972&&f>30){f--;e.style.fontSize=f+"px"}}</script>'
+            # 言葉が多くて表が下まで収まらないときだけ、全文・本文・補足・枠名を1pxずつ縮める（最大6px）。縮めた量は body の data-shrink
+            '<script>{' + SHRINK_JS + '}</script></body></html>')
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -101,7 +116,7 @@ def main():
         pg.goto('file://' + os.path.abspath(hp))
         pg.evaluate('document.fonts.ready.then(()=>1)')
         res = pg.evaluate(('''()=>{const ng=[];
-          if(document.documentElement.scrollHeight>1920) ng.push('縦に収まらない（'+document.documentElement.scrollHeight+'px）');
+          const rs=document.querySelector('.rows'); if(document.documentElement.scrollHeight>1920||rs.scrollHeight>rs.clientHeight+1) ng.push('縦に収まらない');
           const h2=document.querySelector('.h2'); if(h2.scrollWidth>972) ng.push('論点が1行に入らない');
           document.querySelectorAll('.row').forEach((r,i)=>{[...r.children].forEach(c=>{if(c.scrollHeight>c.clientHeight+1) ng.push((i+1)+'行目の言葉が枠からはみ出す')})});
           const w=[...document.querySelectorAll('.row')].map(r=>[...r.children].map(c=>Math.round(c.getBoundingClientRect().width)).join(','));

@@ -305,6 +305,25 @@ body{{width:1080px;background:var(--bg);font-family:'Noto Sans CJK JP',sans-seri
 </body></html>'''
 
 
+# 2026-12-09 ユーザー指示：Claude版（src/gen_claude.py で描く画像）を第一優先にするため、各ファイルと一覧の先頭に置く
+MK_S, MK_E = '<!-- claude-ban:start -->', '<!-- claude-ban:end -->'
+
+
+def claude_block(y, c=None):
+    if c is None:
+        body = (f'## Claude版（正式・第一優先）\n\n画像は Claude が描いた `out_claude/{y}/`（1肢1枚、note用 1080×1920）を使う。'
+                f'決まりは `format/FORMAT.md`、作り直しは `python3 note-unei/houteki-suiron/src/gen_claude.py {y}`、'
+                f'肢ごとのデータは `format/data/{y}/`。下の表のファイルは ChatGPT 用のプロンプト（予備）。')
+    else:
+        f = f"{y}-{c['q']}-{c['label']}"
+        body = (f'## Claude版（正式・第一優先）\n\n![{f}](../../out_claude/{y}/{f}.png)\n\n'
+                f'画像：`out_claude/{y}/{f}.png`（Claude が HTML で描いたもの。決まりは `format/FORMAT.md`）　'
+                f'データ：`format/data/{y}/{f}.json`　作り直し：`python3 note-unei/houteki-suiron/src/gen_claude.py {y}`\n\n'
+                f'以下の ChatGPT 用プロンプトは予備（Claude版を優先する）。')
+    return f'{MK_S}\n{body}\n{MK_E}'
+
+
+
 def fname(y, c):
     return f"{y}-{c['q']}-{c['label']}"
 
@@ -316,7 +335,7 @@ def doc(y, c):
     if rule:
         note = (f'\n\n※左の列のうち「{"・".join(rule)}」による枠（画像には札を出さない。データの src で区別）は、法令データベースに原文がない扱いで、記事'
                 f'（`note-articles/{y.lower().replace("r0", "r")}-mondai/`）の解説の結論を短く書いたものです（原文は未確認）。')
-    out = [f'# 並べ比べ図　{src_label(y, c)}', '',
+    out = [f'# 並べ比べ図　{src_label(y, c)}', '', claude_block(y, c), '',
            f'{b}と肢を「どんなとき／誰が／何を／いつまでに／義務か」の5つの枠に並べ、ずれた枠を赤で示す。'
            f'正誤は枠の判定から機械で出し、正解と一致することを確かめた（`src/gen_nendo.py`）。'
            f'レイアウトの見本として `out/{y}/{fname(y, c)}{SUFFIX}.png`（HTMLで描いたもの）をChatGPTに一緒に渡すと、配置が安定する。'
@@ -329,7 +348,7 @@ def doc(y, c):
 
 
 def index(y, cards):
-    L = [f'# 並べ比べ図のプロンプト一覧　{year_label(y)}（択一式）', '',
+    L = [f'# 並べ比べ図のプロンプト一覧　{year_label(y)}（択一式）', '', claude_block(y), '',
          '1肢1ファイル。`python3 note-unei/houteki-suiron/src/gen_nendo.py ' + y + '` で作り直す（手で直さない）。'
          'データは `src/nendo/' + y + '_*.py`。', '',
          '| 問 | 肢 | 正誤 | ずれた枠（型） | 根拠 | ファイル |', '|---|---|---|---|---|---|']

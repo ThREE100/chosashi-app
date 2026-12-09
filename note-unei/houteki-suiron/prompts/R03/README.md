@@ -1,5 +1,11 @@
 # 並べ比べ図のプロンプト一覧　令和3年度（択一式）
 
+<!-- claude-ban:start -->
+## Claude版（正式・第一優先）
+
+画像は Claude が描いた `out_claude/R03/`（1肢1枚、note用 1080×1920）を使う。決まりは `format/FORMAT.md`、作り直しは `python3 note-unei/houteki-suiron/src/gen_claude.py R03`、肢ごとのデータは `format/data/R03/`。下の表のファイルは ChatGPT 用のプロンプト（予備）。
+<!-- claude-ban:end -->
+
 1肢1ファイル。`python3 note-unei/houteki-suiron/src/gen_nendo.py R03` で作り直す（手で直さない）。データは `src/nendo/R03_*.py`。
 
 | 問 | 肢 | 正誤 | ずれた枠（型） | 根拠 | ファイル |
