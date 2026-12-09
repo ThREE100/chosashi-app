@@ -56,6 +56,15 @@ def check(d):
 def note(r):
     return f'<div class="note">{bx(r["note"])}</div>' if r.get('note') else ''
 
+TATE_CSS = '''
+.head,.row{grid-template-columns:76px 406px 76px 406px}
+.slot{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:4px;justify-content:center;align-items:center}
+.row>.slot{flex-direction:row}
+.cell{padding:10px 11px}
+'''
+TATE = '--tate' in sys.argv
+COLS = '76,406,76,406' if TATE else '184,352,76,352'
+
 def build(d):
     parts = d['zenbun'].split('**')
     full = ''.join(f'<b>{bx(p)}</b>' if i % 2 else bx(p) for i, p in enumerate(parts))
@@ -65,7 +74,7 @@ def build(d):
         f'<div class="cell shi">{esc(r["shi"])}{note(r)}</div></div>'
         for r in d['rows'])
     concl = f'<div class="concl">ひっかけの型：{html.escape(d["hikkake"])}</div>' if d.get('hikkake') else ''
-    return (f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
+    return (f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>{CSS}{TATE_CSS if TATE else ""}</style></head><body>'
             f'<div class="h1">{html.escape(d["nendo"])} 第{d["mon"]}問 {html.escape(d["shi"])}</div>'
             f'<div class="h2">{html.escape(d["ronten"])}</div>'
             f'<div class="lab">肢の全文</div><div class="full">{full}</div>'
@@ -73,13 +82,14 @@ def build(d):
             f'<div class="rows">{rows}</div>{concl}</body></html>')
 
 def main():
-    src = sys.argv[1]
-    out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    src = args[0]
+    out = args[1] if len(args) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
     d = json.load(open(src, encoding='utf-8'))
     ng = check(d)
     if ng: sys.exit('NG: ' + ' / '.join(ng))
     os.makedirs(out, exist_ok=True)
-    name = os.path.splitext(os.path.basename(src))[0] + '_note'
+    name = os.path.splitext(os.path.basename(src))[0] + '_note' + ('_tate' if TATE else '')
     hp = os.path.join(out, name + '.html')
     open(hp, 'w', encoding='utf-8').write(build(d))
     exe = (glob.glob('/opt/pw-browsers/chromium') + sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')))[-1]
@@ -88,13 +98,13 @@ def main():
         pg = b.new_page(viewport={'width': 1080, 'height': 1920})
         pg.goto('file://' + os.path.abspath(hp))
         pg.evaluate('document.fonts.ready.then(()=>1)')
-        res = pg.evaluate('''()=>{const ng=[];
+        res = pg.evaluate(('''()=>{const ng=[];
           if(document.documentElement.scrollHeight>1920) ng.push('縦に収まらない（'+document.documentElement.scrollHeight+'px）');
           const h2=document.querySelector('.h2'); if(h2.scrollWidth>972) ng.push('論点が1行に入らない');
           document.querySelectorAll('.row').forEach((r,i)=>{[...r.children].forEach(c=>{if(c.scrollHeight>c.clientHeight+1) ng.push((i+1)+'行目の言葉が枠からはみ出す')})});
           const w=[...document.querySelectorAll('.row')].map(r=>[...r.children].map(c=>Math.round(c.getBoundingClientRect().width)).join(','));
-          if(w.some(x=>x!=='184,352,76,352')) ng.push('列幅がずれた '+w.join(' '));
-          return ng}''')
+          if(w.some(x=>x!=='COLS')) ng.push('列幅がずれた '+w.join(' '));
+          return ng}''').replace('COLS', COLS))
         if res:
             b.close(); sys.exit('NG: ' + ' / '.join(res))
         pg.screenshot(path=os.path.join(out, name + '.png'))
