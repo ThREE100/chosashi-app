@@ -1,0 +1,46 @@
+{
+ "nendo": "平成21年度",
+ "mon": 16,
+ "shi": "②",
+ "ronten": "公図の沿革　改租図",
+ "hidari": "先例の考え方",
+ "zenbun": "地租改正の際に作成された図面は、「改租図」である。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "地租改正の際に作成された図面",
+   "shi": "地租改正の際に作成された図面は",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "改租図",
+   "shi": "「改租図」である",
+   "note": null
+  }
+ ],
+ "hikkake": null
+}

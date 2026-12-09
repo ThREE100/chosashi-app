@@ -1,0 +1,47 @@
+{
+ "nendo": "平成25年度",
+ "mon": 1,
+ "shi": "イ",
+ "ronten": "民法第5条・第122条　追認",
+ "hidari": "判例の考え方",
+ "zenbun": "Aは、成年に達する前であっても、Bの同意を得れば、本件売買契約を追認することができる。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "未成年者Aが売買をし、成年に達する前に追認する",
+   "shi": "Aは、成年に達する前であっても",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "未成年者A",
+   "shi": "Aは",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "法定代理人Bの同意を得て追認できる",
+   "shi": "Bの同意を得れば、本件売買契約を追認することができる",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "追認できる",
+   "shi": "追認することができる",
+   "note": null
+  }
+ ],
+ "hikkake": null,
+ "hosoku": null
+}

@@ -131,8 +131,8 @@ NO NAMES: never write any character's name or role word anywhere (no トリ先�
 Reading order: left to right, top to bottom (horizontal Japanese text). Panel borders are dark navy, with clear white gutters. Two panels: one huge diagram panel filling about 80 percent of the page, and one short strip across the bottom.
 
 ## 3. Panels
-PANEL 1 (huge, top 80 percent): A big clean diagram with a title band across the top. A timeline: 訴えを起こす（完成猶予） → 訴えを取り下げる（権利が確定しないまま終了） → a blue band 終了の時から6か月を経過するまで時効は完成しない（第147条第1項）, highlighted with a yellow band because it is this question. A note: 出題当時の言い方は「催告として時効の中断」.
-      words inside the drawing (exactly these, nothing else): 「取り下げから6か月は完成しない」、「訴えを起こす（完成猶予）」、「訴えを取り下げる（権利が確定しないまま終了）」、「終了の時から6か月を経過するまで時効は完成しない（第147条第1項）」、「出題当時の言い方は「催告として時効の中断」」、「この問題」
+PANEL 1 (huge, top 80 percent): A big clean diagram with a title band across the top. A timeline: 訴えを起こす（完成猶予） → 訴えを取り下げる（権利が確定しないまま終了） → a blue band 終了の時から6か月を経過するまで時効は完成しない（第147条第1項）, highlighted with a yellow band because it is this question.
+      words inside the drawing (exactly these, nothing else): 「取り下げから6か月は完成しない」、「訴えを起こす（完成猶予）」、「訴えを取り下げる（権利が確定しないまま終了）」、「終了の時から6か月を経過するまで時効は完成しない（第147条第1項）」、「この問題」
 PANEL 2 (short strip, bottom): Both characters small, pointing up at the diagram.
       characters: student left, teacher right, small
       - speech bubble from the STUDENT (tail points at the student): 「6か月の猶予が残るんだ」
@@ -170,9 +170,9 @@ PANEL 2 (wide, middle): The teacher explains with one wing raised; the student l
       characters: student left, teacher right
       - speech bubble from the TEACHER (tail points at the teacher): 「一度は権利を使う意思を示したの」
       - speech bubble from the STUDENT (tail points at the student): 「だから6か月の猶予がある！」
-PANEL 3 (wide, bottom): A gray note: the current Civil Code says 完成猶予 instead of 中断.
-      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「今の民法は「完成猶予」と言う」
-      words inside the drawing (exactly these, nothing else): 「完成猶予」、「中断」
+PANEL 3 (wide, bottom): A gray note: the Civil Code calls this 完成猶予.
+      narration box (rectangular, cream fill, dark navy text, top-left corner of the panel): 「民法の言い方は「時効の完成猶予」」
+      words inside the drawing (exactly these, nothing else): 「時効の完成猶予」
 
 ## 4. Text rules
 The only text on the page is the strings in section 3, each reproduced exactly, character for character, in clear horizontal Japanese lettering large enough to read on a smartphone. No other words, numbers, letters, sound effects written as text, or signs. Cartoon marks ！ and ？ beside faces are decoration. Standard Japanese (Jōyō) kanji forms only, never Simplified or Traditional Chinese variants. Bubbles in one panel are read top to bottom in the listed order.
@@ -276,7 +276,7 @@ Reading order: left to right, top to bottom (horizontal Japanese text). Panel bo
 
 ## 3. Panels
 PANEL 1 (large, top two thirds): A large summary board. At the very top, a small legend line in dark navy. Below it, a row labeled この肢の記述 with the limb's claim, and in front of the claim one large BLUE ○ mark (the only judgement mark on the page). A thin divider, then a section headed ポイント with a plain bulleted list using small navy dots (no check marks). At the bottom of the board, a rounded label for the trap type.
-      words inside the drawing (exactly these, nothing else): 「○＝肢の記述が正しい　×＝肢の記述が誤り」、「この肢の記述」、「○　訴えを取り下げても、催告として時効を止める効力がある」、「ポイント」、「訴えの取下げは権利が確定しないままの終了」、「終了の時から6か月は時効が完成しない」、「今の民法の言い方は完成猶予」、「ひっかけの型：ないルールを足す」
+      words inside the drawing (exactly these, nothing else): 「○＝肢の記述が正しい　×＝肢の記述が誤り」、「この肢の記述」、「○　訴えを取り下げても、催告として時効を止める効力がある」、「ポイント」、「訴えの取下げは権利が確定しないままの終了」、「終了の時から6か月は時効が完成しない」、「民法の言い方は「完成猶予」」、「ひっかけの型：ないルールを足す」
 PANEL 2 (wide, bottom): The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.
       characters: student left, teacher right
       - speech bubble from the STUDENT (tail points at the student): 「かっこ書まで読みます！」

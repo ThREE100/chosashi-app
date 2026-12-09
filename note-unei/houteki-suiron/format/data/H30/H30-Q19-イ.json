@@ -1,0 +1,47 @@
+{
+ "nendo": "平成30年度",
+ "mon": 19,
+ "shi": "イ",
+ "ronten": "法第140条　期日の場所",
+ "hidari": "先例の考え方",
+ "zenbun": "意見聴取等の期日は、対象土地において開くことができる。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "意見聴取等の期日を開く",
+   "shi": "意見聴取等の期日は、",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "対象土地において開くことができる",
+   "shi": "対象土地において開くことができる",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "開くことができる",
+   "shi": "開くことができる",
+   "note": null
+  }
+ ],
+ "hikkake": null,
+ "hosoku": null
+}

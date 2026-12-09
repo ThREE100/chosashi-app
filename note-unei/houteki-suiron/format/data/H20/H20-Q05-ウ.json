@@ -1,0 +1,47 @@
+{
+ "nendo": "平成20年度",
+ "mon": 5,
+ "shi": "ウ",
+ "ronten": "法第47条　建物の表題登記",
+ "hidari": "先例の考え方",
+ "zenbun": "建物が未登記の場合には、表題部の変更の登記をすることができないので、AとBを共有者とする表題登記を申請する。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "建物が未登記の場合",
+   "shi": "建物が未登記の場合には",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "AとBを共有者として",
+   "shi": "AとBを共有者とする",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "表題登記",
+   "shi": "表題登記を申請する",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  }
+ ],
+ "hikkake": null,
+ "hosoku": null
+}

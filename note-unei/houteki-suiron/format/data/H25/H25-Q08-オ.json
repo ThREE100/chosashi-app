@@ -1,0 +1,47 @@
+{
+ "nendo": "平成25年度",
+ "mon": 8,
+ "shi": "オ",
+ "ronten": "準則第68条　地目",
+ "hidari": "先例の考え方",
+ "zenbun": "温泉の沸出口及びその維持に必要な土地の地目は、鉱泉地とする。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "温泉の沸出口及びその維持に必要な土地",
+   "shi": "温泉の沸出口及びその維持に必要な土地の地目は",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "鉱泉地とする",
+   "shi": "鉱泉地とする",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "鉱泉地",
+   "shi": "鉱泉地とする",
+   "note": null
+  }
+ ],
+ "hikkake": null,
+ "hosoku": null
+}

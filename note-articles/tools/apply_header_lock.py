@@ -46,6 +46,7 @@ def fix_header(b):
         return b, 'notoken'
     year = label(t)
     rest = (sub[:t.start()] + sub[t.end():]).strip()
+    rest = re.sub(r'[（(]改[）)]', '', rest)  # 「第N問（改）－論点」の（改）を落とす（残すと「改）－」が論点に入る）
     rest = re.sub(r'[（(]\s*[）)]', '', rest)
     rest = re.sub(r'^[－\-—／/（(\s\u3000]+|[）)－\-—／/\s\u3000]+$', '', rest).strip()
     lines = list(titles)

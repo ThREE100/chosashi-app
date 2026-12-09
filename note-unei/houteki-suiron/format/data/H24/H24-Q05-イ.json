@@ -1,0 +1,47 @@
+{
+ "nendo": "平成24年度",
+ "mon": 5,
+ "shi": "イ",
+ "ronten": "規則第10条第3項　地図の記録事項",
+ "hidari": "先例の考え方",
+ "zenbun": "電磁的記録に記録する地図には、各筆界点の座標値が記録される。",
+ "rows": [
+  {
+   "waku": "どんなとき",
+   "ok": true,
+   "joubun": "電磁的記録に記録する地図",
+   "shi": "電磁的記録に記録する地図には",
+   "note": null
+  },
+  {
+   "waku": "誰が",
+   "ok": true,
+   "joubun": "（定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "何を",
+   "ok": true,
+   "joubun": "各筆界点の座標値が記録される",
+   "shi": "各筆界点の座標値が記録される",
+   "note": null
+  },
+  {
+   "waku": "いつまでに",
+   "ok": true,
+   "joubun": "（期限の定めはない）",
+   "shi": "（書かれていない）",
+   "note": null
+  },
+  {
+   "waku": "義務か",
+   "ok": true,
+   "joubun": "記録される",
+   "shi": "記録される",
+   "note": null
+  }
+ ],
+ "hikkake": null,
+ "hosoku": null
+}
