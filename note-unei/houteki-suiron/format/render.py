@@ -1,5 +1,5 @@
 """並べ比べ図（全文入り・note用 1080×1920）を Claude（HTML＋Playwright）で描く。
-使い方: python3 render.py data/R08-Q01-イ.json [出力先フォルダ]
+使い方: python3 render.py data/R08-Q01-イ.json [出力先フォルダ]（正式版＝枠名は縦書き。--yoko で旧い横書きの形）
 形の決まり（寸法・色・書体）は FORMAT.md。ここの CSS を変えたら FORMAT.md も直す。
 収まらない（はみ出す・見出しが1行に入らない）ときは画像を書き出さずに止まる。
 """
@@ -63,7 +63,8 @@ TATE_CSS = '''
 .slot{border-right:4px solid var(--blue)} .ng .slot{border-right-color:var(--red)}
 .cell{padding:10px 12px}
 '''
-TATE = '--tate' in sys.argv
+# 2026-12-09 正式版は縦書き（ユーザー決定）。旧い横書きの形は --yoko で描ける
+TATE = '--yoko' not in sys.argv
 COLS = '72,408,76,408' if TATE else '184,352,76,352'
 
 def build(d):
@@ -90,7 +91,7 @@ def main():
     ng = check(d)
     if ng: sys.exit('NG: ' + ' / '.join(ng))
     os.makedirs(out, exist_ok=True)
-    name = os.path.splitext(os.path.basename(src))[0] + '_note' + ('_tate' if TATE else '')
+    name = os.path.splitext(os.path.basename(src))[0] + '_note' + ('' if TATE else '_yoko')
     hp = os.path.join(out, name + '.html')
     open(hp, 'w', encoding='utf-8').write(build(d))
     exe = (glob.glob('/opt/pw-browsers/chromium') + sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome')))[-1]
