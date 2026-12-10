@@ -130,7 +130,7 @@ def check(y, cards, texts, truth):
         law = ''.join(law_text(f) for f in c['files'])
         raw = texts.get(n, {}).get(c['label'], '')
         for a, b in c.get('kai', []):
-            if a not in raw:
+            if a not in raw and b not in raw:   # バンク側がすでに置き換え済み（2026-12-09 H28第1問ウ・エ）なら、そのままでよい
                 ng.append(f'{k}: 置き換える言葉「{a}」が問題文にない')
             raw = raw.replace(a, b)
         if c.get('kai') and not c.get('hosoku'):
