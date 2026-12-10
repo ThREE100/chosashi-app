@@ -31,6 +31,10 @@
 - 生成のあと、図のあるページは必ず `python3 tools/gakushu_manga/paste_fig.py <画像> <プロンプトのmd> <ページ指定（8／別解8／電卓版3）>` で貼る（図は md のフォルダから上へたどって `fig/` を探す。`FIG_DIR` でも指定できる）。
 - Codex の指示文 `-codex-instructions.md`：A＝GitHub から読む、B＝手で渡す（`build.py --zip <出力先>` で作る ZIP：プロンプト・`fig/`・`paste_fig.py`・指示文）。Codex が Python を動かせないときは、生成画像を Claude に渡して貼ってもらう。
 
+## タイトル（2026-12-10 ユーザー明示）
+
+`【土地家屋調査士試験】R8第21問_漫画で解説` の形で、副題は付けない（どの編も同じ。編は出題行で見分ける）。以前のOneDrive側の記述式漫画は、この仕組みに置き換えた。
+
 ## 作り方
 
 `src/ep_<年度>_q2x_<編>.py`（台本）→ `python3 note-articles-Kijyutsu/manga/src/build.py`（図も作る。`--nofig` で省く）→ 図のPNGを目で確かめる →

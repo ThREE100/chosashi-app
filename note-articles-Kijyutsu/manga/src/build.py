@@ -14,7 +14,7 @@ KATA = 'note-articles-Kijyutsu/manga/KATA.md'
 
 
 def article(M, P):
-    L = [f"## 【土地家屋調査士試験】{M['nendo']}第{M['toi']}問_漫画で解説～{M['catch']}～", '',
+    L = [f"## 【土地家屋調査士試験】{M['nendo']}第{M['toi']}問_漫画で解説", '',
          f"**出題：{P['title']}　{M['hen']}**", '', M['intro'], '',
          f"原作は会話形式の解説記事（{M['gensaku']}）です。問題を先に解いてから、漫画を読んでください。", '', '---', '']
     for k, p in enumerate(M['pages'], 1):

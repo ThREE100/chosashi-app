@@ -280,7 +280,6 @@ DENTAKU = [
 MANGA = dict(
     id=ID, problem='R8-Q21', dir='R8/Q21', base='r8-q21-k-manga', nendo='R8', toi=21, hen='計算編　K点の出し方',
     gensaku='`note-articles-Kijyutsu/R8/Q21/note_R8_dai21mon_tochi_kaiwa_kaisetsu.md` の第3章',
-    catch='K点は2直線の交点',
     intro='令和8年度の第21問、問2のK点を漫画で追います。座標が省略された点は、注の文を図形の言葉に訳し、条件を2つ数えると決め方が見えます。K点の前にL点を出す順番、L点が「Mから真北」であること、JLが真南ではないことが山場です。交点は、直線を「点と方向角」で表して tan を使う解き方を本文にし、補助線と三角形の面積の比で出す別解と、電卓（F-789SG）の版も載せました。',
     header=('記述式　漫画で解説', '令和8年度 第21問 K点', 'K点は2直線の交点'),
     header_scene='a land survey map with two straight boundary lines crossing, boundary stakes, and a calculator on a desk',
