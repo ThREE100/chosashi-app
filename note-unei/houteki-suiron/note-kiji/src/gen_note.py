@@ -102,6 +102,8 @@ def build(code):
 
 {USAGE}
 
+---
+
 各肢の理由を詳しく読みたい方は、{label} 第{n}問の全肢解説をどうぞ。
 ★（全肢解説の記事のリンク）"""
         for w in NG_WORDS:
