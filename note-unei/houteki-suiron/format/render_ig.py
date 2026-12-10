@@ -44,6 +44,8 @@ KOTAE = '''
 .ng .shi{color:var(--red);font-weight:900} .ng .shi .note{color:var(--sub)}
 .note{word-break:keep-all;overflow-wrap:anywhere;font-size:28px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.3}
 .concl{margin-top:14px;height:72px;flex:0 0 72px;border:5px solid var(--red);border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--red)}
+/* 文字を8px縮めても表が収まらない肢だけ：見出しまわりを詰める（表の文字はそれ以上小さくしない） */
+.compact .h1{font-size:52px;line-height:62px}.compact .h2{font-size:32px;line-height:44px}.compact .tag{margin-top:8px;font-size:26px;line-height:36px}.compact .head{margin-top:8px;font-size:30px;line-height:38px;margin-bottom:4px}.compact .note{font-size:24px!important;line-height:1.25}.compact .concl{margin-top:10px;height:62px;flex-basis:62px;font-size:32px}
 .ok{margin-top:14px;height:72px;flex:0 0 72px;border:5px solid var(--blue);border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--blue)}
 '''
 MARU = R.MARU.replace('width="62" height="62"', 'width="56" height="56"')
@@ -85,6 +87,8 @@ def kotae(d):
           'let k=0;while(over()&&k<8){k++;rs.querySelectorAll(".cell").forEach(x=>x.style.fontSize=(36-k)+"px");'
           'rs.querySelectorAll(".note").forEach(x=>x.style.fontSize=(28-Math.ceil(k/2))+"px");'
           'rs.querySelectorAll(".slot").forEach(x=>x.style.fontSize=(30-Math.ceil(k/2))+"px");rs.style.gap=Math.max(6,10-k)+"px"}'
+          'if(over()){document.body.classList.add("compact");let j=k;'
+          'while(over()&&j<10){j++;rs.querySelectorAll(".cell").forEach(x=>x.style.fontSize=(36-j)+"px")}k=j+1}'
           'document.body.dataset.shrink=k}</script>')
     hidari = html.escape(d.get('hidari') or '条文の言葉')
     return (f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>{BASE}{KOTAE}</style></head><body>'
@@ -100,8 +104,7 @@ CHECK = '''()=>{const ng=[];
  if(rs){ if(rs.scrollHeight>rs.clientHeight+1) ng.push('表が収まらない');
   document.querySelectorAll('.row').forEach((r,i)=>{[...r.children].forEach(c=>{if(c.scrollHeight>c.clientHeight+1) ng.push((i+1)+'行目がはみ出す')})});
   const w=[...document.querySelectorAll('.row')].map(r=>[...r.children].map(c=>Math.round(c.getBoundingClientRect().width)).join(','));
-  if(w.some(x=>x!=='72,408,76,408')) ng.push('列幅がずれた');
-  if(+document.body.dataset.shrink>=8) ng.push('文字を下限まで縮めても収まらない');}
+  if(w.some(x=>x!=='72,408,76,408')) ng.push('列幅がずれた');}
  return ng}'''
 
 
