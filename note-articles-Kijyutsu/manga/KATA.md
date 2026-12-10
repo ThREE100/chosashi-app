@@ -29,7 +29,7 @@
 - 式は「式の板」（`src/shiki.py`、kind='shiki'。ふつうの行・見出し・黄色の帯・赤〈誤り〉・青・補足・分数・「入力 → 表示」の表）。図は `figs.py`、電卓は `dentaku` の図。
 - ページは `src/koma.py` で組む（`page(見出し, ねらい, [board_b / fig_b / talk_b / scene_b / row_b])`）。コマの位置と貼る枠をページの px で決め、プロンプトに「panel position」「PASTE-IN RECTANGLE（白く空ける）」として書く。式の板は中身の高さ（文字50px まで、22px 未満は NG）、余りは会話のコマを広げる。
 - 生成のあと、図のあるページは必ず `python3 tools/gakushu_manga/paste_fig.py <画像> <プロンプトのmd> <ページ指定（8／別解8／電卓版3）>` で貼る（図は md のフォルダから上へたどって `fig/` を探す。`FIG_DIR` でも指定できる）。
-- Codex の指示文 `-codex-instructions.md`：A＝GitHub から読む、B＝手で渡す（`build.py --zip <出力先>` で作る ZIP：プロンプト・`fig/`・`paste_fig.py`・指示文）。Codex が Python を動かせないときは、生成画像を Claude に渡して貼ってもらう。
+- Codex の指示文 `-codex-instructions.md`：標準＝パソコンのフォルダから読む（2026-12-10 ユーザー決定。`git pull`→Codexをリポジトリのフォルダで開く→貼る。パスは `src/instr.py` の `PC_*`）、予備A＝GitHub から読む、予備B＝手で渡す（`build.py --zip <出力先>` で作る ZIP：プロンプト・`fig/`・`paste_fig.py`・指示文）。Codex が Python を動かせないときは、生成画像を Claude に渡して貼ってもらう。
 
 ## タイトル（2026-12-10 ユーザー明示）
 

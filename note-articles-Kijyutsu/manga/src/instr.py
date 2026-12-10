@@ -7,6 +7,11 @@ from manga_core import figs_of, alt_pages
 
 REPO = 'https://github.com/ThREE100/chosashi-app'
 RAW = 'https://raw.githubusercontent.com/ThREE100/chosashi-app/main/'
+# パソコン（Windows）の場所（2026-12-10 ユーザー決定：パソコンから読ませる方式が標準）
+PC_REPO = r'C:\Users\m2100\Documents\chosashi-app'
+PC_FIG = PC_REPO + r'\note-articles-Kijyutsu\manga\fig'
+PC_OUT = r'C:\Users\m2100\Documents\kijutsu_manga_gazou'
+PC_SHEETS = r'C:\Users\m2100\OneDrive\ドキュメント\株式会社スリー\13. note\土地家屋調査士試験\画像_note_土地家屋調査士試験\プロフィール・メンバーシップ'
 
 
 def page_list(M, fp):
@@ -50,7 +55,7 @@ def codex(M, label, prompts_rel, fp, kata_rel):
          "使い方：A か B の「ここから」〜「ここまで」を Codex に貼り、キャラクターシート_トリ先生_01〜03 と キャラクターシート_I-01〜03 の6枚を添付する（シートはリポジトリにない）。",
          f"Codex が GitHub を読めるときは A、読めないときは B（ZIP `{zip_name(fp)}` を一緒に渡す）、PC にリポジトリがあり Codex をPCで動かすときは C。Codex が Python を動かせないときは、生成した画像を Claude に渡せば貼り込みを代わりに行う。", "",
          f"全{len(pl)}枚（本文{len(M['pages'])}・別解{len(alt_pages(M.get('betsukai')))}・電卓版{len(alt_pages(M.get('dentaku')))}）＋見出し画像2枚、貼る図 {nfig}枚。", "",
-         "## A：GitHub から読む", "", "---ここから---", "",
+         "## 予備A：GitHub から読む", "", "---ここから---", "",
          f"GitHub のリポジトリ ThREE100/chosashi-app（{REPO} 、ブランチ main）の学習まんがのプロンプトで、画像を作ってください。", "",
          f"- プロンプト：{REPO}/blob/main/{prompts_rel}",
          f"- 貼る図：{REPO}/tree/main/note-articles-Kijyutsu/manga/fig （URL は {RAW}note-articles-Kijyutsu/manga/fig/<名前>.png）",
@@ -64,7 +69,7 @@ def codex(M, label, prompts_rel, fp, kata_rel):
          "5. 下の「確かめること」を見て、だめなページだけ1回作り直す（2回目もだめなら、そのまま渡して何が直らなかったかを報告する）。",
          "6. 完成の画像（_fig 付き。図のないページはそのまま）と、ページごとの確認結果を報告する。", ""] + common + [
          "## してはいけないこと", "- リポジトリのファイルを書き換えない。リポジトリの中に画像を置かない。commit・push はしない。", "", "---ここまで---", ""]
-    B = ["## B：手で渡す（ZIP を添付する）", "",
+    B = ["## 予備B：手で渡す（ZIP を添付する）", "",
          f"Claude が `/mnt/project-files/` に置いた `{zip_name(fp)}` をダウンロードし、キャラクターシート6枚と一緒に Codex に添付する。ZIP の中身：プロンプト（`{pname}`）、貼る図（`fig/` に {nfig}枚）、貼る道具（`paste_fig.py`）、この指示文。", "",
          "---ここから---", "",
          f"添付の ZIP `{zip_name(fp)}` を展開し、その中のプロンプトで学習まんがの画像を作ってください。GitHub は読まなくてかまいません。", "",
@@ -76,26 +81,32 @@ def codex(M, label, prompts_rel, fp, kata_rel):
          "Python を動かせないときは、生成した画像だけを返す（貼り込みは別に行う）。",
          "5. 下の「確かめること」を見て、だめなページだけ1回作り直す。",
          "6. 完成の画像と、ページごとの確認結果を返す。", ""] + common + ["---ここまで---", ""]
-    C = ["## C：自分のPCのフォルダから読む（Codex をPCで動かすとき）", "",
-         "PC にリポジトリを取ってある（git clone または GitHub の ZIP を展開した）ときは、ネットにも ZIP にも頼らず、PC のファイルをそのまま読ませられる。"
-         "Codex をそのフォルダで開き（作業フォルダにする）、下を貼る。1行目のフォルダだけ自分の場所に書き換える。"
-         "貼る図を別のフォルダ（例：`C:\\Users\\<ユーザー名>\\Documents\\chosashi-app\\kijutsu_zu\\manga_fig`）に写してあるときは、2行目の FIG_DIR をそのフォルダにする（リポジトリの fig をそのまま使うなら2行目は消す）。"
-         "プロンプトの中の raw.githubusercontent.com の URL は、ここでは図の名前を示すだけ。ネットから取らず、同じ名前の PC のファイルを使う。", "",
+    pw = prompts_rel.replace('/', chr(92))
+    C = [f"# Codexに貼る指示文（{label} 学習まんが・はめ込み方式）", "",
+         "## 標準：パソコンのフォルダから読む（2026-12-10 決定）", "",
+         "### 使い方（毎回）",
+         f"1. PowerShell を開き、`cd {PC_REPO}` で移って `git pull` する（プロンプトと図を最新にする）。",
+         f"2. Codex を `{PC_REPO}` のフォルダで開く（このフォルダを作業フォルダにする）。",
+         "3. 下の「ここから」〜「ここまで」をそのまま Codex に貼る。GitHub・ZIP は使わない。",
+         "4. 初回だけ：`python -m pip install pillow`（図を貼る道具が使う）。",
+         "Codex が Python を動かせないときは、生成した画像を Claude に渡せば貼り込みを代わりに行う。", "",
+         f"全{len(pl)}枚（本文{len(M['pages'])}・別解{len(alt_pages(M.get('betsukai')))}・電卓版{len(alt_pages(M.get('dentaku')))}）＋見出し画像2枚、貼る図 {nfig}枚。", "",
          "---ここから---", "",
-         "- リポジトリのフォルダ：C:\\Users\\<ユーザー名>\\Documents\\chosashi-app",
-         "- 貼る図のフォルダ（FIG_DIR）：C:\\Users\\<ユーザー名>\\Documents\\chosashi-app\\note-articles-Kijyutsu\\manga\\fig", "",
-         "上のリポジトリのフォルダにある学習まんがのプロンプトで、画像を作ってください。GitHub は読まなくてかまいません。", "",
-         f"- プロンプト：`{prompts_rel.replace('/', chr(92))}`",
-         "- 貼る図：上の FIG_DIR の `<名前>.png`（プロンプトの FIGURE SLOT の表と、下の一覧の名前）", "",
+         f"このパソコンのフォルダ `{PC_REPO}`（リポジトリ chosashi-app）にある学習まんがのプロンプトで、画像を作ってください。ネット（GitHub）からは何も取らず、このパソコンのファイルだけを使います。", "",
+         f"- プロンプト：`{PC_REPO}{chr(92)}{pw}`",
+         f"- 貼る図（Claude が作った正確な PNG）：`{PC_FIG}{chr(92)}<名前>.png`。プロンプトの FIGURE SLOT の表にある raw.githubusercontent.com の URL は図の名前を示すだけなので、同じ名前のこのフォルダのファイルを使う。",
+         f"- 参照画像（キャラクターシート）：`{PC_SHEETS}` の中の「キャラクターシート_トリ先生_01〜03」と「キャラクターシート_I-01〜03」の6枚（jpg）。鳥が先生、女性が生徒。",
+         f"- 完成した画像の保存先：`{PC_OUT}{chr(92)}{fp}`（なければ作る。リポジトリの外）", "",
          "## 手順",
-         "1. リポジトリのフォルダに移る。Python の Pillow を入れる（pip install pillow）。",
-         "2. プロンプトのファイルの各ページの見出しの下にある ``` で囲まれたプロンプトを、1文字も変えずに使い、1つにつき1枚生成する。添付の6枚（鳥が先生、女性が生徒）を参照画像にする。",
-         "3. 生成した画像を、下の一覧の保存名で、リポジトリの外の作業フォルダに保存する。",
-         f"4. 図のあるページは、PowerShell で `$env:FIG_DIR=\"<貼る図のフォルダ>\"; python tools\\gakushu_manga\\paste_fig.py <保存した画像> {prompts_rel.replace('/', chr(92))} <ページ指定>` を実行する（FIG_DIR を指定しないときはリポジトリの fig を使う）。_fig 付きの名前で保存される。",
-         "5. 下の「確かめること」を見て、だめなページだけ1回作り直す。",
-         "6. 完成の画像と、ページごとの確認結果を報告する。", ""] + common + [
-         "## してはいけないこと", "- リポジトリのファイルを書き換えない。リポジトリの中に画像を置かない。commit・push はしない。", "", "---ここまで---", ""]
-    return "\n".join(A + B + C)
+         "1. プロンプトのファイルの各ページの見出しの下にある ``` で囲まれたプロンプトを、1文字も変えずに使い、1つにつき1枚生成する。上の6枚を参照画像にする。",
+         "2. 生成した画像を、下の一覧の保存名で保存先に保存する。",
+         f"3. 図のあるページは、`{PC_REPO}` で `python tools{chr(92)}gakushu_manga{chr(92)}paste_fig.py <保存した画像> {pw} <ページ指定>` を実行する（例：別解の8ページ目は「別解8」、電卓版の3ページ目は「電卓版3」）。図は `{PC_FIG}` から読まれ、1024×1536 にそろえて枠に貼り、名前の末尾に _fig を付けて保存される。これを完成の画像にする。",
+         "4. 下の「確かめること」を見て、だめなページだけ1回作り直す（2回目もだめなら、そのまま渡して何が直らなかったかを報告する）。",
+         "5. 完成の画像（_fig 付き。図のないページはそのまま）と、ページごとの確認結果を報告する。", ""] + common + [
+         "## してはいけないこと", "- リポジトリのファイルを書き換えない。リポジトリの中に画像を置かない。git の commit・push・pull はしない。", "", "---ここまで---", "",
+         "（以下は予備。Codex を GitHub やZIPで使うとき）", ""]
+    A[0:2] = []
+    return "\n".join(C + A + B)
 
 
 def pack(M, out_dir, prompts_path, instr_path, fig_dir, paste_py, fp):
