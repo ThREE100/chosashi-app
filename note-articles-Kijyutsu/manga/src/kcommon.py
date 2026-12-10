@@ -40,9 +40,14 @@ def names(P):
     return {k: complex(*v['xy']) for k, v in P['fig']['points'].items()}
 
 
-def answer_values(P):
+def answers_of(P, labels=None):
+    """その編で扱う答え（台本の answers にラベルを並べる。なければ全部）"""
+    return [a for a in P['answers'] if labels is None or a['label'] in labels]
+
+
+def answer_values(P, labels=None):
     vals = []
-    for a in P['answers']:
+    for a in answers_of(P, labels):
         vals += a['value'] if a['kind'] == 'xy' else [a['value']]
     return vals
 
@@ -60,6 +65,8 @@ def make_svg(f, P):
     if f['kind'] == 'shiki':
         import shiki
         return shiki.make_svg(f)
+    if f['kind'] == 'zu':
+        return zu_svg(f, P)
     import figs
     return figs.make_svg(f, P)
 
@@ -71,3 +78,14 @@ def board_texts(pages):
     """式の板の中の文字（Claude が描く数・式）"""
     import shiki
     return [t for pg in pages for p in pg['panels'] if p.get('fig') and p['fig']['kind'] == 'shiki' for t in shiki.texts(p['fig'])]
+
+
+def zu_svg(f, P):
+    """問題の点で描く説明の図（区画・線・文字を台本で決める）。座標は問題データのまま。
+    f：points＝[名]（描く点）、kinds＝{名: ref/unknown/hidden}、polys＝[{pts, fill, label, label_xy?}]、lines＝[{a, b, style}]、texts＝[{xy, text}]"""
+    import figs
+    import figure
+    pts = P['fig']['points']
+    sub = dict(points={k: dict(pts[k], kind=f.get('kinds', {}).get(k, pts[k]['kind'])) for k in f['points']},
+               polys=[dict({'label': ''}, **pg) for pg in f.get('polys', [])], lines=f.get('lines', []), texts=f.get('texts', []))
+    return figure.svg_generic(sub, reveal=False, vh=figs.VH)

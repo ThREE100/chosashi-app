@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 426">
+<rect x="0" y="0" width="944" height="426" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="420" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="55.3" font-size="35.5" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文の注</text>
+<line x1="383.3" y1="85.0" x2="560.7" y2="85.0" stroke="#f0b400" stroke-width="4"/>
+<rect x="28.0" y="100.4" width="888.0" height="57.5" fill="#e8edf6"/>
+<text x="244.9" y="129.2" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">仕分け</text>
+<text x="688.9" y="129.2" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注</text>
+<text x="244.9" y="186.7" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">決まり文句</text>
+<text x="688.9" y="186.7" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文の注1・注2・注8</text>
+<text x="244.9" y="244.2" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">計算の条件</text>
+<text x="688.9" y="244.2" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文の注3・注4</text>
+<text x="244.9" y="301.7" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">地積測量図に書かないもの</text>
+<text x="688.9" y="301.7" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文の注5・注6</text>
+<text x="244.9" y="359.2" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">今年の答えに効く指示</text>
+<text x="688.9" y="359.2" font-size="32.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文の注7（新しい地番）</text>
+<rect x="28.0" y="100.4" width="888.0" height="287.6" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="158.0" x2="916.0" y2="158.0" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="215.5" x2="916.0" y2="215.5" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="273.0" x2="916.0" y2="273.0" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="330.5" x2="916.0" y2="330.5" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="461.8" y1="100.4" x2="461.8" y2="388.0" stroke="#1b2a4a" stroke-width="1.5"/>
+</svg>

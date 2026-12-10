@@ -9,6 +9,7 @@ shiki.py の式の板、dentaku の図）にして、ページの白い枠に pa
 from manga_kata import S, T
 from koma import page, fig_b, board_b, talk_b, scene_b, row_b
 import dentaku as DK
+import kpages as KP
 
 ID = 'R8-Q21-K'
 
@@ -51,42 +52,9 @@ CALC = [
 ]
 
 
-def n(name):
-    return f'{ID}_{name}'
-
-
-def board_page(caption, aim, name, rows, talk, narration=None, art='The student and the teacher talk at a whiteboard.'):
-    """式の板1枚＋会話の帯"""
-    return page(caption, aim, [board_b(n(name), rows, narration), talk_b(talk, art)])
-
-
-def fig_board_page(caption, aim, fig, fig_narr, name, rows, talk, narration=None, art='The student points up at the figure; the teacher nods.'):
-    """正確な図＋式の板＋会話の帯"""
-    return page(caption, aim, [fig_b(fig, fig_narr), board_b(n(name), rows, narration), talk_b(talk, art)])
-
-
-def stop_page(caption, s_line, name, rows, t_ask, s_reply):
-    """つまずき：生徒の誤答と先生のストップ（上の2コマ）→ 式の板（誤りと正しい読み）→ 会話"""
-    return page(f'つまずき：{caption}', '生徒が誤答し、先生が止める。読者も一緒に立ち止まる。', [
-        row_b([scene_b('The student points at the question card confidently.', 'student only', [(S, s_line)]),
-               scene_b('The bird teacher flaps both wings in a dramatic STOP gesture, with speed lines.', 'teacher only', [(T, '待ちなさい！')])], h=270),
-        board_b(n(name), rows),
-        talk_b([(T, t_ask), (S, s_reply)], 'The teacher points at the board; the student sweats and leans back in surprise.')])
-
-
-def title_page(title, question, s_line, t_line):
-    return page('扉：' + title, '問いを1枚の絵で見せ、生徒が自信満々で罠に向かう姿で興味を引く。', [
-        scene_b('Title page. The student sits at a study desk holding a big question card, smiling confidently. The bird teacher peeks in '
-                'from the right edge with narrowed eyes. Large title lettering at the top in dark navy with the key word on a yellow '
-                'highlighter band; the question is written on the card.', 'student at center-left (large), teacher peeking from the right edge',
-                words=[title, question]),
-        talk_b([(S, s_line), (T, t_line)], 'The student gives a confident thumbs-up; the teacher crosses his wings, unimpressed.')])
-
-
-def summary_page(name, head, rows, s_end, t_end):
-    return page(f'まとめ：{head}', '結論・覚え方を1ページにまとめ、生徒が自分の言葉で言い直す。', [
-        board_b(n(name), [('head', head)] + rows),
-        talk_b([(S, s_end), (T, t_end)], 'The student, relieved and determined, holds her pencil up; the teacher smiles warmly with wings on hips.')])
+_K = KP.make(ID)
+n, board_page, fig_board_page, stop_page, title_page, summary_page = (
+    _K.n, _K.board_page, _K.fig_board_page, _K.stop_page, _K.title_page, _K.summary_page)
 
 
 # ---- 図の指定（rect は koma.py が決める） ----------------------------------------
@@ -288,6 +256,7 @@ MANGA = dict(
            '調査図素図の注5：LはHI上で、Mから真北（X軸方向）に6.05m。LのX ＝ 492.10、L ＝ H ＋ (I − H) × 6.05 ÷ 12.48 ＝ (492.10, 491.31)。',
            'JLは真南ではない（L − J ＝ −18.68 − 1.15i）。交点の式で、X ＝ Real((J × a − D × b) ÷ (a − b))（a ＝ tan(arg(L − J)) ＋ i、b ＝ tan(arg(I − D)) ＋ i）。',
            'Y は傾きの小さいJLの式で出し、小数第3位を四捨五入して K ＝ (506.23, 492.18)。JL上0.24・DI上0.37で線分の内側、DI上の検算もほぼ0。'],
+    answers=['点K（問2）', '点L（K点の前に出す点）'],
     wrong_values=['491.40', '490.94', '505.37'],
     refs=[('chousazu_notes', '4', '直線上で、かつ'), ('chousazu_notes', '5', 'X軸方向に6.05m'), ('mondai_notes', '3', '小数第3位を四捨五入')],
     calc=CALC,

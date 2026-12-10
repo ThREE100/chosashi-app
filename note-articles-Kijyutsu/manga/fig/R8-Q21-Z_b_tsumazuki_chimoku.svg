@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 674">
+<rect x="0" y="0" width="944" height="674" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="668" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="72.3" font-size="37.5" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">不動産登記法第41条（合筆の制限）</text>
+<line x1="167.6" y1="103.7" x2="776.4" y2="103.7" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="147.8" font-size="34.7" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">乙土地は畑 → 地目が違う（第2号）、ではない</text>
+<text x="472.0" y="215.5" font-size="34.7" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">自宅の庭続きの家庭菜園は宅地（準則第68条第3号）</text>
+<rect x="28.0" y="255.4" width="888.0" height="60.8" fill="#e8edf6"/>
+<text x="266.8" y="285.8" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">号</text>
+<text x="710.8" y="285.8" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">甲土地・乙土地</text>
+<text x="266.8" y="346.5" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第1号 接続</text>
+<text x="710.8" y="346.5" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">接している</text>
+<text x="266.8" y="407.3" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第2号 地目・地番区域</text>
+<text x="710.8" y="407.3" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">宅地・宅地、A町二丁目</text>
+<text x="266.8" y="468.0" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第3号・第4号 名義人・持分</text>
+<text x="710.8" y="468.0" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">佐藤佑介だけ</text>
+<text x="266.8" y="528.8" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第5号 所有権の登記</text>
+<text x="710.8" y="528.8" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">どちらもある</text>
+<text x="266.8" y="589.5" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第6号 ほかの権利</text>
+<text x="710.8" y="589.5" font-size="34.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">乙区は登記事項なし</text>
+<rect x="28.0" y="255.4" width="888.0" height="364.5" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="316.2" x2="916.0" y2="316.2" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="376.9" x2="916.0" y2="376.9" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="437.7" x2="916.0" y2="437.7" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="498.4" x2="916.0" y2="498.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="559.2" x2="916.0" y2="559.2" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="505.7" y1="255.4" x2="505.7" y2="619.9" stroke="#1b2a4a" stroke-width="1.5"/>
+</svg>

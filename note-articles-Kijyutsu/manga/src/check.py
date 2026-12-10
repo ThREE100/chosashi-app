@@ -26,6 +26,7 @@ from manga_core import figs_of, alt_pages  # noqa: E402
 from manga_check import common, all_texts, numbers_from  # noqa: E402
 
 VERIFY = {'R8-Q21': 'note-articles-Kijyutsu/R8/Q21/verify_R8_dai21mon_kaiwa.py'}
+ORIGINAL = {'R8-Q21': 'note-articles-Kijyutsu/R8/Q21/note_R8_dai21mon_tochi_kaiwa_kaisetsu.md'}
 
 
 def calc_check(P, calc):
@@ -57,11 +58,42 @@ def verify_check(P):
         if not re.search(rf'P\(\s*{re.escape(x)}\s*,\s*{re.escape(y)}\s*\)', src) and f'{x}, {y}' not in src:
             ng.append(f"点{k} ({x}, {y}) が原作の照合スクリプトにない")
     for a in P['answers']:
+        if a['kind'] != 'xy':
+            if a['value'] not in src:
+                ng.append(f"答え {a['label']}「{a['value']}」が原作の照合スクリプトにない")
+            continue
         if f"{a['value'][0]}, {a['value'][1]}" not in src:
             ng.append(f"答え {a['label']} が原作の照合スクリプトにない")
         nm = a['label'].replace('点', '').split('（')[0]
         if [f'{c:.2f}' for c in P['fig']['points'][nm]['xy']] != a['value']:
             ng.append(f"図の点{nm}の座標が答えと違う")
+    return ng
+
+
+def facts_check(P):
+    """問題データの facts（土地・時系列・設問・注の仕分け・税額）の数・日付が、原作の会話記事の本文にあるか"""
+    ng = []
+    art = open(os.path.join(REPO, ORIGINAL[P['id']]), encoding='utf-8').read().replace(',', '')
+    def walk(v):
+        if isinstance(v, str):
+            yield v
+        elif isinstance(v, list):
+            for x in v:
+                yield from walk(x)
+    for key, v in P.get('facts', {}).items():
+        if key.startswith('_'):
+            continue
+        for t in walk(v):
+            t2 = t.replace(',', '')
+            for d in re.findall(r'(?:令和|平成)?\d+年(?:\d+月\d+日)?|\d+月\d+日', t2):
+                if d not in art:
+                    ng.append(f"facts の日付「{d}」が原作の本文にない：{t}")
+            for m in re.findall(r'\d+\.\d+|\d{3,}', t2):
+                if m not in art:
+                    ng.append(f"facts の数「{m}」が原作の本文にない：{t}")
+            for m in re.findall(r'(?:問題文|調査図素図)の注\d', t2):
+                if m not in art:
+                    ng.append(f"facts の「{m}」が原作の本文にない：{t}")
     return ng
 
 
@@ -134,7 +166,7 @@ for M in scripts():
             if f"## {dk['label']} {k}ページ目：{p['caption']}" not in pr or f"Draw page {k} of {dk['total']}" not in pr:
                 ng.append(f"{tag}: プロンプトに電卓版 {k}ページ目がない")
         ng += [f"{tag}: {x}" for x in dk_check(M, P)]
-    ng += [f"{tag}: {x}" for x in verify_check(P) + foot_check(P)]
+    ng += [f"{tag}: {x}" for x in verify_check(P) + foot_check(P) + facts_check(P)]
     allp = M['pages'] + altp + dkp
     for t in all_texts(allp):
         if re.search(AI_BAN, t):
@@ -151,7 +183,7 @@ for M in scripts():
                     ng.append(f"{tag}: 図 {p['fig']['name']} の枠がコマの外に出る")
     txt = '\n'.join(all_texts(M['pages']) + board_texts(M['pages']))
     txt_all = '\n'.join(all_texts(allp) + board_texts(allp))
-    for v in answer_values(P):
+    for v in answer_values(P, M.get('answers')):
         if v not in txt:
             ng.append(f"{tag}: 答え「{v}」が漫画（本文）にない")
     wrong = M.get('wrong_values', [])
@@ -160,9 +192,9 @@ for M in scripts():
             ng.append(f"{tag}: wrong_values に答えと同じ数「{v}」")
         if v not in json.dumps(P.get('wrong', {}), ensure_ascii=False):
             ng.append(f"{tag}: wrong_values の「{v}」が問題データの wrong（原作の誤答）にない")
-    c_ng, c_ok = calc_check(P, M['calc'])
+    c_ng, c_ok = calc_check(P, M.get('calc', []))
     ng += [f"{tag}: {x}" for x in c_ng]
-    for _, shown in M['calc']:
+    for _, shown in M.get('calc', []):
         if shown not in txt_all:
             ng.append(f"{tag}: calc の「{shown}」が漫画にない（使わない計算は消す）")
     bp = [dict(panels=[dict(words=board_texts(allp))])]      # 式の板の数も同じ物差しで確かめる

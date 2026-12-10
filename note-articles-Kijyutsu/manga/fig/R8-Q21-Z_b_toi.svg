@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 750">
+<rect x="0" y="0" width="944" height="750" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="744" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<rect x="139.0" y="123.7" width="666.0" height="71.7" fill="#e8edf6"/>
+<text x="204.5" y="159.6" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">設問</text>
+<text x="537.5" y="159.6" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">中身</text>
+<text x="204.5" y="231.2" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問1</text>
+<text x="537.5" y="231.2" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">本人確認情報（知識）</text>
+<text x="204.5" y="302.9" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問2</text>
+<text x="537.5" y="302.9" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">K点の座標（8月の登記）</text>
+<text x="204.5" y="374.6" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問3</text>
+<text x="537.5" y="374.6" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">本件登記1の申請書</text>
+<text x="204.5" y="446.3" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問4</text>
+<text x="537.5" y="446.3" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">C点の座標（11月の登記）</text>
+<text x="204.5" y="517.9" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問5</text>
+<text x="537.5" y="517.9" font-size="41.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">本件登記2の地積測量図</text>
+<rect x="139.0" y="123.7" width="666.0" height="430.1" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="139.0" y1="195.4" x2="805.0" y2="195.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="139.0" y1="267.1" x2="805.0" y2="267.1" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="139.0" y1="338.8" x2="805.0" y2="338.8" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="139.0" y1="410.4" x2="805.0" y2="410.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="139.0" y1="482.1" x2="805.0" y2="482.1" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="270.1" y1="123.7" x2="270.1" y2="553.8" stroke="#1b2a4a" stroke-width="1.5"/>
+<text x="472.0" y="603.3" font-size="32.8" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問1は知識。問2・問3は最初の登記、問4・問5はあとの登記</text>
+</svg>

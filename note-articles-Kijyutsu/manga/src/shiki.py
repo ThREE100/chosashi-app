@@ -10,7 +10,7 @@ fig = dict(name, kind='shiki', rows=[行, …], rect=(x, y, w, h))   rect は ko
   ('blue', '文')            青（正しい向き・確かめ）
   ('note', '文')            小さめの灰色（補足）
   ('frac', '分子', '分母')  分数
-  ('table', ['入力', '表示'], [[a, b], …])   表（最後の行に黄色の帯）
+  ('table', ['入力', '表示'], [[a, b], …])   表（最後の行に黄色の帯。4つ目に False を渡すと帯なし）
 """
 from xml.sax.saxutils import escape
 
@@ -113,7 +113,7 @@ def make_svg(fig):
                 ry = y + i * rh
                 if i == 0:
                     o.append(f'<rect x="{x0:.1f}" y="{ry:.1f}" width="{sum(cw):.1f}" height="{rh:.1f}" fill="#e8edf6"/>')
-                elif i == len(r[2]):
+                elif i == len(r[2]) and (len(r) < 4 or r[3]):
                     o.append(f'<rect x="{x0:.1f}" y="{ry:.1f}" width="{sum(cw):.1f}" height="{rh:.1f}" fill="{YEL}"/>')
                 xx = x0
                 for c, wc in zip(row, cw):

@@ -41,9 +41,15 @@
 `python3 note-articles-Kijyutsu/manga/src/check.py`（NG 0件）。生成物（`R8/Q21/*.md` など）は手で直さない。
 部品は `tools/gakushu_manga/` と `daily-drill/manga/pm/src/`（figs・dentaku・calc・manga_kata）をそのまま読み込む（コピーしない。pm/src に common.py があるので、この仕組みの共通部品は `kcommon.py`）。
 環境：`bash note-articles-Kijyutsu/tools/setup_env.sh`（playwright・フォント）。
+- 定番のページ（式の板・図＋式の板・つまずき・扉・まとめ）は `src/kpages.py` の `make(ID)` でそろえる（どの編も同じ形）。
+- 説明の図（区画に色を付ける、残る三角形を塗るなど）は kind='zu'（`kcommon.zu_svg`）。座標は問題データのまま、区画・線・文字だけ台本で決める。
+- 1問に編が複数あるので、台本の `answers` にその編で扱う答えのラベルを並べる（記事の答えの表と、本文に答えが出てくるかの検査に使う）。答えは xy（座標）と text（登記の目的・税額など）。
+- 地番・日付・面積など座標以外の事実は、問題データの `facts` に置いて式の板で使う（`check.py` が数・日付・注の番号を原作の会話記事の本文と突き合わせる）。
+- 表に黄色の帯が要らないとき（時系列・仕分けの表）は `('table', 見出し, 行, False)`。
 
 ## 試作
 
 | 編 | ページ | 状態 |
 |---|---|---|
+| R8第21問 全体像編「何がいつ起き、何の登記をするか」（`R8/Q21/r8-q21-zentai-manga*`） | 15、貼る図18枚 | はめ込み方式のプロンプトまで |
 | R8第21問 計算編「K点の出し方」（`R8/Q21/r8-q21-k-manga*`） | 本文16・別解5（8〜13ページ目を差し替え、全15）・電卓版13、貼る図48枚 | はめ込み方式のプロンプトまで。画像はユーザーが Codex で作る |

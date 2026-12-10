@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 440">
+<rect x="0" y="0" width="944" height="440" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="434" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<rect x="28.0" y="87.6" width="888.0" height="51.2" fill="#e8edf6"/>
+<text x="111.1" y="113.2" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">日付</text>
+<text x="555.1" y="113.2" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">できごと</text>
+<text x="111.1" y="164.4" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">7月14日</text>
+<text x="555.1" y="164.4" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">鈴木純子と本件売却部分の売買契約</text>
+<text x="111.1" y="215.6" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">8月20日</text>
+<text x="555.1" y="215.6" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">本件登記1（三角形I・K・Lを甲土地から乙土地へ）</text>
+<text x="111.1" y="266.8" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">10月19日</text>
+<text x="555.1" y="266.8" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">2番43とのC点の筆界の認識が一致</text>
+<text x="111.1" y="318.0" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">11月5日</text>
+<text x="555.1" y="318.0" font-size="29.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">本件登記2（乙土地をJ・K・L・Mより東だけに）</text>
+<rect x="28.0" y="87.6" width="888.0" height="255.9" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="138.8" x2="916.0" y2="138.8" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="190.0" x2="916.0" y2="190.0" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="241.2" x2="916.0" y2="241.2" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="292.4" x2="916.0" y2="292.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="194.1" y1="87.6" x2="194.1" y2="343.6" stroke="#1b2a4a" stroke-width="1.5"/>
+</svg>

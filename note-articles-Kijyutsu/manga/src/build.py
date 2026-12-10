@@ -6,7 +6,7 @@ import glob
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kcommon import OUT, FIG, REL, problem, scripts, fig_rel, fig_url, make_svg  # noqa: E402
+from kcommon import OUT, FIG, REL, problem, scripts, fig_rel, fig_url, make_svg, answers_of  # noqa: E402
 from manga_core import prompts_md, figs_of, alt_pages  # noqa: E402
 import instr as INSTR  # noqa: E402
 
@@ -27,8 +27,8 @@ def article(M, P):
         for k, p in alt_pages(alt):
             L += [f"> 【画像挿入】{lb} {k}ページ目：{p['caption']}", '']
     L += ['---', '', '### 答え（文字で確かめたい人へ）', '', '| 求めるもの | 答え |', '|---|---|']
-    for a in P['answers']:
-        L.append(f"| {a['label']} | X {a['value'][0]}　Y {a['value'][1]} |")
+    for a in answers_of(P, M.get('answers')):
+        L.append(f"| {a['label']} | X {a['value'][0]}　Y {a['value'][1]} |" if a['kind'] == 'xy' else f"| {a['label']} | {a['value']} |")
     L += ['', '### 解き方', ''] + [f"{i}. {s}" for i, s in enumerate(M['steps'], 1)] + ['']
     return '\n'.join(L)
 

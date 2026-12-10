@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 314">
+<rect x="0" y="0" width="944" height="314" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="308" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="50.1" font-size="28.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">地積測量図に描く範囲</text>
+<line x1="327.7" y1="74.3" x2="616.3" y2="74.3" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="108.2" font-size="26.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">最初の登記（分合筆）：分筆される甲土地だけ（不動産登記規則第78条）</text>
+<text x="472.0" y="160.3" font-size="26.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">あとの登記（乙土地の分筆）：乙土地の全体 → C点が要る</text>
+<text x="472.0" y="212.4" font-size="26.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">C点の筆界が一致：令和8年10月19日</text>
+<rect x="226.0" y="246.4" width="492.1" height="36.3" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="264.5" font-size="26.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">C点を待たずに最初の登記を申請できた</text>
+</svg>

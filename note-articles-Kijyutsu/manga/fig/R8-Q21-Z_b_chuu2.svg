@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 657">
+<rect x="0" y="0" width="944" height="657" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="651" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="66.3" font-size="49.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">調査図素図の注（点の条件）</text>
+<line x1="147.7" y1="108.1" x2="796.3" y2="108.1" stroke="#f0b400" stroke-width="4"/>
+<rect x="28.0" y="129.8" width="888.0" height="80.9" fill="#e8edf6"/>
+<text x="93.1" y="170.3" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注</text>
+<text x="537.1" y="170.3" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">条件</text>
+<text x="93.1" y="251.1" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注1</text>
+<text x="537.1" y="251.1" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">G点・N点の位置</text>
+<text x="93.1" y="332.0" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注2</text>
+<text x="537.1" y="332.0" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">H・MはBとFの直線上</text>
+<text x="93.1" y="412.8" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注3</text>
+<text x="537.1" y="412.8" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">JはCとDの直線上</text>
+<text x="93.1" y="493.7" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注4</text>
+<text x="537.1" y="493.7" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">KはJL上かつDI上</text>
+<text x="93.1" y="574.5" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">注5</text>
+<text x="537.1" y="574.5" font-size="46.2" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">LはHI上、MからX軸方向に6.05m</text>
+<rect x="28.0" y="129.8" width="888.0" height="485.1" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="210.7" x2="916.0" y2="210.7" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="291.5" x2="916.0" y2="291.5" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="372.4" x2="916.0" y2="372.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="453.2" x2="916.0" y2="453.2" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="534.1" x2="916.0" y2="534.1" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="158.3" y1="129.8" x2="158.3" y2="615.0" stroke="#1b2a4a" stroke-width="1.5"/>
+</svg>
