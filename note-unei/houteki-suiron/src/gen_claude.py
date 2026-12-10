@@ -69,6 +69,8 @@ def to_data(y, c, texts):
     reds = [r for r in c['rows'] if r['kind'] in RED]
     # 一問一答バンクの文の頭に付いている【不登法】【判例】などの札は問題文にないので外す
     raw = re.sub(r'^【[^】]*】\s*', '', texts[n][c['label']])
+    if c.get('hosoku'):
+        raw = re.sub(r'^（改）\s*', '', raw)   # 改題したことは補足表示で示すので、バンクの（改）の印は外す
     for a, b in c.get('kai', []):   # 法令の変更に合わせて問題文の言葉を置き換える（gen_nendo の照合と同じ）
         raw = raw.replace(a, b)
     full, miss = mark(raw, [r['shi'] for r in reds if r['shi']])
