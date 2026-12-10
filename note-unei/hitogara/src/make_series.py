@@ -133,7 +133,7 @@ KAISEI = [  # 年度・問・肢, 何が変わったか, 改正, 出題当時→
  ("平成17年度 第20問 ウ", "事件簿の保存期間", "土地家屋調査士法施行規則 第28条第2項（今は閉鎖後七年間）", "正しい → 誤り",
   "note-articles/h17-mondai/q20-chousashi-houjin.md", "事件簿は、閉鎖後5年間ではなく7年間保存しなければならない"),
  ("平成19年度 第12問 オ", "共有地の分筆を申請できる共有者", "令和5年4月1日施行の民法改正（共有物の変更・管理は持分の価格の過半数）", "誤り → 正しい",
-  "note-articles/h19-mondai/q12-bunpitsu.md", "（出題当時は誤り）"),
+  "note-articles/h19-mondai/q12-bunpitsu.md", "オは出題当時は誤・現行法では"),
  ("平成21年度 第20問", "未成年者は調査士になれない（成年の年齢）", "令和4年4月1日施行の民法改正（成年は十八歳）", "改題（判定の日を移した）",
   "note-articles/h21-mondai/q20-kekkaku-jiyuu.md", "判定の日を令和8年4月1日に移したため"),
  ("平成29年度 第20問 オ", "調査士法人を1人で設立できるか", "令和2年の土地家屋調査士法改正", "誤り → 正しい",
@@ -379,6 +379,83 @@ def d13():
          [(k, "", v, "#e8a05c" if "・" in k else "#3b78c2") for k, v in kinds.most_common()], max(kinds.values()), "年度",
          foot="青＝1つの登記、橙＝2つの登記を一の申請情報でまとめた目的（地目変更・地積更正と、分筆・分合筆）。", nmw=420)
     return data
+# ---------- 第14回：択一式の民法（第1問〜第3問）22年度66問 ----------
+# (年度, 問, 論点の名前, 編)。論点と編は、問題文の主題（「〜に関する」の部分や事例）と解説の主な条文から分けた。
+# 2つの編にまたがる問（相続と登記、時効と登記など）は、問題文の主題で分けた（MINPOU_NOTE を本文にも書く）。
+MINPOU = [
+ ("H17",1,"共有","物権"),("H17",2,"意思表示","総則"),("H17",3,"付合","物権"),
+ ("H18",1,"代理","総則"),("H18",2,"物（建物とは）","総則"),("H18",3,"物権変動と登記","物権"),
+ ("H19",1,"条件","総則"),("H19",2,"物権変動と登記","物権"),("H19",3,"占有","物権"),
+ ("H20",1,"用益物権・担保物権","物権"),("H20",2,"物権変動と登記","物権"),("H20",3,"無効・取消し","総則"),
+ ("H21",1,"物権変動と登記","物権"),("H21",2,"用益物権・担保物権","物権"),("H21",3,"相続","相続"),
+ ("H22",1,"代理","総則"),("H22",2,"物権変動と登記","物権"),("H22",3,"相隣関係","物権"),
+ ("H23",1,"意思表示","総則"),("H23",2,"時効","総則"),("H23",3,"共有","物権"),
+ ("H24",1,"代理","総則"),("H24",2,"条件","総則"),("H24",3,"物権変動と登記","物権"),
+ ("H25",1,"行為能力","総則"),("H25",2,"時効","総則"),("H25",3,"占有","物権"),
+ ("H26",1,"行為能力","総則"),("H26",2,"物権的請求権","物権"),("H26",3,"相続","相続"),
+ ("H27",1,"意思表示","総則"),("H27",2,"共有","物権"),("H27",3,"相続","相続"),
+ ("H28",1,"時効","総則"),("H28",2,"相隣関係","物権"),("H28",3,"相続","相続"),
+ ("H29",1,"代理","総則"),("H29",2,"物権変動と登記","物権"),("H29",3,"相続","相続"),
+ ("H30",1,"行為能力","総則"),("H30",2,"付合","物権"),("H30",3,"相続","相続"),
+ ("R1",1,"物権的請求権","物権"),("R1",2,"共有","物権"),("R1",3,"相続","相続"),
+ ("R2",1,"権利能力なき社団","総則"),("R2",2,"時効","総則"),("R2",3,"相隣関係","物権"),
+ ("R3",1,"代理","総則"),("R3",2,"占有","物権"),("R3",3,"相続","相続"),
+ ("R4",1,"行為能力","総則"),("R4",2,"意思表示","総則"),("R4",3,"相続","相続"),
+ ("R5",1,"無効・取消し","総則"),("R5",2,"物権的請求権","物権"),("R5",3,"相続","相続"),
+ ("R6",1,"行為能力","総則"),("R6",2,"物権変動と登記","物権"),("R6",3,"相続","相続"),
+ ("R7",1,"意思表示","総則"),("R7",2,"占有","物権"),("R7",3,"相続","相続"),
+ ("R8",1,"時効","総則"),("R8",2,"物権の消滅","物権"),("R8",3,"相隣関係","物権")]
+# 民法の条文が引かれず判例で決まる問。解説の中の文で、総則（権利の主体）の論点であることを残す
+MINPOU_EXC = {("R2", 1): "判例は、権利能力なき社団と認められるためには"}
+HEN = [("総則",1,174,"#3b78c2"),("物権",175,398,"#e8a05c"),("債権",399,724,"#9aa3ad"),("親族",725,881,"#9aa3ad"),("相続",882,1050,"#4e9a6b")]
+HEN_FILE = {"総則":"minpou-1-soukyoku-bukken.md","物権":"minpou-1-soukyoku-bukken.md","債権":"minpou-2-saiken.md","親族":"minpou-3-shinzoku-souzoku.md","相続":"minpou-3-shinzoku-souzoku.md"}
+def d14():
+    d = "14-minpou-3mon-22nenbun"; rows = []; src = []
+    assert len(MINPOU) == 66
+    for y, q, ron, hen in MINPOU:
+        f = glob.glob(f"{ROOT}/note-articles/{y.lower()}-mondai/q{q:02d}-*.md"); assert len(f) == 1, (y, q)
+        rel = os.path.relpath(f[0], ROOT); t = rd(rel)
+        lead = re.search(r"^> (.+)$", t, re.M).group(1)[:18]   # 問題文の書き出し
+        src.append({"file": rel, "text": lead})
+        # 解説の本文に、その編の範囲の民法の条文が少なくとも1つ出てくること（編の分け方の裏付け）
+        lo, hi = [(a, b) for h, a, b, _ in HEN if h == hen][0]
+        arts = [int(m.group(2).translate(Z)) for m in PAT.finditer(art_body(t)) if dict(LAWS)[m.group(1)] == "民法"]
+        if (y, q) in MINPOU_EXC: src.append({"file": rel, "text": MINPOU_EXC[(y, q)]})
+        else: assert any(lo <= a <= hi for a in arts), (y, q, hen, arts)
+        rows.append({"year": y, "nendo": jp_year(y), "q": q, "ronten": ron, "hen": hen, "lead": lead, "file": rel})
+    for h, a, b, _ in HEN:   # 編の範囲（最初の条文）が laws/ の原文にあること
+        src.append({"file": f"note-articles/laws/{HEN_FILE[h]}", "text": f"第{a}条"})
+    hen_cnt = collections.Counter(r["hen"] for r in rows)
+    by_q = {q: collections.Counter(r["hen"] for r in rows if r["q"] == q) for q in (1, 2, 3)}
+    ron_cnt = collections.Counter((r["ronten"], r["hen"]) for r in rows)
+    q3_from_h26 = [r for r in rows if r["q"] == 3 and KY22.index(r["year"]) >= KY22.index("H26")]
+    data = {"questions": len(rows), "years": len(rows) // 3, "rows": rows,
+            "hen": {h: hen_cnt.get(h, 0) for h, *_ in HEN}, "by_q": {q: dict(c) for q, c in by_q.items()},
+            "ronten": [[k[0], k[1], v] for k, v in sorted(ron_cnt.items(), key=lambda kv: (-kv[1], [h for h, *_ in HEN].index(kv[0][1])))],
+            "q3_from_h26": {"years": len(q3_from_h26), "souzoku": sum(r["hen"] == "相続" for r in q3_from_h26),
+                             "other": [f'{r["nendo"]}・{r["ronten"]}' for r in q3_from_h26 if r["hen"] != "相続"]},
+            "souzoku_before_h26": [r["nendo"] for r in rows if r["hen"] == "相続" and KY22.index(r["year"]) < KY22.index("H26")],
+            "sources": src}
+    save(d, data)
+    from hlib import table_fig, bar_fig
+    col = {h: c for h, _, _, c in HEN}
+    def cell(r): return f'<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:{col[r["hen"]]};margin-right:6px"></span>{E(r["ronten"])}'
+    trs = []
+    for y in KY22:
+        rr = [r for r in rows if r["year"] == y]
+        trs.append([f"<b>{jp_year(y)}</b>"] + [cell(r) for r in rr])
+    figs(table_fig, d, "zu01_nenbetsu", "択一式の民法3問は、毎年どこから出てきたか",
+         f"このnoteの年度別の解説（平成17年度〜令和8年度の{data['years']}年度・{len(rows)}問）の第1問〜第3問を、論点と民法の編で並べた",
+         ["年度", "第1問", "第2問", "第3問"], trs,
+         foot="色：青＝第一編 総則、橙＝第二編 物権、緑＝第五編 相続。第三編 債権・第四編 親族が問題の主題になった年度はなかった。2つの編にまたがる問（相続と登記など）は問題文の主題で分けた。",
+         fs=17, fs_ig=19)
+    figs(bar_fig, d, "zu02_ronten", "論点ごとの問題の数",
+         f"{len(rows)}問を論点で分けると（総則{hen_cnt['総則']}問・物権{hen_cnt['物権']}問・相続{hen_cnt['相続']}問・債権{hen_cnt.get('債権',0)}問・親族{hen_cnt.get('親族',0)}問）",
+         [(k, "", v, col[h]) for k, h, v in data["ronten"]], max(v for *_, v in data["ronten"]), "問",
+         foot="青＝総則、橙＝物権、緑＝相続。", nmw=330, fs_ig=24)
+    return data
+KY22 = ["H17","H18","H19"] + KY
+
 if __name__ == "__main__":
     want = [a for a in sys.argv[1:] if not a.startswith("--")]
     for k, f in sorted(globals().items()):

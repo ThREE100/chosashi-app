@@ -1,0 +1,1010 @@
+{
+ "questions": 66,
+ "years": 22,
+ "rows": [
+  {
+   "year": "H17",
+   "nendo": "平成17年度",
+   "q": 1,
+   "ronten": "共有",
+   "hen": "物権",
+   "lead": "A,B及びCが甲建物の持分を３分の１",
+   "file": "note-articles/h17-mondai/q01-kyoyu-hozon-kanri.md"
+  },
+  {
+   "year": "H17",
+   "nendo": "平成17年度",
+   "q": 2,
+   "ronten": "意思表示",
+   "hen": "総則",
+   "lead": "意思表示に関する次の１から５までの記",
+   "file": "note-articles/h17-mondai/q02-ishihyouji.md"
+  },
+  {
+   "year": "H17",
+   "nendo": "平成17年度",
+   "q": 3,
+   "ronten": "付合",
+   "hen": "物権",
+   "lead": "次の対話は、甲建物の賃借人をA、所有",
+   "file": "note-articles/h17-mondai/q03-fugo-kubunshoyu.md"
+  },
+  {
+   "year": "H18",
+   "nendo": "平成18年度",
+   "q": 1,
+   "ronten": "代理",
+   "hen": "総則",
+   "lead": "Ａは、Ｂから、Ｂ所有の甲土地を売却す",
+   "file": "note-articles/h18-mondai/q01-dairiken.md"
+  },
+  {
+   "year": "H18",
+   "nendo": "平成18年度",
+   "q": 2,
+   "ronten": "物（建物とは）",
+   "hen": "総則",
+   "lead": "次の対話は、建物に関する教授と学生と",
+   "file": "note-articles/h18-mondai/q02-tatemono-teigi.md"
+  },
+  {
+   "year": "H18",
+   "nendo": "平成18年度",
+   "q": 3,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "相続が関係する物権変動に関する次のア",
+   "file": "note-articles/h18-mondai/q03-souzoku-touki.md"
+  },
+  {
+   "year": "H19",
+   "nendo": "平成19年度",
+   "q": 1,
+   "ronten": "条件",
+   "hen": "総則",
+   "lead": "次の対話は、法律行為の条件に関する教",
+   "file": "note-articles/h19-mondai/q01-joken.md"
+  },
+  {
+   "year": "H19",
+   "nendo": "平成19年度",
+   "q": 2,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "次のアからオまでの事例のうち、判例の",
+   "file": "note-articles/h19-mondai/q02-daisansha-hogo.md"
+  },
+  {
+   "year": "H19",
+   "nendo": "平成19年度",
+   "q": 3,
+   "ronten": "占有",
+   "hen": "物権",
+   "lead": "占有訴権に関する次のアからオまでの記",
+   "file": "note-articles/h19-mondai/q03-senyu-soken.md"
+  },
+  {
+   "year": "H20",
+   "nendo": "平成20年度",
+   "q": 1,
+   "ronten": "用益物権・担保物権",
+   "hen": "物権",
+   "lead": "不動産質に関する次のアからオまでの記",
+   "file": "note-articles/h20-mondai/q01-fudousan-shichi.md"
+  },
+  {
+   "year": "H20",
+   "nendo": "平成20年度",
+   "q": 2,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "不動産の物権変動に関する次のアからオ",
+   "file": "note-articles/h20-mondai/q02-bukken-hendou.md"
+  },
+  {
+   "year": "H20",
+   "nendo": "平成20年度",
+   "q": 3,
+   "ronten": "無効・取消し",
+   "hen": "総則",
+   "lead": "次のアからオまでの記述は、無効な法律",
+   "file": "note-articles/h20-mondai/q03-mukou-torikeshi.md"
+  },
+  {
+   "year": "H21",
+   "nendo": "平成21年度",
+   "q": 1,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "Aは、平成2年1月1日、B所有の甲土",
+   "file": "note-articles/h21-mondai/q01-jikou-touki.md"
+  },
+  {
+   "year": "H21",
+   "nendo": "平成21年度",
+   "q": 2,
+   "ronten": "用益物権・担保物権",
+   "hen": "物権",
+   "lead": "地上権に関する次のアからオまでの記述",
+   "file": "note-articles/h21-mondai/q02-chijouken.md"
+  },
+  {
+   "year": "H21",
+   "nendo": "平成21年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "遺産分割に関する次のアからオまでの記",
+   "file": "note-articles/h21-mondai/q03-isanbunkatsu.md"
+  },
+  {
+   "year": "H22",
+   "nendo": "平成22年度",
+   "q": 1,
+   "ronten": "代理",
+   "hen": "総則",
+   "lead": "Ａは、ＢからＢ所有の甲不動産を売却す",
+   "file": "note-articles/h22-mondai/q01-muken-dairi-souzoku.md"
+  },
+  {
+   "year": "H22",
+   "nendo": "平成22年度",
+   "q": 2,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "次のアからオまでの事例のうち、判例の",
+   "file": "note-articles/h22-mondai/q02-taikou-youken-177.md"
+  },
+  {
+   "year": "H22",
+   "nendo": "平成22年度",
+   "q": 3,
+   "ronten": "相隣関係",
+   "hen": "物権",
+   "lead": "公道に至るための他の土地の通行権に関",
+   "file": "note-articles/h22-mondai/q03-ijouchi-tsuukouken.md"
+  },
+  {
+   "year": "H23",
+   "nendo": "平成23年度",
+   "q": 1,
+   "ronten": "意思表示",
+   "hen": "総則",
+   "lead": "意思表示に関する次のアからオまでの記",
+   "file": "note-articles/h23-mondai/q01-ishi-hyouji.md"
+  },
+  {
+   "year": "H23",
+   "nendo": "平成23年度",
+   "q": 2,
+   "ronten": "時効",
+   "hen": "総則",
+   "lead": "時効の援用に関する次のアからオまでの",
+   "file": "note-articles/h23-mondai/q02-jikou-engyo.md"
+  },
+  {
+   "year": "H23",
+   "nendo": "平成23年度",
+   "q": 3,
+   "ronten": "共有",
+   "hen": "物権",
+   "lead": "Ａ、Ｂ及びＣが各３分の１の持分で甲土",
+   "file": "note-articles/h23-mondai/q03-kyouyu.md"
+  },
+  {
+   "year": "H24",
+   "nendo": "平成24年度",
+   "q": 1,
+   "ronten": "代理",
+   "hen": "総則",
+   "lead": "任意代理に関する次のアからオまでの記",
+   "file": "note-articles/h24-mondai/q01-ninidairi.md"
+  },
+  {
+   "year": "H24",
+   "nendo": "平成24年度",
+   "q": 2,
+   "ronten": "条件",
+   "hen": "総則",
+   "lead": "法律行為に付された条件に関する次のア",
+   "file": "note-articles/h24-mondai/q02-jouken.md"
+  },
+  {
+   "year": "H24",
+   "nendo": "平成24年度",
+   "q": 3,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "甲土地がAからBへ、BからCへと順次",
+   "file": "note-articles/h24-mondai/q03-taikouyouken.md"
+  },
+  {
+   "year": "H25",
+   "nendo": "平成25年度",
+   "q": 1,
+   "ronten": "行為能力",
+   "hen": "総則",
+   "lead": "未成年者Aが親権者Bの同意を得ること",
+   "file": "note-articles/h25-mondai/q01-miseinensha-sajutsu.md"
+  },
+  {
+   "year": "H25",
+   "nendo": "平成25年度",
+   "q": 2,
+   "ronten": "時効",
+   "hen": "総則",
+   "lead": "A所有の甲土地についての取得時効に関",
+   "file": "note-articles/h25-mondai/q02-shutokujikou.md"
+  },
+  {
+   "year": "H25",
+   "nendo": "平成25年度",
+   "q": 3,
+   "ronten": "占有",
+   "hen": "物権",
+   "lead": "占有権に関する次のアからオまでの記述",
+   "file": "note-articles/h25-mondai/q03-senyuken.md"
+  },
+  {
+   "year": "H26",
+   "nendo": "平成26年度",
+   "q": 1,
+   "ronten": "行為能力",
+   "hen": "総則",
+   "lead": "成年後見，保佐又は補助に関する次のア",
+   "file": "note-articles/h26-mondai/q01-seinenkouken.md"
+  },
+  {
+   "year": "H26",
+   "nendo": "平成26年度",
+   "q": 2,
+   "ronten": "物権的請求権",
+   "hen": "物権",
+   "lead": "物権的請求権に関する次のアからオまで",
+   "file": "note-articles/h26-mondai/q02-bukkentekiseikyuuken.md"
+  },
+  {
+   "year": "H26",
+   "nendo": "平成26年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "Aには，その親族として，妻B，子C，",
+   "file": "note-articles/h26-mondai/q03-souzokunin-hani.md"
+  },
+  {
+   "year": "H27",
+   "nendo": "平成27年度",
+   "q": 1,
+   "ronten": "意思表示",
+   "hen": "総則",
+   "lead": "詐欺又は強迫による意思表示に関する次",
+   "file": "note-articles/h27-mondai/q01-sagi-kyouhaku.md"
+  },
+  {
+   "year": "H27",
+   "nendo": "平成27年度",
+   "q": 2,
+   "ronten": "共有",
+   "hen": "物権",
+   "lead": "共有に関する次のアからオまでの記述の",
+   "file": "note-articles/h27-mondai/q02-kyouyuu.md"
+  },
+  {
+   "year": "H27",
+   "nendo": "平成27年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "遺言に関する次のアからオまでの記述の",
+   "file": "note-articles/h27-mondai/q03-igon.md"
+  },
+  {
+   "year": "H28",
+   "nendo": "平成28年度",
+   "q": 1,
+   "ronten": "時効",
+   "hen": "総則",
+   "lead": "Aが Bに対して100万円を貸し付け",
+   "file": "note-articles/h28-mondai/q01-shoumetsujikou.md"
+  },
+  {
+   "year": "H28",
+   "nendo": "平成28年度",
+   "q": 2,
+   "ronten": "相隣関係",
+   "hen": "物権",
+   "lead": "相隣関係に関する次のアからオまでの記",
+   "file": "note-articles/h28-mondai/q02-souringkankei.md"
+  },
+  {
+   "year": "H28",
+   "nendo": "平成28年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "遺産分割に関する次のアからオまでの記",
+   "file": "note-articles/h28-mondai/q03-isanbunkatsu.md"
+  },
+  {
+   "year": "H29",
+   "nendo": "平成29年度",
+   "q": 1,
+   "ronten": "代理",
+   "hen": "総則",
+   "lead": "任意代理に関する次のアからオまでの記",
+   "file": "note-articles/h29-mondai/q01-nini-dairi.md"
+  },
+  {
+   "year": "H29",
+   "nendo": "平成29年度",
+   "q": 2,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "次の対話は，不動産の物権変動に関する",
+   "file": "note-articles/h29-mondai/q02-bukken-hendou.md"
+  },
+  {
+   "year": "H29",
+   "nendo": "平成29年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "相続人がＡ及びＢの2名存在する場合に",
+   "file": "note-articles/h29-mondai/q03-souzoku-shounin.md"
+  },
+  {
+   "year": "H30",
+   "nendo": "平成30年度",
+   "q": 1,
+   "ronten": "行為能力",
+   "hen": "総則",
+   "lead": "行為能力に関する次のアからオまでの記",
+   "file": "note-articles/h30-mondai/q01-koui-nouryoku.md"
+  },
+  {
+   "year": "H30",
+   "nendo": "平成30年度",
+   "q": 2,
+   "ronten": "付合",
+   "hen": "物権",
+   "lead": "付合に関する次のアからオまでの記述の",
+   "file": "note-articles/h30-mondai/q02-fugou.md"
+  },
+  {
+   "year": "H30",
+   "nendo": "平成30年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "Ａを被相続人とする代襲相続に関する次",
+   "file": "note-articles/h30-mondai/q03-daishuu-souzoku.md"
+  },
+  {
+   "year": "R1",
+   "nendo": "令和元年度",
+   "q": 1,
+   "ronten": "物権的請求権",
+   "hen": "物権",
+   "lead": "Ａが所有し、所有権の登記名義人である",
+   "file": "note-articles/r1-mondai/q01-buttenteki-seikyu.md"
+  },
+  {
+   "year": "R1",
+   "nendo": "令和元年度",
+   "q": 2,
+   "ronten": "共有",
+   "hen": "物権",
+   "lead": "Ａ、Ｂ及びＣが各3分の1の持分で甲土",
+   "file": "note-articles/r1-mondai/q02-kyouyuu.md"
+  },
+  {
+   "year": "R1",
+   "nendo": "令和元年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "遺言に関する次のアからオまでの記述の",
+   "file": "note-articles/r1-mondai/q03-igon.md"
+  },
+  {
+   "year": "R2",
+   "nendo": "令和2年度",
+   "q": 1,
+   "ronten": "権利能力なき社団",
+   "hen": "総則",
+   "lead": "次の対話は，権利能力なき社団に関する",
+   "file": "note-articles/r2-mondai/q01-kenri-nouryoku-naki-shadan.md"
+  },
+  {
+   "year": "R2",
+   "nendo": "令和2年度",
+   "q": 2,
+   "ronten": "時効",
+   "hen": "総則",
+   "lead": "不動産の取得時効に関する次のアからオ",
+   "file": "note-articles/r2-mondai/q02-shutoku-jikou.md"
+  },
+  {
+   "year": "R2",
+   "nendo": "令和2年度",
+   "q": 3,
+   "ronten": "相隣関係",
+   "hen": "物権",
+   "lead": "相隣関係に関する次のアからオまでの記",
+   "file": "note-articles/r2-mondai/q03-sourin-kankei.md"
+  },
+  {
+   "year": "R3",
+   "nendo": "令和3年度",
+   "q": 1,
+   "ronten": "代理",
+   "hen": "総則",
+   "lead": "民法上の代理又は無権代理に関する次の",
+   "file": "note-articles/r3-mondai/q01-dairi.md"
+  },
+  {
+   "year": "R3",
+   "nendo": "令和3年度",
+   "q": 2,
+   "ronten": "占有",
+   "hen": "物権",
+   "lead": "占有権に関する次のアからオまでの記述",
+   "file": "note-articles/r3-mondai/q02-senyuken.md"
+  },
+  {
+   "year": "R3",
+   "nendo": "令和3年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "次の対話は、相続に関する教授と学生と",
+   "file": "note-articles/r3-mondai/q03-souzoku.md"
+  },
+  {
+   "year": "R4",
+   "nendo": "令和4年度",
+   "q": 1,
+   "ronten": "行為能力",
+   "hen": "総則",
+   "lead": "制限行為能力者に関する次のアからオま",
+   "file": "note-articles/r4-mondai/q01-seigen-koui-nouryoku.md"
+  },
+  {
+   "year": "R4",
+   "nendo": "令和4年度",
+   "q": 2,
+   "ronten": "意思表示",
+   "hen": "総則",
+   "lead": "意思表示に関する次のアからオまでの記",
+   "file": "note-articles/r4-mondai/q02-ishi-hyouji.md"
+  },
+  {
+   "year": "R4",
+   "nendo": "令和4年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "Aについて相続が開始し、その親族が妻",
+   "file": "note-articles/r4-mondai/q03-souzoku-shounin-houki.md"
+  },
+  {
+   "year": "R5",
+   "nendo": "令和5年度",
+   "q": 1,
+   "ronten": "無効・取消し",
+   "hen": "総則",
+   "lead": "無効及び取消しに関する次のアからオま",
+   "file": "note-articles/r5-mondai/q01-mukou-torikeshi.md"
+  },
+  {
+   "year": "R5",
+   "nendo": "令和5年度",
+   "q": 2,
+   "ronten": "物権的請求権",
+   "hen": "物権",
+   "lead": "物権的請求権に関する次のアからオまで",
+   "file": "note-articles/r5-mondai/q02-bukkenteki-seikyuuken.md"
+  },
+  {
+   "year": "R5",
+   "nendo": "令和5年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "遺言に関する次のアからオまでの記述の",
+   "file": "note-articles/r5-mondai/q03-igon.md"
+  },
+  {
+   "year": "R6",
+   "nendo": "令和6年度",
+   "q": 1,
+   "ronten": "行為能力",
+   "hen": "総則",
+   "lead": "行為能力に関する次のアからオまでの記",
+   "file": "note-articles/r6-mondai/q01-koui-nouryoku.md"
+  },
+  {
+   "year": "R6",
+   "nendo": "令和6年度",
+   "q": 2,
+   "ronten": "物権変動と登記",
+   "hen": "物権",
+   "lead": "Ａがその所有する甲土地をＢに売却した",
+   "file": "note-articles/r6-mondai/q02-taikouyouken.md"
+  },
+  {
+   "year": "R6",
+   "nendo": "令和6年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "Ａを被相続人とする代襲相続に関する次",
+   "file": "note-articles/r6-mondai/q03-daishuu-souzoku.md"
+  },
+  {
+   "year": "R7",
+   "nendo": "令和7年度",
+   "q": 1,
+   "ronten": "意思表示",
+   "hen": "総則",
+   "lead": "意思表示に関する次のアからオまでの記",
+   "file": "note-articles/r7-mondai/q01-ishihyouji.md"
+  },
+  {
+   "year": "R7",
+   "nendo": "令和7年度",
+   "q": 2,
+   "ronten": "占有",
+   "hen": "物権",
+   "lead": "占有権に関する次のアからオまでの記述",
+   "file": "note-articles/r7-mondai/q02-senyuken.md"
+  },
+  {
+   "year": "R7",
+   "nendo": "令和7年度",
+   "q": 3,
+   "ronten": "相続",
+   "hen": "相続",
+   "lead": "相続の承認及び放棄に関する次のアから",
+   "file": "note-articles/r7-mondai/q03-souzoku.md"
+  },
+  {
+   "year": "R8",
+   "nendo": "令和8年度",
+   "q": 1,
+   "ronten": "時効",
+   "hen": "総則",
+   "lead": "不動産の取得時効に関する次のアからオ",
+   "file": "note-articles/r8-mondai/q01-shutoku-jikou.md"
+  },
+  {
+   "year": "R8",
+   "nendo": "令和8年度",
+   "q": 2,
+   "ronten": "物権の消滅",
+   "hen": "物権",
+   "lead": "物権の消滅等に関する次のアからオまで",
+   "file": "note-articles/r8-mondai/q02-bukken-shometsu.md"
+  },
+  {
+   "year": "R8",
+   "nendo": "令和8年度",
+   "q": 3,
+   "ronten": "相隣関係",
+   "hen": "物権",
+   "lead": "相隣関係に関する次のアからオまでの記",
+   "file": "note-articles/r8-mondai/q03-souringkankei.md"
+  }
+ ],
+ "hen": {
+  "総則": 26,
+  "物権": 28,
+  "債権": 0,
+  "親族": 0,
+  "相続": 12
+ },
+ "by_q": {
+  "1": {
+   "物権": 4,
+   "総則": 18
+  },
+  "2": {
+   "総則": 7,
+   "物権": 15
+  },
+  "3": {
+   "物権": 9,
+   "総則": 1,
+   "相続": 12
+  }
+ },
+ "ronten": [
+  [
+   "相続",
+   "相続",
+   12
+  ],
+  [
+   "物権変動と登記",
+   "物権",
+   8
+  ],
+  [
+   "意思表示",
+   "総則",
+   5
+  ],
+  [
+   "代理",
+   "総則",
+   5
+  ],
+  [
+   "時効",
+   "総則",
+   5
+  ],
+  [
+   "行為能力",
+   "総則",
+   5
+  ],
+  [
+   "共有",
+   "物権",
+   4
+  ],
+  [
+   "占有",
+   "物権",
+   4
+  ],
+  [
+   "相隣関係",
+   "物権",
+   4
+  ],
+  [
+   "物権的請求権",
+   "物権",
+   3
+  ],
+  [
+   "条件",
+   "総則",
+   2
+  ],
+  [
+   "無効・取消し",
+   "総則",
+   2
+  ],
+  [
+   "付合",
+   "物権",
+   2
+  ],
+  [
+   "用益物権・担保物権",
+   "物権",
+   2
+  ],
+  [
+   "物（建物とは）",
+   "総則",
+   1
+  ],
+  [
+   "権利能力なき社団",
+   "総則",
+   1
+  ],
+  [
+   "物権の消滅",
+   "物権",
+   1
+  ]
+ ],
+ "q3_from_h26": {
+  "years": 13,
+  "souzoku": 11,
+  "other": [
+   "令和2年度・相隣関係",
+   "令和8年度・相隣関係"
+  ]
+ },
+ "souzoku_before_h26": [
+  "平成21年度"
+ ],
+ "sources": [
+  {
+   "file": "note-articles/h17-mondai/q01-kyoyu-hozon-kanri.md",
+   "text": "A,B及びCが甲建物の持分を３分の１"
+  },
+  {
+   "file": "note-articles/h17-mondai/q02-ishihyouji.md",
+   "text": "意思表示に関する次の１から５までの記"
+  },
+  {
+   "file": "note-articles/h17-mondai/q03-fugo-kubunshoyu.md",
+   "text": "次の対話は、甲建物の賃借人をA、所有"
+  },
+  {
+   "file": "note-articles/h18-mondai/q01-dairiken.md",
+   "text": "Ａは、Ｂから、Ｂ所有の甲土地を売却す"
+  },
+  {
+   "file": "note-articles/h18-mondai/q02-tatemono-teigi.md",
+   "text": "次の対話は、建物に関する教授と学生と"
+  },
+  {
+   "file": "note-articles/h18-mondai/q03-souzoku-touki.md",
+   "text": "相続が関係する物権変動に関する次のア"
+  },
+  {
+   "file": "note-articles/h19-mondai/q01-joken.md",
+   "text": "次の対話は、法律行為の条件に関する教"
+  },
+  {
+   "file": "note-articles/h19-mondai/q02-daisansha-hogo.md",
+   "text": "次のアからオまでの事例のうち、判例の"
+  },
+  {
+   "file": "note-articles/h19-mondai/q03-senyu-soken.md",
+   "text": "占有訴権に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h20-mondai/q01-fudousan-shichi.md",
+   "text": "不動産質に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h20-mondai/q02-bukken-hendou.md",
+   "text": "不動産の物権変動に関する次のアからオ"
+  },
+  {
+   "file": "note-articles/h20-mondai/q03-mukou-torikeshi.md",
+   "text": "次のアからオまでの記述は、無効な法律"
+  },
+  {
+   "file": "note-articles/h21-mondai/q01-jikou-touki.md",
+   "text": "Aは、平成2年1月1日、B所有の甲土"
+  },
+  {
+   "file": "note-articles/h21-mondai/q02-chijouken.md",
+   "text": "地上権に関する次のアからオまでの記述"
+  },
+  {
+   "file": "note-articles/h21-mondai/q03-isanbunkatsu.md",
+   "text": "遺産分割に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h22-mondai/q01-muken-dairi-souzoku.md",
+   "text": "Ａは、ＢからＢ所有の甲不動産を売却す"
+  },
+  {
+   "file": "note-articles/h22-mondai/q02-taikou-youken-177.md",
+   "text": "次のアからオまでの事例のうち、判例の"
+  },
+  {
+   "file": "note-articles/h22-mondai/q03-ijouchi-tsuukouken.md",
+   "text": "公道に至るための他の土地の通行権に関"
+  },
+  {
+   "file": "note-articles/h23-mondai/q01-ishi-hyouji.md",
+   "text": "意思表示に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h23-mondai/q02-jikou-engyo.md",
+   "text": "時効の援用に関する次のアからオまでの"
+  },
+  {
+   "file": "note-articles/h23-mondai/q03-kyouyu.md",
+   "text": "Ａ、Ｂ及びＣが各３分の１の持分で甲土"
+  },
+  {
+   "file": "note-articles/h24-mondai/q01-ninidairi.md",
+   "text": "任意代理に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h24-mondai/q02-jouken.md",
+   "text": "法律行為に付された条件に関する次のア"
+  },
+  {
+   "file": "note-articles/h24-mondai/q03-taikouyouken.md",
+   "text": "甲土地がAからBへ、BからCへと順次"
+  },
+  {
+   "file": "note-articles/h25-mondai/q01-miseinensha-sajutsu.md",
+   "text": "未成年者Aが親権者Bの同意を得ること"
+  },
+  {
+   "file": "note-articles/h25-mondai/q02-shutokujikou.md",
+   "text": "A所有の甲土地についての取得時効に関"
+  },
+  {
+   "file": "note-articles/h25-mondai/q03-senyuken.md",
+   "text": "占有権に関する次のアからオまでの記述"
+  },
+  {
+   "file": "note-articles/h26-mondai/q01-seinenkouken.md",
+   "text": "成年後見，保佐又は補助に関する次のア"
+  },
+  {
+   "file": "note-articles/h26-mondai/q02-bukkentekiseikyuuken.md",
+   "text": "物権的請求権に関する次のアからオまで"
+  },
+  {
+   "file": "note-articles/h26-mondai/q03-souzokunin-hani.md",
+   "text": "Aには，その親族として，妻B，子C，"
+  },
+  {
+   "file": "note-articles/h27-mondai/q01-sagi-kyouhaku.md",
+   "text": "詐欺又は強迫による意思表示に関する次"
+  },
+  {
+   "file": "note-articles/h27-mondai/q02-kyouyuu.md",
+   "text": "共有に関する次のアからオまでの記述の"
+  },
+  {
+   "file": "note-articles/h27-mondai/q03-igon.md",
+   "text": "遺言に関する次のアからオまでの記述の"
+  },
+  {
+   "file": "note-articles/h28-mondai/q01-shoumetsujikou.md",
+   "text": "Aが Bに対して100万円を貸し付け"
+  },
+  {
+   "file": "note-articles/h28-mondai/q02-souringkankei.md",
+   "text": "相隣関係に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h28-mondai/q03-isanbunkatsu.md",
+   "text": "遺産分割に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h29-mondai/q01-nini-dairi.md",
+   "text": "任意代理に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h29-mondai/q02-bukken-hendou.md",
+   "text": "次の対話は，不動産の物権変動に関する"
+  },
+  {
+   "file": "note-articles/h29-mondai/q03-souzoku-shounin.md",
+   "text": "相続人がＡ及びＢの2名存在する場合に"
+  },
+  {
+   "file": "note-articles/h30-mondai/q01-koui-nouryoku.md",
+   "text": "行為能力に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/h30-mondai/q02-fugou.md",
+   "text": "付合に関する次のアからオまでの記述の"
+  },
+  {
+   "file": "note-articles/h30-mondai/q03-daishuu-souzoku.md",
+   "text": "Ａを被相続人とする代襲相続に関する次"
+  },
+  {
+   "file": "note-articles/r1-mondai/q01-buttenteki-seikyu.md",
+   "text": "Ａが所有し、所有権の登記名義人である"
+  },
+  {
+   "file": "note-articles/r1-mondai/q02-kyouyuu.md",
+   "text": "Ａ、Ｂ及びＣが各3分の1の持分で甲土"
+  },
+  {
+   "file": "note-articles/r1-mondai/q03-igon.md",
+   "text": "遺言に関する次のアからオまでの記述の"
+  },
+  {
+   "file": "note-articles/r2-mondai/q01-kenri-nouryoku-naki-shadan.md",
+   "text": "次の対話は，権利能力なき社団に関する"
+  },
+  {
+   "file": "note-articles/r2-mondai/q01-kenri-nouryoku-naki-shadan.md",
+   "text": "判例は、権利能力なき社団と認められるためには"
+  },
+  {
+   "file": "note-articles/r2-mondai/q02-shutoku-jikou.md",
+   "text": "不動産の取得時効に関する次のアからオ"
+  },
+  {
+   "file": "note-articles/r2-mondai/q03-sourin-kankei.md",
+   "text": "相隣関係に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/r3-mondai/q01-dairi.md",
+   "text": "民法上の代理又は無権代理に関する次の"
+  },
+  {
+   "file": "note-articles/r3-mondai/q02-senyuken.md",
+   "text": "占有権に関する次のアからオまでの記述"
+  },
+  {
+   "file": "note-articles/r3-mondai/q03-souzoku.md",
+   "text": "次の対話は、相続に関する教授と学生と"
+  },
+  {
+   "file": "note-articles/r4-mondai/q01-seigen-koui-nouryoku.md",
+   "text": "制限行為能力者に関する次のアからオま"
+  },
+  {
+   "file": "note-articles/r4-mondai/q02-ishi-hyouji.md",
+   "text": "意思表示に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/r4-mondai/q03-souzoku-shounin-houki.md",
+   "text": "Aについて相続が開始し、その親族が妻"
+  },
+  {
+   "file": "note-articles/r5-mondai/q01-mukou-torikeshi.md",
+   "text": "無効及び取消しに関する次のアからオま"
+  },
+  {
+   "file": "note-articles/r5-mondai/q02-bukkenteki-seikyuuken.md",
+   "text": "物権的請求権に関する次のアからオまで"
+  },
+  {
+   "file": "note-articles/r5-mondai/q03-igon.md",
+   "text": "遺言に関する次のアからオまでの記述の"
+  },
+  {
+   "file": "note-articles/r6-mondai/q01-koui-nouryoku.md",
+   "text": "行為能力に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/r6-mondai/q02-taikouyouken.md",
+   "text": "Ａがその所有する甲土地をＢに売却した"
+  },
+  {
+   "file": "note-articles/r6-mondai/q03-daishuu-souzoku.md",
+   "text": "Ａを被相続人とする代襲相続に関する次"
+  },
+  {
+   "file": "note-articles/r7-mondai/q01-ishihyouji.md",
+   "text": "意思表示に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/r7-mondai/q02-senyuken.md",
+   "text": "占有権に関する次のアからオまでの記述"
+  },
+  {
+   "file": "note-articles/r7-mondai/q03-souzoku.md",
+   "text": "相続の承認及び放棄に関する次のアから"
+  },
+  {
+   "file": "note-articles/r8-mondai/q01-shutoku-jikou.md",
+   "text": "不動産の取得時効に関する次のアからオ"
+  },
+  {
+   "file": "note-articles/r8-mondai/q02-bukken-shometsu.md",
+   "text": "物権の消滅等に関する次のアからオまで"
+  },
+  {
+   "file": "note-articles/r8-mondai/q03-souringkankei.md",
+   "text": "相隣関係に関する次のアからオまでの記"
+  },
+  {
+   "file": "note-articles/laws/minpou-1-soukyoku-bukken.md",
+   "text": "第1条"
+  },
+  {
+   "file": "note-articles/laws/minpou-1-soukyoku-bukken.md",
+   "text": "第175条"
+  },
+  {
+   "file": "note-articles/laws/minpou-2-saiken.md",
+   "text": "第399条"
+  },
+  {
+   "file": "note-articles/laws/minpou-3-shinzoku-souzoku.md",
+   "text": "第725条"
+  },
+  {
+   "file": "note-articles/laws/minpou-3-shinzoku-souzoku.md",
+   "text": "第882条"
+  }
+ ]
+}

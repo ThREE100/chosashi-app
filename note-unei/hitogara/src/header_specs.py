@@ -64,4 +64,10 @@ SPECS = [
       right=f"a pair of scissors and a small roll of tape beside two blank parcel-shaped paper cutouts on the reading desk, suggesting land being divided and joined, {NOTEXT}.",
       pose="she leans over the map on the table, pointing at one corner of a parcel with her index finger while holding a small wooden stake in her other hand, with a thoughtful, slightly mischievous expression, as if spotting a trap.",
       scene_note="区画の線だけを描いた古い地図と境界杭、はさみと区画の形の紙（分筆・合筆）", figs=["zu01_nenbetsu_note.png", "zu01_nenbetsu_ig.png", "zu02_mokuteki_note.png", "zu02_mokuteki_ig.png"]),
+ dict(no=14, dir="14-minpou-3mon-22nenbun", title="択一式の民法3問を22年度分並べてみた（総則・物権・相続）",
+      line1="民法の三問を", line2="年度順に並べてみた", hl="並べて", sub="総則と物権と相続に絞る",
+      left=f"three tall bookcase sections side by side, the left one with deep blue book spines, the middle one with warm orange spines and the right one with soft green spines, all spines blank {NOTEXT}.",
+      right=f"a reading desk with three neat stacks of blank index cards in blue, orange and green, and a small brass desk lamp, {NOTEXT}.",
+      pose="she stands in front of the three bookcase sections, pulling one green book halfway out with one hand and holding a stack of colored cards against her chest with the other, glancing back with a bright, knowing smile, as if she has found where to focus.",
+      scene_note="青・橙・緑の三つの書架（総則・物権・相続）と三色のカードの束", figs=["zu01_nenbetsu_note.png", "zu01_nenbetsu_ig.png", "zu02_ronten_note.png", "zu02_ronten_ig.png"]),
 ]
