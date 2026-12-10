@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 821">
+<rect x="0" y="0" width="944" height="821" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="815" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="156.8" font-size="39.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">申請書編のポイント</text>
+<line x1="294.0" y1="190.0" x2="650.0" y2="190.0" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="236.5" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問1（ア）は登記名義人。書類は一つでよい第1号の順</text>
+<text x="472.0" y="307.9" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">（イ）は座標で392.17。引き算しない</text>
+<text x="472.0" y="379.4" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">合筆後は登記記録＋（ロ）で365.99</text>
+<text x="472.0" y="450.8" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">申請人は登記済みの今の住所</text>
+<text x="472.0" y="522.2" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">記号欄は持分を追ってイ・エ</text>
+<text x="472.0" y="593.7" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">合筆には印鑑証明書</text>
+<rect x="164.3" y="640.2" width="615.4" height="49.8" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="665.1" font-size="36.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">（ロ）は「分割して合併する部分」</text>
+</svg>

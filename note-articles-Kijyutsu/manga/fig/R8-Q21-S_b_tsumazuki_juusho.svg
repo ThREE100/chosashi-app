@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 674">
+<rect x="0" y="0" width="944" height="674" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="668" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="103.2" font-size="37.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">聴取結果の2：住所の変更の登記</text>
+<line x1="198.6" y1="134.6" x2="745.4" y2="134.6" stroke="#f0b400" stroke-width="4"/>
+<rect x="103.8" y="150.8" width="736.3" height="60.6" fill="#e8edf6"/>
+<text x="260.7" y="181.1" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">時点</text>
+<text x="628.9" y="181.1" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">住所</text>
+<text x="260.7" y="241.8" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">登記記録の抜粋</text>
+<text x="628.9" y="241.8" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">M市N町一丁目25番3号</text>
+<text x="260.7" y="302.4" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">令和8年4月20日</text>
+<text x="628.9" y="302.4" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">住所の変更の登記を申請</text>
+<text x="260.7" y="363.0" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">5月9日</text>
+<text x="628.9" y="363.0" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">住所の変更が登記される</text>
+<text x="260.7" y="423.6" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">8月20日の申請書</text>
+<text x="628.9" y="423.6" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">M市A町二丁目2番19号</text>
+<rect x="103.8" y="150.8" width="736.3" height="303.0" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="103.8" y1="211.5" x2="840.2" y2="211.5" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="103.8" y1="272.1" x2="840.2" y2="272.1" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="103.8" y1="332.7" x2="840.2" y2="332.7" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="103.8" y1="393.3" x2="840.2" y2="393.3" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="417.6" y1="150.8" x2="417.6" y2="453.9" stroke="#1b2a4a" stroke-width="1.5"/>
+<text x="472.0" y="504.1" font-size="34.6" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">登記は済んでいる → 住所の変更を証する情報も要らない</text>
+<rect x="127.4" y="548.1" width="689.2" height="47.1" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="571.6" font-size="34.6" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">申請人：M市A町二丁目2番19号　佐藤佑介</text>
+</svg>

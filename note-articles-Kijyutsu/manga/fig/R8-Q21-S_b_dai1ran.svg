@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 622">
+<rect x="0" y="0" width="944" height="622" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="616" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="134.8" font-size="34.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第1欄（問1）</text>
+<line x1="364.7" y1="163.6" x2="579.3" y2="163.6" stroke="#f0b400" stroke-width="4"/>
+<rect x="290.5" y="178.5" width="363.0" height="55.7" fill="#e8edf6"/>
+<text x="341.4" y="206.4" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">空欄</text>
+<text x="522.9" y="206.4" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">答え</text>
+<text x="341.4" y="262.1" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">ア</text>
+<text x="522.9" y="262.1" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">登記名義人</text>
+<text x="341.4" y="317.8" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">イ</text>
+<text x="522.9" y="317.8" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">運転免許証</text>
+<text x="341.4" y="373.6" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">ウ</text>
+<text x="522.9" y="373.6" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">個人番号カード</text>
+<text x="341.4" y="429.3" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">エ</text>
+<text x="522.9" y="429.3" font-size="31.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">旅券等</text>
+<rect x="290.5" y="178.5" width="363.0" height="278.6" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="290.5" y1="234.3" x2="653.5" y2="234.3" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="290.5" y1="290.0" x2="653.5" y2="290.0" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="290.5" y1="345.7" x2="653.5" y2="345.7" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="290.5" y1="401.4" x2="653.5" y2="401.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="392.4" y1="178.5" x2="392.4" y2="457.2" stroke="#1b2a4a" stroke-width="1.5"/>
+<text x="472.0" y="495.7" font-size="25.5" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">旅券等は、旅券と乗員手帳（出入国管理及び難民認定法第2条第5号・第6号）</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 674">
+<rect x="0" y="0" width="944" height="674" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="668" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="109.8" font-size="32.4" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">本人確認情報は登記識別情報の代わり</text>
+<line x1="197.0" y1="136.9" x2="747.0" y2="136.9" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="174.9" font-size="30.0" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">（ア）所有者</text>
+<text x="472.0" y="226.1" font-size="24.0" fill="#5b6475" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">不動産登記規則第72条第1項第3号</text>
+<text x="472.0" y="277.4" font-size="30.0" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">「申請の権限を有する登記名義人であることを確認するために」</text>
+<rect x="28.0" y="311.8" width="888.0" height="52.4" fill="#e8edf6"/>
+<text x="85.2" y="338.0" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">号</text>
+<text x="529.2" y="338.0" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">場面</text>
+<text x="85.2" y="390.5" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第1号</text>
+<text x="529.2" y="390.5" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">面談の日時・場所・状況</text>
+<text x="85.2" y="442.9" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第2号</text>
+<text x="529.2" y="442.9" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">面識があるとき（面識が生じた経緯）</text>
+<text x="85.2" y="495.3" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第3号</text>
+<text x="529.2" y="495.3" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">面識がないとき（第2項の書類の内容と、認めた理由）</text>
+<rect x="28.0" y="311.8" width="888.0" height="209.7" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="364.3" x2="916.0" y2="364.3" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="416.7" x2="916.0" y2="416.7" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="469.1" x2="916.0" y2="469.1" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="142.4" y1="311.8" x2="142.4" y2="521.6" stroke="#1b2a4a" stroke-width="1.5"/>
+<rect x="320.4" y="544.6" width="303.2" height="40.7" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="565.0" font-size="30.0" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">（ア）＝ 登記名義人</text>
+</svg>

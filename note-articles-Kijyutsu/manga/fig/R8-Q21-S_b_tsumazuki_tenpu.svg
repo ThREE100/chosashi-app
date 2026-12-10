@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 352">
+<rect x="0" y="0" width="944" height="352" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="346" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="94.5" font-size="29.1" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">合筆は記名押印が要る登記</text>
+<line x1="297.4" y1="118.9" x2="646.6" y2="118.9" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="153.1" font-size="26.9" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">地積測量図　登記識別情報　代理権限証書</text>
+<text x="472.0" y="205.6" font-size="26.9" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">不動産登記規則第47条第3号イ（6）、不動産登記令第18条第1項・第2項</text>
+<rect x="124.5" y="239.9" width="695.1" height="36.6" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="258.2" font-size="26.9" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">地積測量図　登記識別情報　印鑑証明書　代理権限証書</text>
+</svg>

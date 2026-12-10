@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 497">
+<rect x="0" y="0" width="944" height="497" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="491" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="108.5" font-size="25.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文：「いずれか一以上の提示を求める方法」</text>
+<line x1="188.9" y1="130.1" x2="755.1" y2="130.1" stroke="#f0b400" stroke-width="4"/>
+<rect x="28.0" y="141.3" width="888.0" height="41.7" fill="#e8edf6"/>
+<text x="195.5" y="162.1" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">不動産登記規則第72条第2項</text>
+<text x="639.5" y="162.1" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">書類</text>
+<text x="195.5" y="203.8" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第1号（一つでよい）</text>
+<text x="639.5" y="203.8" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">運転免許証・個人番号カード・旅券等</text>
+<text x="195.5" y="245.5" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第1号の続き</text>
+<text x="639.5" y="245.5" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">在留カード・特別永住者証明書・運転経歴証明書</text>
+<text x="195.5" y="287.2" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">第2号（二つ以上）</text>
+<text x="639.5" y="287.2" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">保険証など</text>
+<rect x="28.0" y="141.3" width="888.0" height="166.8" fill="none" stroke="#1b2a4a" stroke-width="2.5"/>
+<line x1="28.0" y1="183.0" x2="916.0" y2="183.0" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="224.7" x2="916.0" y2="224.7" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="28.0" y1="266.4" x2="916.0" y2="266.4" stroke="#1b2a4a" stroke-width="1.5"/>
+<line x1="363.1" y1="141.3" x2="363.1" y2="308.1" stroke="#1b2a4a" stroke-width="1.5"/>
+<text x="472.0" y="342.6" font-size="23.8" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">保険証は第2号 → 一枚では足りない</text>
+<rect x="216.5" y="372.9" width="511.0" height="32.4" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="389.1" font-size="23.8" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">問題文が後ろの三つを書いている → 前の三つ</text>
+</svg>

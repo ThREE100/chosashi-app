@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 478">
+<rect x="0" y="0" width="944" height="478" fill="#ffffff"/>
+<rect x="3" y="3" width="938" height="472" rx="14" fill="#fffdf6" stroke="#1b2a4a" stroke-width="4"/>
+<text x="472.0" y="119.5" font-size="42.7" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">合筆は、測り直す登記ではない</text>
+<line x1="173.4" y1="155.3" x2="770.6" y2="155.3" stroke="#f0b400" stroke-width="4"/>
+<text x="472.0" y="205.4" font-size="39.5" fill="#c0392b" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">座標の誤り：365.97（合筆後の区画を座標で）</text>
+<text x="472.0" y="282.5" font-size="39.5" fill="#1f5fbf" text-anchor="middle" dominant-baseline="central" font-weight="normal" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">乙土地の登記記録は平成10年の三斜求積の値</text>
+<rect x="28.0" y="332.6" width="888.0" height="53.7" rx="6" fill="#fff3a3"/>
+<text x="472.0" y="359.5" font-size="39.5" fill="#1b2a4a" text-anchor="middle" dominant-baseline="central" font-weight="bold" font-family="'Noto Sans CJK JP','Noto Sans JP',sans-serif">合筆後の2番42：344.84 ＋ 21.15 ＝ 365.99</text>
+</svg>
