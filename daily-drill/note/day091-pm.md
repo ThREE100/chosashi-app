@@ -6,38 +6,35 @@
 
 ## 見出し画像
 
-- 画像に入れる番号：`Day091-PM`（左上の緑のバッジ）
-- キャラクター：女性のMC1人だけ（トリ先生・藍子は入れない）。ChatGPTにはキャラクターシート MC-01〜MC-04 の4枚を添付して、次のプロンプトを貼る。
+- 画像に入れる番号：`Day091-PM`（文字ブロックの一番上の青い番号札）
+- キャラクター：女性のMC1人だけ（トリ先生・藍子は入れない）。ChatGPTには、構図・配色の参照として Day087-AM の見出し画像と、キャラクターシート MC-01〜MC-04 の4枚（これまでと同じ）を添付して、次のプロンプトを貼る。
 - 画像の文字：1行目「毎日これだけ」／2行目「記述式の申請書練習」（「申請書練習」を赤橙）／サブタイトル「土地家屋調査士　記述式　毎晩15分」
 
 ### 見出し画像のプロンプト（ChatGPTに貼る）
 
 ```
-Create a note.com article header image (eyecatch thumbnail), 1280x670px
-(1.91:1 landscape aspect ratio).
+note.com「毎日ドリル・記述式」の記事見出し画像を1枚作成する。1280×670 px、横長、RGBの不透明PNG。四隅まで水彩の背景で満たす。
 
-STYLE: soft Japanese watercolor-like illustration of an EVENING TWILIGHT landscape (this is the evening drill), consistent with the note.com explainer-column header images of the same series (same watercolor touch, same layout); only the time of day is evening. BACKGROUND SCENE: a deep blue evening sky (dark navy at the top, softening to blue lower down) with soft, loosely painted watercolor clouds lit in warm peach and orange from below; along the horizon, the last warm orange-gold sunset glow behind gently rolling distant hills; below the hills, a quiet town with small warm window lights just coming on; leafy trees and bushes in the foreground framing the left and right edges in deep blue-green. Calm, cozy, and hopeful mood. Keep exactly the same overall layout: the title block at the top center over the sky, the single character at the bottom center in front of the landscape.
-Fill the whole canvas with this twilight landscape, edge to edge; do not draw a bright daytime sky or a sun. Light the character softly with the warm evening glow so her face stays clear and friendly.
+【構図】
+添付の見出し画像に合わせて、左に女性MC、中央より右に番号札と文字をまとめる。以下の座標は1280×670 pxに換算した目安。
+・MCは左側の x=125〜520、y=20〜670 に腰上で配置。頭頂は画面内に収め、腰は下端へ自然につなげる。髪や腕が見出しに重ならないようにする。
+・文字ブロックの中心は x=760 付近。上から、青い番号札（y=90〜185）、最も大きい主見出し（y=190〜315）、金黄色の水彩下線（y=320〜343）、2行目（y=350〜420）、淡水色のサブタイトル帯（y=442〜493）の順に配置。各行は同じ中心軸にそろえ、途中で改行しない。
+・左端の人物の後ろに、淡い金色の天秤の絵と桃色のしおりがある開いた法令集、黄軸の鉛筆を置く。右端には、薄い丸印と横罫だけの申請書用紙を少し傾け、黄軸の鉛筆を添える。小物は低コントラストで外側の空に溶け込ませる。小物に文字や数字を入れない。
 
-CHARACTERS (critical): this header image features ONE character only: the main character (MC) shown in the attached character-specification images (キャラクターシート_MC-01, MC-02, MC-03, MC-04). Do NOT draw トリ先生 (the bird teacher), 藍子, or any other character, person, or animal besides this one MC character. Follow the attached MC character sheets exactly and do not redesign her: copy her face, hairstyle, hair color, outfit, and proportions from the sheets, and do not invent or change any of them. Place her at the bottom center. POSE IS NOT FIXED: do not copy any pose from the attached images or from earlier header images; let her take a free, natural pose of your own choosing that fits the topic and suits her (for example standing, sitting, leaning, gesturing, or holding a small prop), and choose a different pose each time this image is generated. Keep her fully visible, with her face clear of the title text, and keep her hairstyle exactly as in the attached images. Keep her human anatomy strictly correct: exactly one head, one torso, two arms (one left, one right) and two hands in total, each hand with exactly five fingers; never draw extra arms, hands, or fingers, floating or duplicated hands, arms not growing from the shoulders, or fused hands; check that every shoulder, elbow, and wrist connects naturally.
+【空と配色】
+参照画像の明るく柔らかな水彩の配色をベースに、夕版として整える。上部と左右に淡い青（#AFC8EE）と藤色（#C5B9E5）、雲に薄桃（#F2CBD7）とクリーム（#FFF6E8）を使う。下中央には淡い杏色と金色（#F5C775）の夕映えをにじませ、太陽の円盤は描かない。文字の背後は白に近いクリーム色の雲で明るく保つ。紙目と絵の具のにじみを残し、夕方らしさは下部の暖色と周辺の青紫で表す。人物の顔に柔らかな暖色の光を当てる。
 
-CRITICAL TEXT REQUIREMENT: The title and the subtitle must be rendered in standard Japanese only, using hiragana, katakana, Jōyō (regular Japanese) kanji, with no Latin letters and no digits. There are exactly two exceptions: (1) the numbering badge described below, which is half-width Latin letters, digits, and a hyphen, written exactly as given; and (2) the number 10 in the subtitle band, which must be the half-width Arabic digits 1 and 0 (never kanji numerals), written exactly as given. Do NOT use Simplified Chinese characters or Traditional Chinese characters; every glyph must match the standard Japanese Jōyō form exactly. Do NOT render any other non-Japanese script, and no stray or decorative glyphs of any kind, even as small background or texture elements. Reproduce the exact text strings given below verbatim; do not paraphrase, translate, summarize, or substitute any characters. Within this English prompt text, use half-width parentheses ( ) consistently.
+【人物】
+登場するのはMC1人。顔立ち、髪型、髪色、服装、体格はキャラクターシートに忠実に描く。Day091-PMでは、腰の横で片手に無地の書類を持ち、反対の手で書類の下端を支える。視線は読者へ向け、口を閉じた穏やかな微笑み。参照見出しの腕組みは構図の見本として扱う。手と腕は自然につなげる。
 
-BACKGROUND REQUIREMENT (critical): The entire canvas must be fully opaque from edge to edge. Do NOT generate a transparent or alpha-channel background under any circumstances, even if the output file format supports transparency. Fill the full canvas, including every corner and margin, with the opaque background described above. There must be no checkerboard pattern, no partially transparent area, and no unpainted canvas edge anywhere in the final image.
+【文字と装飾】
+・番号札「Day091-PM」。深みのある青（#315FA8）に白い二重縁を入れた横長の飾り枠。白の太いセリフ体で中央に表示し、左右に小さな金色の月桂樹を1枝ずつ添える。
+・主見出し「毎日これだけ」。濃紺（#132A4D）の太い和文明朝体で、画像内で最も大きく表示。直下に、端が細くなる金黄色の水彩筆線を1本引く。
+・2行目「記述式の申請書練習」。主見出しより小さい太めの和文明朝体。「記述式の」は濃紺、「申請書練習」は赤橙（#D84C25）。
+・サブタイトル「土地家屋調査士　記述式　毎晩15分」。淡水色（#D8E8FA）の細い丸角帯に濃紺の明朝体で収め、帯の左右に短い青い水平線を添える。
 
-TEXT (reproduce verbatim, nothing else): a large, bold, rounded Japanese title in two lines at the top center, over a soft, bright cream-white cloud-shaped glow panel so the dark navy text reads clearly against the evening sky. Line 1 is dark navy with a pale yellow marker stroke behind it:
-毎日これだけ
-Line 2 is larger; the phrase 申請書練習 is red-orange and the rest is dark navy:
-記述式の申請書練習
-Below the title, a light blue rounded pill-shaped subtitle band with navy text:
-土地家屋調査士　記述式　毎晩15分
-NUMBERING BADGE: in the top-left corner, a small rounded green (#009775) pill with white bold half-width text, exactly this string and nothing else (a capital letter D, lowercase "ay", then the three digits, a hyphen, and capital letters):
-Day091-PM
-Do not write any other text anywhere in the image: no captions, no labels, no signs with letters, no watermark, no panel numbers.
-
-LAYOUT: keep a clear, uncluttered zone behind the title and subtitle. Keep the character, the title, and the numbering badge away from the extreme edges so the image survives center cropping. Do not draw any flowchart, diamond, arrow between boxes, or check mark or cross mark.
-
-Final check before rendering: confirm the image is exactly 1280x670 landscape; confirm the only text in the whole image is the numbering badge (Day091-PM), the two title lines, and the subtitle (whose number 10 is written with Arabic digits), reproduced exactly as written (cartoon expression marks such as ！ and ？ beside the character's face are decoration, are allowed, and are not extra text); scan every kanji glyph and confirm it is the standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional Chinese, paying special attention to the kanji 記、述、練、習; if any character renders as a Chinese variant, redraw it in the correct Japanese form; confirm the MC character is the only character in the image (no トリ先生, no 藍子), that she matches the attached MC character sheets, and that she keeps the same hairstyle; and confirm the entire canvas, edge to edge, is filled with a fully opaque background with no transparency or alpha channel anywhere. Never delete, redo, or regenerate anything because of an expression mark or a symbol beside a character; deliver the first image as it is.
+【仕上げ】
+指定された4つの文字列だけを一字ずつ正確に描く。「15」は半角。和文の字形は日本語標準とし、タイトル末尾や番号札のハイフンまで判読できるようにする。用紙や本の文字、透かし、追加ラベルは入れない。1280×670 pxの全域が不透明で、人物の顔と見出しが重なっていないことを確認する。
 ```
 
 ## 本文
