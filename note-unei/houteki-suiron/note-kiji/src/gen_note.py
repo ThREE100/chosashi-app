@@ -50,13 +50,18 @@ def parse_article(path):
     # 問題文の引用：出題年度の行の後、最初の --- まで
     i = next(k for k, l in enumerate(lines) if l.startswith('**出題年度'))
     j = next(k for k in range(i + 1, len(lines)) if lines[k].strip() == '---')
-    quote = '\n'.join(lines[i + 1:j]).strip('\n')
+    # 引用（>）の行だけを使う。年度別の記事が出題年度の行の下に置いた注（※…）は、
+    # 記事の別の箇所（「イ補足」など）を指すので、並べ比べ図の記事には写さない（2026-12-11 監査）
+    quote = '\n'.join(l for l in lines[i + 1:j] if l.startswith('>') or not l.strip()).strip('\n')
     shutsudai = lines[i]
     m = re.search(r'^\*\*正解：(.+?)\*\*$', s, re.M)
     seikai = m.group(0)
     kumi = set(re.findall(r'[アイウエオ]', m.group(1).split('の組合せ')[0]))
     # 正解の後ろの補足表示（あれば）
-    after = s[m.end():].split('\n---')[0]
+    # 正解の直後は「空行→---→空行→※法令の変更…」の形なので、次の見出し・確認事項までを見る（2026-12-11 監査）
+    after = s[m.end():]
+    stop = re.search(r'^(## |\*\*確認事項)', after, re.M)
+    after = after[:stop.start()] if stop else after
     hosoku = '\n'.join(l for l in after.split('\n') if l.startswith('※法令の変更')).strip()
     # 副題：見出し画像プロンプトの Line 1・Line 2 の次の行（なければ ② 総論の Title）
     l1 = l2 = None
@@ -99,9 +104,9 @@ def build(code):
         elif not a['fukudai'].endswith('？'):
             warn.append(f'第{n}問：副題が問いかけの形でない（{a["fukudai"]}、{a["fsrc"]}から）')
         sei = set()
-        shis = sorted(sorted({os.path.basename(f)[len(f'{code}-Q{n:02d}-'):-4]
-                       for f in glob.glob(os.path.join(HS, 'out_claude', code, f'{code}-Q{n:02d}-*.png'))}),
-                      key=lambda x: ((KANA + 'カキクケコ12345①②③④⑤⑥⑦⑧⑨⑩').find(x[0]), x[1:] == '誤', x))
+        shis = sorted({os.path.basename(f)[len(f'{code}-Q{n:02d}-'):-4]
+                       for f in glob.glob(os.path.join(HS, 'out_claude', code, f'{code}-Q{n:02d}-*.png'))},
+                      key=lambda x: ((KANA + 'カキクケコ12345①②③④⑤⑥⑦⑧⑨⑩').find(x[0]), x[1:] == '誤', x))  # ⑥〜⑩も番号順に（2026-12-11 監査）
         if not shis:
             ng.append(f'第{n}問：図がない')
         for k in shis:
