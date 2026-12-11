@@ -178,6 +178,8 @@ def build(day):
         pr = prompt(badge, l1, l2, hl, sub, left, right, kj, night=(ampm == 'PM'))
         v2 = ampm == 'PM' and day >= PM_V2_FROM
         if v2:
+            if pm['kind'] == 'calc2':   # Day091以降の座標計算の回は「計算練習」（2026-12-11 ユーザー決定。Day090以前は従来の割り当てのまま）
+                l2, hl = '記述式の計算練習', '計算練習'
             pr = pm_header_v2(day, l2, hl)
             nb = '文字ブロックの一番上の青い番号札'
             chara = 'ChatGPTには、構図・配色の参照として Day087-AM の見出し画像と、キャラクターシート MC-01〜MC-04 の4枚（これまでと同じ）を添付して、次のプロンプトを貼る。'
