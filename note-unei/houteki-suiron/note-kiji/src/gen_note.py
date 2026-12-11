@@ -99,9 +99,9 @@ def build(code):
         elif not a['fukudai'].endswith('？'):
             warn.append(f'第{n}問：副題が問いかけの形でない（{a["fukudai"]}、{a["fsrc"]}から）')
         sei = set()
-        shis = sorted({os.path.basename(f)[len(f'{code}-Q{n:02d}-'):-4]
-                       for f in glob.glob(os.path.join(HS, 'out_claude', code, f'{code}-Q{n:02d}-*.png'))},
-                      key=lambda x: ((KANA + 'カキクケコ12345①②③④⑤').find(x[0]), x[1:] == '誤'))
+        shis = sorted(sorted({os.path.basename(f)[len(f'{code}-Q{n:02d}-'):-4]
+                       for f in glob.glob(os.path.join(HS, 'out_claude', code, f'{code}-Q{n:02d}-*.png'))}),
+                      key=lambda x: ((KANA + 'カキクケコ12345①②③④⑤⑥⑦⑧⑨⑩').find(x[0]), x[1:] == '誤', x))
         if not shis:
             ng.append(f'第{n}問：図がない')
         for k in shis:
