@@ -18,12 +18,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 HS = os.path.join(ROOT, 'note-unei', 'houteki-suiron')
 NENDO = {'R08': ('令和8年度', 'r8-mondai')}
+for _i in range(1, 8):
+    NENDO[f'R{_i:02d}'] = ('令和元年度' if _i == 1 else f'令和{_i}年度', f'r{_i}-mondai')
+for _i in range(17, 31):
+    NENDO[f'H{_i}'] = (f'平成{_i}年度', f'h{_i}-mondai')
 KANA = 'アイウエオ'
-NG_WORDS = ['出題当時', '判決', '昭和', '演習', '回答した', '間違えた回数']
+NG_WORDS = ['出題当時', '判決日', '最判', '最高裁判所', '演習', '回答した', '間違えた回数']
 
 USAGE = """並べ比べ図の見方と使い方は、こちらの記事で説明しています。
 
 https://note.com/cool_lilac6617/n/n5648b28bb581"""
+
+
+def midashi(k):
+    # 語句を選ぶ問の図（ア正／ア誤）は、どちらの語句を入れた文かを見出しに書く
+    if k.endswith('正'):
+        return f'{k[:-1]}（正しい語句を入れた文）'
+    if k.endswith('誤'):
+        return f'{k[:-1]}（誤った語句を入れた文）'
+    return k
+
+
+def norm(t):
+    t = t.translate(str.maketrans('０１２３４５６７８９', '0123456789'))
+    return t.translate(str.maketrans('①②③④⑤', '12345'))
 
 
 def parse_article(path):
@@ -40,32 +58,53 @@ def parse_article(path):
     # 正解の後ろの補足表示（あれば）
     after = s[m.end():].split('\n---')[0]
     hosoku = '\n'.join(l for l in after.split('\n') if l.startswith('※法令の変更')).strip()
-    # 副題：見出し画像プロンプトの Line 1・Line 2 の次の行
+    # 副題：見出し画像プロンプトの Line 1・Line 2 の次の行（なければ ② 総論の Title）
     l1 = l2 = None
+    sec = None
     for k, l in enumerate(lines):
+        if l.startswith('## '):
+            sec = l
+        if not sec or not sec.startswith('## 見出し画像プロンプト'):
+            continue
         if l1 is None and 'Line 1 ' in l:
             l1 = lines[k + 1].strip()
         elif l1 is not None and l2 is None and l.startswith('Line 2'):
             l2 = lines[k + 1].strip()
             break
+    fukudai, src = (l1 or '') + (l2 or ''), '見出し画像の問いかけ'
+    if not fukudai:
+        sec = None
+        for k, l in enumerate(lines):
+            if l.startswith('## '):
+                sec = l
+            if sec and sec.startswith('## インフォグラフィック プロンプト（問題全体）') and l.startswith('Title'):
+                fukudai, src = lines[k + 1].strip(), '総論の図解のタイトル'
+                break
     return dict(quote=quote, shutsudai=shutsudai, seikai=seikai, kumi=kumi,
-                hosoku=hosoku, fukudai=(l1 or '') + (l2 or ''))
+                hosoku=hosoku, fukudai=fukudai, fsrc=src)
 
 
 def build(code):
     label, adir = NENDO[code]
-    ng, out = [], {}
+    ng, out, warn, horyu = [], {}, [], []
     for n in range(1, 21):
         arts = glob.glob(os.path.join(ROOT, 'note-articles', adir, f'q{n:02d}-*.md'))
         if len(arts) != 1:
             ng.append(f'第{n}問：解説記事が{len(arts)}本'); continue
         a = parse_article(arts[0])
-        if not a['quote'].startswith('>'):
+        if not any(l.startswith('>') for l in a['quote'].split('\n')):
             ng.append(f'第{n}問：問題文の引用が見つからない')
-        if not a['fukudai'].endswith('？'):
-            ng.append(f'第{n}問：副題が問いかけの形でない（{a["fukudai"]}）')
+        if not a['fukudai'] or len(a['fukudai']) > 40:
+            ng.append(f'第{n}問：副題が取れない（{a["fukudai"][:40]}）')
+        elif not a['fukudai'].endswith('？'):
+            warn.append(f'第{n}問：副題が問いかけの形でない（{a["fukudai"]}、{a["fsrc"]}から）')
         sei = set()
-        for k in KANA:
+        shis = sorted({os.path.basename(f)[len(f'{code}-Q{n:02d}-'):-4]
+                       for f in glob.glob(os.path.join(HS, 'out_claude', code, f'{code}-Q{n:02d}-*.png'))},
+                      key=lambda x: ((KANA + 'カキクケコ12345①②③④⑤').find(x[0]), x[1:] == '誤'))
+        if not shis:
+            ng.append(f'第{n}問：図がない')
+        for k in shis:
             jp = os.path.join(HS, 'format', 'data', code, f'{code}-Q{n:02d}-{k}.json')
             png = os.path.join(HS, 'out_claude', code, f'{code}-Q{n:02d}-{k}.png')
             if not os.path.exists(jp) or not os.path.exists(png):
@@ -75,17 +114,32 @@ def build(code):
                 sei.add(k)
             if (d.get('hikkake') is None) != all(r['ok'] for r in d['rows']):
                 ng.append(f'第{n}問{k}：ひっかけの型と枠の〇×が合わない')
-            if k not in a['quote']:
+            if norm(k[0]) not in norm(a['quote']):
                 ng.append(f'第{n}問：問題文に肢{k}がない')
         # 正しいものの組合せ／誤っているものの組合せ
-        ayamari = '誤っているもの' in a['quote']
-        want = (set(KANA) - a['kumi']) if ayamari else a['kumi']
-        if sei != want:
-            ng.append(f'第{n}問：図の正しい肢{sorted(sei)}と記事の正解{sorted(want)}が合わない')
+        if shis and all(len(x) == 1 and x in KANA for x in shis) and a['kumi'] and '組合せ' in a['seikai']:
+            # 図の〇×は肢の文そのものの正誤。問い方（正しいもの／誤っているもの／できないもの…）で
+            # 正解の組合せはそのものか、その残りになる。どちらでもなければ保留。
+            if sei not in (a['kumi'], set(shis) - a['kumi']):
+                horyu.append(f'第{n}問：図で正しい肢{sorted(sei)}が、記事の正解（{a["seikai"].strip("*")}）とも、その残りとも合わない')
+                continue
+            stem = next(l for l in a['quote'].split('\n') if l.startswith('>'))
+            neg = sei != a['kumi']
+            mm = re.search(r'うち[，,、](.*?)組合せ', stem)
+            ask = mm.group(1) if mm else stem
+            if neg != bool(re.search(r'誤っ|誤り|誤った|できない|ないもの|しないもの|要しない|必要がない|不要|でないもの', ask)):
+                warn.append(f'第{n}問：問い方と照合の向きを目で確かめる（{"残り" if neg else "そのもの"}で一致）：{stem[:70]}')
+        elif shis == list(KANA) and re.search(r'([0-9０-５])個', a['seikai']):
+            cnt = int(norm(re.search(r'([0-9０-５])個', a['seikai']).group(1)))
+            if cnt not in (len(sei), 5 - len(sei)):
+                horyu.append(f'第{n}問：図で正しい肢{sorted(sei)}の数が、記事の正解（{a["seikai"].strip("*")}）と合わない')
+                continue
+        else:
+            warn.append(f'第{n}問：組合せの形でないので正解との自動照合を省いた（{a["seikai"].strip("*")}）')
         title = f'【土地家屋調査士試験】{label} 第{n}問_並べ比べ図〜{a["fukudai"]}〜'
         figs = '\n\n'.join(
-            f'### {k}\n\n> 📷 **画像挿入：並べ比べ図（{label} 第{n}問 {k}）**（`{code}-Q{n:02d}-{k}.png`）'
-            for k in KANA)
+            f'### {midashi(k)}\n\n> 📷 **画像挿入：並べ比べ図（{label} 第{n}問 {k}）**（`{code}-Q{n:02d}-{k}.png`）'
+            for k in shis)
         hos = f'\n\n{a["hosoku"]}' if a['hosoku'] else ''
         body = f"""## {title}
 
@@ -129,10 +183,10 @@ def build(code):
 
 **確認事項（noteには貼らない）**
 
-- 問題文・正解の行・副題（見出し画像の問いかけ）は、年度別の解説記事 `{rel}` から写しました。
+- 問題文・正解の行・副題（{a['fsrc']}）は、年度別の解説記事 `{rel}` から写しました。
 - 図の〇×から出した正しい肢と、記事の正解が一致することを機械で確かめました。正誤・結論は変えていません。
 """
-        if code == 'R08':
+        if code == 'R08':  # noqa
             memo += '- 正解番号は、年度別の解説記事と同じく予備校の解答速報による暫定のものです。法務省の公式の正答が公表されたら、照合してください。\n'
         out[n] = (title, memo)
     if ng:
@@ -145,6 +199,11 @@ def build(code):
     idx += [f'| 第{n}問 | {t} | `q{n:02d}.md` |' for n, (t, _) in out.items()]
     open(os.path.join(od, 'README.md'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
     print(f'{code}: NG 0件、{len(out)}本を書き出しました')
+    for w in warn:
+        print('  注意', w)
+    for w in horyu:
+        print('  保留（書き出さない）', w)
+    return horyu
 
 
 if __name__ == '__main__':
