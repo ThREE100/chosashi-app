@@ -59,6 +59,15 @@ def load_cards(y):
     return cards
 
 
+# 年度別の解説記事（note-articles）の今の問題文が、一問一答バンクの文と違う肢（改題の経緯でずれたもの）。
+# 並べ比べ図・note記事は記事の問題文に合わせる（2026-12-11 ユーザー承認）。バンクは変えない。
+# (年度, 問, 肢): (記事の肢の文, 記事での正誤)
+KIJI_OVERRIDE = {
+    ('H18', 6, 'オ'): ('甲登記所の管轄区域内にある主である建物と附属建物から成る１個の建物のうち主である建物のみを乙登記所の管轄区域内にえい行移転した場合の当該１個の建物の管轄登記所は、甲登記所である。', True),
+    ('H17', 20, 'ウ'): ('調査士は、日本土地家屋調査士会連合会の定める様式により事件簿を調製し、その閉鎖後５年間保存しなければならない。', False),
+}
+
+
 def load_questions(y):
     """{問番号: {'ア': 肢の文, ...}} と、{(問番号, 肢): 正誤}"""
     p = os.path.join(ROOT, 'exam-data', y, f'takuitsu_{y}_questions.json')
@@ -83,6 +92,10 @@ def load_questions(y):
                     n = int(s['q'].split('Q')[1])
                     texts.setdefault(n, {})[s['label']] = re.sub(r'^〔[^〕]*〕', '', it['statement'])
                     truth[(n, s['label'])] = it['truth']
+    for (yy, n, l), (t, v) in KIJI_OVERRIDE.items():
+        if yy == y:
+            texts.setdefault(n, {})[l] = t
+            truth[(n, l)] = v
     return texts, truth
 
 
