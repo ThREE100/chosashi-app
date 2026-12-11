@@ -6,42 +6,39 @@
 
 ## 見出し画像
 
-- 画像に入れる番号：`Day100-AM`（左上の緑のバッジ）
-- キャラクター：女性のMC1人だけ（トリ先生・藍子は入れない）。ChatGPTにはキャラクターシート MC-01〜MC-04 の4枚を添付して、次のプロンプトを貼る。
+- 画像に入れる番号：`Day100-AM`（文字ブロックの一番上の緑のリボン型バッジ）
+- キャラクター：女性のMC1人だけ（トリ先生・藍子は入れない）。ChatGPTには、構図・配色・人物の参照として「水彩パステルのDay088-AMヘッダー」（`note/ref/day088-am_header_ref.png`）と、キャラクターシート MC-01〜MC-04 の4枚（これまでと同じ）を添付して、次のプロンプトを貼る。
 - 画像の文字：1行目「毎朝ドリル」／2行目「択一と条文の空欄補充」（「空欄補充」を赤橙）／サブタイトル「土地家屋調査士　毎朝10分」
 
 ### 見出し画像のプロンプト（ChatGPTに貼る）
 
 ```
-Create a note.com article header image (eyecatch thumbnail), 1280x670px
-(1.91:1 landscape aspect ratio).
+添付のデザインを再現するために、添付の「水彩パステルのDay088-AMヘッダー」を構図、配色、人物の参照にして、note.com記事用の見出し画像を1枚作成してください。キャンバスは1280×670pxの横長。背景は四隅まで描き、透過のないPNGにしてください。
 
-STYLE: soft Japanese watercolor-like illustration with a bright pastel sky (light blue, cream, and pale yellow), gentle clouds, clean outlines, consistent with the note.com explainer-column header images of the same series. Keep exactly the same overall layout: the title block at the top center, the single character at the bottom center, and topic scenes fading softly into the left and right edges.
-Fill the whole canvas with the pastel sky and soft clouds.
+【背景と画風】
+明るい水色の空に、クリーム色と淡い黄色の雲を広げた、やわらかな日本の水彩イラスト。淡いにじみと紙の質感を残し、人物の輪郭は丁寧に描いてください。文字の後ろは白に近い雲で明るくし、濃紺の文字が小さなサムネイルでも読みやすいようにしてください。
 
-CHARACTERS (critical): this header image features ONE character only: the main character (MC) shown in the attached character-specification images (キャラクターシート_MC-01, MC-02, MC-03, MC-04). Do NOT draw トリ先生 (the bird teacher), 藍子, or any other character, person, or animal besides this one MC character. Follow the attached MC character sheets exactly and do not redesign her: copy her face, hairstyle, hair color, outfit, and proportions from the sheets, and do not invent or change any of them. Place her at the bottom center. POSE IS NOT FIXED: do not copy any pose from the attached images or from earlier header images; let her take a free, natural pose of your own choosing that fits the topic and suits her (for example standing, sitting, leaning, gesturing, or holding a small prop), and choose a different pose each time this image is generated. Keep her fully visible, with her face clear of the title text, and keep her hairstyle exactly as in the attached images. Keep her human anatomy strictly correct: exactly one head, one torso, two arms (one left, one right) and two hands in total, each hand with exactly five fingers; never draw extra arms, hands, or fingers, floating or duplicated hands, arms not growing from the shoulders, or fused hands; check that every shoulder, elbow, and wrist connects naturally.
+【人物：左3分の1】
+参照画像と同じ女性キャラクターを一人だけ、画面左側に腰から上の大きさで描いてください。頭頂は上端の少し下に置き、胴体は下端まで届かせます。髪はつやのある濃い茶色の短いボブで、前髪は横に流します。顔立ちと髪型は参照画像に合わせ、淡いブルーの細い縦じまが入った襟付きシャツを着せてください。体と顔を少し右に向け、右斜め上を見ながら歯を見せて明るく笑います。片手を胸に当て、もう片方の手で白紙のノートを脇に抱えます。顔や手に持つものが文字に重ならないようにしてください。
 
-CRITICAL TEXT REQUIREMENT: The title and the subtitle must be rendered in standard Japanese only, using hiragana, katakana, Jōyō (regular Japanese) kanji, with no Latin letters and no digits. There are exactly two exceptions: (1) the numbering badge described below, which is half-width Latin letters, digits, and a hyphen, written exactly as given; and (2) the number 10 in the subtitle band, which must be the half-width Arabic digits 1 and 0 (never kanji numerals), written exactly as given. Do NOT use Simplified Chinese characters or Traditional Chinese characters; every glyph must match the standard Japanese Jōyō form exactly. Do NOT render any other non-Japanese script, and no stray or decorative glyphs of any kind, even as small background or texture elements. Reproduce the exact text strings given below verbatim; do not paraphrase, translate, summarize, or substitute any characters. Within this English prompt text, use half-width parentheses ( ) consistently.
+【文字：画面中央よりやや右】
+文字ブロックの中心は画面幅の約58％、1280px幅ならx＝740px付近にそろえます。上から番号バッジ、主タイトル、副題、サブタイトル帯の順です。
 
-BACKGROUND REQUIREMENT (critical): The entire canvas must be fully opaque from edge to edge. Do NOT generate a transparent or alpha-channel background under any circumstances, even if the output file format supports transparency. Fill the full canvas, including every corner and margin, with the opaque background described above. There must be no checkerboard pattern, no partially transparent area, and no unpainted canvas edge anywhere in the final image.
+1. 上端から約45pxの位置に、緑（#009775）の横長リボン型バッジを配置します。左右にV字の切り込み、内側に細い白の縁取りを入れます。白の太いセリフ体で「Day100-AM」と書き、バッジの両脇に短い黄色の光線を3本ずつ添えます。
+2. バッジの下に、画像内で最も大きい文字で「毎朝ドリル」と書きます。色は濃紺。太く丸みがあり、少し筆の勢いを感じる日本語書体で、1行に収めます。そのすぐ下に、両端が細くなる淡い黄色の筆線を1本引きます。
+3. 筆線の下に「択一と条文の空欄補充」を1行で入れます。主タイトルより小さくし、「択一と条文の」は濃紺、「空欄補充」だけ赤橙にします。
+4. さらに下に、左右が丸い水色の横長帯を置き、中央に濃紺の太字で「土地家屋調査士　毎朝10分」と入れます。
 
-TEXT (reproduce verbatim, nothing else): a large, bold, rounded Japanese title in two lines at the top center, over a soft white cloud-shaped glow so it reads clearly. Line 1 is dark navy with a pale yellow marker stroke behind it:
-毎朝ドリル
-Line 2 is larger; the phrase 空欄補充 is red-orange and the rest is dark navy:
-択一と条文の空欄補充
-Below the title, a light blue rounded pill-shaped subtitle band with navy text:
-土地家屋調査士　毎朝10分
-NUMBERING BADGE: in the top-left corner, a small rounded green (#009775) pill with white bold half-width text, exactly this string and nothing else (a capital letter D, lowercase "ay", then the three digits, a hyphen, and capital letters):
+【小物：下段】
+下段の中央、女性の横に、クリーム色のページを開いた法律書を置きます。ページは白紙にし、見開きの中央から赤みのあるリボンしおりを垂らし、手前に黄色い鉛筆を斜めに置きます。右下には、少し時計回りに傾けた白い問題用紙を置きます。用紙には薄い青の小さな四角と横線を3組描き、右下に黄色い鉛筆を斜めに重ねます。小物は淡い色で描き、文字と人物を引き立ててください。
+
+【文字の最終確認】
+画像に入れる文字は次の4つだけです。標準的な日本語の字形を使い、表記と全角スペースをそのまま再現してください。「100」と「10」は半角数字です。用紙や本に文字を書かず、ロゴや透かしも入れないでください。
+
 Day100-AM
-Do not write any other text anywhere in the image: no captions, no labels, no signs with letters, no watermark, no panel numbers.
-
-TOPIC SCENES (illustration only, no text on any object; keep them soft and slightly faded so they never compete with the title or the character):
-Left side: a softly faded open law book with a ribbon bookmark and a pencil, no text on the pages
-Right side: a softly faded worksheet sheet with several empty bracket-shaped blanks drawn as plain underlined gaps (no letters inside), and a pencil
-
-LAYOUT: keep a clear, uncluttered zone behind the title and subtitle. Keep the character, the title, and the numbering badge away from the extreme edges so the image survives center cropping. Do not draw any flowchart, diamond, arrow between boxes, or check mark or cross mark.
-
-Final check before rendering: confirm the image is exactly 1280x670 landscape; confirm the only text in the whole image is the numbering badge (Day100-AM), the two title lines, and the subtitle (whose number 10 is written with Arabic digits), reproduced exactly as written (cartoon expression marks such as ！ and ？ beside the character's face are decoration, are allowed, and are not extra text); scan every kanji glyph and confirm it is the standard Japanese (Jōyō) form, not Simplified Chinese and not Traditional Chinese, paying special attention to the kanji 択、筆、界、補、充、欄; if any character renders as a Chinese variant, redraw it in the correct Japanese form; confirm the MC character is the only character in the image (no トリ先生, no 藍子), that she matches the attached MC character sheets, and that she keeps the same hairstyle; and confirm the entire canvas, edge to edge, is filled with a fully opaque background with no transparency or alpha channel anywhere. Never delete, redo, or regenerate anything because of an expression mark or a symbol beside a character; deliver the first image as it is.
+毎朝ドリル
+択一と条文の空欄補充
+土地家屋調査士　毎朝10分
 ```
 
 ## 本文
