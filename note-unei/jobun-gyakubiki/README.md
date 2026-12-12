@@ -28,8 +28,18 @@ python3 note-unei/jobun-gyakubiki/src/check.py     # 機械チェック。NG 0�
 1. 下の「公開前の確認」をする。
 2. `site/` の中身を `public/jobun/` に写して `main` に push する（`deploy.yml` で GitHub Pages に出る。URLは `https://three100.github.io/chosashi-app/jobun/` になる見込み）。
 3. 公開後、学習アプリ（PWA）を入れている端末で `/jobun/` が開けるか確かめる（PWAのキャッシュがアプリの画面に置き換えないか）。
-4. Google Search Console に GitHub Pages のURLを登録し、サイトマップ（必要なら `build.py` に出力を足す）を送る。
+4. Google Search Console に登録し、サイトマップを送る（下の「Search Console」）。
 5. 記事の末尾・「はじめての方へ」・プロフィールからリンクする。ひっかけの型の診断（`../hikkake-shindan/`）の「次にやること」のURL欄も埋める。
+
+## Search Console（2026-12-12 ユーザー承認）
+
+`github.io` は自分のドメインではないので、**URLプレフィックス**のプロパティ `https://three100.github.io/chosashi-app/jobun/` で登録する（ドメインのプロパティ〈DNSで確認〉は使えない）。
+
+1. ユーザー：Search Console（https://search.google.com/search-console ）で「プロパティを追加」→「URLプレフィックス」に上のURLを入れる→確認方法の「HTMLタグ」を開き、`<meta name="google-site-verification" content="…">` の **content の値**を控える（まだ「確認」は押さない）。
+2. Claude：その値を `gsc-verification.txt`（このフォルダ、1行）に書き、`build.py` → `check.py` → `site/` を `public/jobun/` に写して push する。`build.py` が一覧ページ（`index.html`）の `<head>` にメタタグを入れる。ファイルを消すとメタタグも消え、所有権の確認が外れるので消さない。
+3. ユーザー：公開されたら（push から数分）Search Console の「確認」を押す。
+4. ユーザー：左の「サイトマップ」に `sitemap.xml` と入れて送信する（`build.py` が一覧と条文ページの全URLを `site/sitemap.xml` に書く）。
+5. 4週間後：「検索パフォーマンス」でクエリ・表示回数・クリック数・掲載順位を見て、下の「4週間見る数字」と比べ、`../kpi-log.csv` に記録する。
 
 ## 公開前の確認（同じものがないか）
 

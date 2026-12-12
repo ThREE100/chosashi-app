@@ -101,6 +101,23 @@ def truth_mark(t):
     return '<span class="tf un" aria-label="記事で確認">？</span>'
 
 
+SITE_URL = 'https://three100.github.io/chosashi-app/jobun/'
+
+
+def gsc_token():
+    """gsc-verification.txt（Search Console の HTMLタグの content の値。1行）を読む。なければ空。"""
+    p = os.path.join(BASE, 'gsc-verification.txt')
+    return open(p, encoding='utf-8').read().strip() if os.path.exists(p) else ''
+
+
+def write_sitemap(site, hrefs):
+    """Search Console に送る sitemap.xml（…/jobun/ の中に置く。robots.txt はホストの直下にしか効かないので作らない）。"""
+    urls = ''.join(f'<url><loc>{SITE_URL}{"" if h == "index.html" else h}</loc></url>\n' for h in hrefs)
+    open(os.path.join(site, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + urls + '</urlset>\n')
+
+
 def main():
     shi = json.load(open(os.path.join(BASE, 'data', 'shi.json'), encoding='utf-8'))
     jobun = json.load(open(os.path.join(BASE, 'data', 'jobun.json'), encoding='utf-8'))
@@ -147,7 +164,11 @@ def main():
               .replace('{{N_Q}}', str(len({s['path'] for s in shi}))).replace('{{N_SHI}}', str(len(shi)))
               .replace('{{N_CITED}}', str(n_cited)).replace('{{N_JOBUN}}', str(len(index_rows)))
               .replace('{{PERIOD}}', PERIOD).replace('{{SITE}}', SITE_NAME))
+    tok = gsc_token()
+    if tok:  # Search Console の所有権確認（URLプレフィックス …/jobun/ のトップに置くメタタグ）
+        tpl = tpl.replace('<head>', f'<head><meta name="google-site-verification" content="{e(tok)}">', 1)
     open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(tpl)
+    write_sitemap(site, ['index.html'] + [r['href'] for r in index_rows])
     import shutil
     shutil.copy(os.path.join(HERE, 'style.css'), os.path.join(site, 'style.css'))
     print(f"条文 {len(index_rows)} ページ・条文を拾えた肢 {n_cited}/{len(shi)}、原文が見つからない条文 {len(missing)}", missing[:12])
